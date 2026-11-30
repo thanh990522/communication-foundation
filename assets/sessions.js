@@ -80,7 +80,7 @@ window.SESSIONS = [
   "week": 3,
   "title": "Eating Out: From Menu to Bill",
   "goal": "Đặt món, hỏi gợi ý, nêu yêu cầu ăn uống và thanh toán.",
-  "status": "closed",
+  "status": "live",
   "url": "lessons/S07/",
   "zip": "lessons/S07/S07_Audio_MP3.zip",
   "offline": "lessons/S07/S07_offline.html",
