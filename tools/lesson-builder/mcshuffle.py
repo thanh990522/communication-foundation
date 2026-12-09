@@ -58,8 +58,9 @@ def shuffle_content(C, sid):
         if hasattr(C, name): setattr(C, name, shuffle_rows(getattr(C, name), f'{sid}-{name}'))
     if hasattr(C, 'LISTEN'):
         L = C.LISTEN
-        L['detail'] = [list(r) for r in shuffle_rows(L['detail'], f'{sid}-LD')]
-        g = L['gist']
-        if not _natural(g[1]):
+        if 'detail' in L:
+            L['detail'] = [list(r) for r in shuffle_rows(L['detail'], f'{sid}-LD')]
+        g = L.get('gist')
+        if g and not _natural(g[1]):
             L['gist'] = (g[0], reorder(g[1], g[2], sum(map(ord, sid)) % len(g[1]), random.Random(sid)), g[2])
     return C

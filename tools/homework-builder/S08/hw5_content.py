@@ -55,15 +55,14 @@ LISTEN = [{
         (A, 'Assistant', 'No problem. That was forty-five pounds, with the discount. Here you are.'),
         (Cu, 'Customer', 'Thank you very much.'),
     ],
-    'items': [  # in the order of the script, one point per question
-        mcq('What does the customer want to return?', ['a jacket', 'a dress', 'jeans'], 'a jacket'),
-        mcq('What is the problem with it?', ["It's too big.", "It's damaged.", "It's too expensive."], "It's too big."),
-        mcq('Does she have the receipt?', ['Yes', 'No'], 'Yes'),
+    'items': [  # script order · one point each · no question, option or title gives away another answer
+        mcq('What does the customer want to return?', ['a jacket', 'a dress', 'a pair of jeans'], 'a jacket'),
+        mcq('What did she think of it at first?', ['She liked it.', "She didn't like the colour.", 'She thought it was expensive.'], 'She liked it.'),
+        mcq("What's the problem with it now?", ["It's too big.", "It's damaged.", "It's the wrong colour."], "It's too big."),
         gap('She bought it last ____.', 'Saturday'),
-        mcq('The assistant offers a refund or…', ['an exchange for a smaller size', 'a gift card', 'a free bag'], 'an exchange for a smaller size'),
-        mcq('In this colour, the shop only has the jacket in…', ['large', 'small', 'medium'], 'large'),
-        mcq("Why doesn't she take the small black jacket?", ["Black doesn't suit her.", "It's too expensive.", "It's damaged."], "Black doesn't suit her."),
-        gap('She gets ____ pounds back.', 'forty-five', '45', 'fortyfive'),
+        mcq('What does the assistant say about a smaller size?', ["There's one, but only in black.", "There aren't any.", "There's one in blue."], "There's one, but only in black."),
+        mcq('What does she decide to do, and why?', ["get a refund — black doesn't suit her", 'get a refund — the small one is damaged', 'exchange it — she likes black'], "get a refund — black doesn't suit her"),
+        gap('With the discount, the jacket cost ____ pounds.', 'forty-five', '45', 'fortyfive'),
     ],
 }]
 

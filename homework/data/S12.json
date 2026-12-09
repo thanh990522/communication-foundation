@@ -636,8 +636,8 @@
      "prompt": "Where did Lan go last weekend?",
      "options": [
       "to Hue",
-      "to Hoi An",
-      "to Da Lat"
+      "to Da Lat",
+      "to Hoi An"
      ],
      "answers": [
       "to Hue"
@@ -663,11 +663,11 @@
     },
     {
      "type": "mcq",
-     "prompt": "What did she realise?",
+     "prompt": "What did she suddenly realise?",
      "options": [
       "Her bag was in the taxi.",
-      "She missed the train.",
-      "Her phone was at the hotel."
+      "Her ticket was at the hotel.",
+      "Her phone was at the market."
      ],
      "answers": [
       "Her bag was in the taxi."
@@ -678,17 +678,18 @@
     },
     {
      "type": "mcq",
-     "prompt": "They missed the train.",
+     "prompt": "Where did she get it back?",
      "options": [
-      "True",
-      "False"
+      "at the market",
+      "at the station",
+      "at the hotel"
      ],
      "answers": [
-      "False"
+      "at the station"
      ],
      "id": "L24",
      "points": 1,
-     "show": "False"
+     "show": "at the station"
     },
     {
      "type": "gap",

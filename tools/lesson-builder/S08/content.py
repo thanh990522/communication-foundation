@@ -61,32 +61,46 @@ FINALS = [('receipt', '/rɪˈsiːt/', 'no “p”! · final /t/'), ('refund', '/
 
 # ---------------------------------------------------------------- listening (real recording, linked from the source)
 LISTEN = {
+    'slide': 'Getting a refund',
     'title': 'Getting a refund — at the shop',
     'source': 'Oxford Online English · “Getting a Refund” listening lesson (A2)',
-    'page': 'https://www.oxfordonlineenglish.com/shopping-refund',
     'url': 'https://www.oxfordonlineenglish.com/wp-content/uploads/2021/08/Getting-a-Refund-full.mp3',
     'url_slow': 'https://www.oxfordonlineenglish.com/wp-content/uploads/2021/08/Getting-a-Refund-25pc-slower.mp3',
-    'file': 'Listening/S08_listening_getting_a_refund.mp3',
     'dur': 102,
-    'names': {},
-    'script': [],
-    # questions follow the order of the recording (source transcript, oxfordonlineenglish.com/shopping-refund):
-    # return a fan → too big → receipt left at home → no cash/card refund without it → refund within two weeks
-    # → shop can't keep the fan → two options, she takes vouchers → vouchers have no expiry date
-    'gist': ('What does the woman want to do?', ['return a fan', 'buy a fan', 'repair a fan'], 'return a fan'),
-    'detail': [
-        ('Why is she returning it?', ["It's too big.", "It's damaged.", "It's too expensive."], "It's too big."),
-        ('Where is her receipt?', ['at home', 'in her bag', 'in the car'], 'at home'),
-        ("Without the receipt, she can't get…", ['a cash or card refund', 'a refund in vouchers'], 'a cash or card refund'),
-        ("Why can't the shop take the fan today?", ['no space for it', "it's too heavy", 'no manager'], 'no space for it'),
-        ('What does she choose in the end?', ['vouchers today', 'a cash refund another day', 'to keep the fan'], 'vouchers today'),
-        ('When can she use the vouchers?', ['any time', 'only this month', 'only today'], 'any time'),
+    'gloss': [('on you', '= mang theo người'), ('vouchers', '= phiếu mua hàng'), ('bend the rules', '= phá lệ'),
+              ('drag', '= kéo lê (đồ nặng)'), ('expiry date', '= ngày hết hạn')],
+    'names': {'M': 'Man', 'W': 'Woman'},
+    'script': [  # transcript from the source page, word for word
+        ('M', 'Hello, can I help you?'),
+        ('W', 'Yes, I’d like to [[1|return this fan]].'),
+        ('M', 'Okay, may I ask why you’re returning it?'),
+        ('W', '[[2|It’s too big]], so I don’t have anywhere to put it.'),
+        ('M', 'So there’s nothing at all wrong with it?'),
+        ('W', 'No, [[2|it’s just not right for me]].'),
+        ('M', 'OK, do you happen to have the receipt on you?'),
+        ('W', 'Yes, just a minute, it should be in my bag. Oh no! I think I’ve forgotten it! [[3|I must have left it at home]].'),
+        ('M', 'Okay, so I can still give you a refund, but [[4|it will be in vouchers]].'),
+        ('W', 'Can’t you bend the rules a little? I promise I bought it here.'),
+        ('M', 'Yeah, I’m not saying that you didn’t, but unfortunately, we do need the receipt to do a cash or card refund.'),
+        ('W', 'If I come back another day with the receipt, can I get the refund then?'),
+        ('M', 'You … you’re able to get a refund [[5|within two weeks of your purchase]].'),
+        ('W', 'And can I give you the fan now? [[6|I don’t want to drag it home and then here again]].'),
+        ('M', 'I’m sorry, we’ve can’t take it because [[7|we haven’t really got anywhere to put it]]. You’ve got two options really: you can bring it back another day and get a refund on cash or card, or I can give you the vouchers today.'),
+        ('W', 'Fine. I’ll take the vouchers, then. Do they have an expiry date?'),
+        ('M', '[[8|No, you can use them any time]]. Here are your vouchers, and this is your refund receipt.'),
+        ('W', 'Alright, thanks then.'),
+        ('M', 'OK, thank you very much, bye bye!'),
     ],
-    'times': [
-        ('With the receipt: money back within ___ weeks.', ['two', '2']),
+    'qs': [  # script order · one point each · no question gives away another
+        ('mc', 'What is the woman returning?', ['a fan', 'a lamp', 'a heater'], 'a fan'),
+        ('mc', "What's wrong with it?", ["Nothing — it's just too big.", "It doesn't work.", "It's too noisy."], "Nothing — it's just too big."),
+        ('mc', 'Where is her receipt?', ['at home', 'in her bag', 'in her car'], 'at home'),
+        ('mc', 'Without the receipt, the shop can give her a refund in…', ['vouchers', 'cash', 'a bank transfer'], 'vouchers'),
+        ('gap', 'With the receipt, she can get a cash or card refund within ___ weeks of buying it.', ['two', '2']),
+        ('mc', 'Why does she want to leave the fan at the shop today?', ["She doesn't want to carry it twice.", 'Her car is too small.', "She's going away."], "She doesn't want to carry it twice."),
+        ('mc', "Why can't the shop take it today?", ['They have nowhere to put it.', 'She has no receipt.', 'The shop is closing.'], 'They have nowhere to put it.'),
+        ('mc', 'What does the man say about the expiry date?', ["There isn't one.", "It's in two weeks.", "It's on the receipt."], "There isn't one."),
     ],
-    # display order after the gist question: d = detail row, t = gap row (keeps the script order)
-    'order': ['d0', 'd1', 'd2', 't0', 'd3', 'd4', 'd5'],
 }
 
 # ---------------------------------------------------------------- model dialogue (buying jeans)

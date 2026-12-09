@@ -97,8 +97,8 @@ LISTEN = [
      'items': [
          mcq('Where did Lan go last weekend?', ['to Hue', 'to Da Lat', 'to Hoi An'], 'to Hue'),
          mcq('Who did she go with?', ['her cousin', 'her sister', 'her friend Ben'], 'her cousin'),
-         mcq('What did she realise?', ['Her bag was in the taxi.', 'She missed the train.', 'Her phone was at the hotel.'], 'Her bag was in the taxi.'),
-         mcq('They missed the train.', TF, 'False'),
+         mcq('What did she suddenly realise?', ['Her bag was in the taxi.', 'Her ticket was at the hotel.', 'Her phone was at the market.'], 'Her bag was in the taxi.'),
+         mcq('Where did she get it back?', ['at the station', 'at the hotel', 'at the market'], 'at the station'),
          gap('In the end, they got home at ____.', 'nine', '9'),
      ]},
 ]

@@ -56,25 +56,36 @@ PAUSES = ['At first, | everything was fine.', 'Suddenly, | I realised the mistak
 
 # ---------------------------------------------------------------- listening (real recording, played from the source)
 LISTEN = {
+    'slide': 'Lost property',
     'title': 'Lost property — at the airport',
     'source': 'Oxford Online English · “Baggage Reclaim” listening lesson (A1–A2)',
-    'page': 'https://www.oxfordonlineenglish.com/baggage-reclaim-listening-lesson-a1-a2',
     'url': 'https://www.oxfordonlineenglish.com/wp-content/uploads/2025/08/baggage-reclaim_2a_full_with-sfx.mp3',
     'url_slow': '',
     'dur': 48,
-    'gloss': '🆕 lost property = đồ thất lạc · suitcase = vali · overhead locker = ngăn hành lý trên đầu · get off = xuống (máy bay)',
-    'gist': ('What happened to the woman?', ['She lost her bag.', 'She missed her flight.'], 'She lost her bag.'),
-    'detail': [
-        ('Where is the help desk?', ['at baggage reclaim', 'at check-in', 'on the plane'], 'at baggage reclaim'),
-        ('What does her bag look like?', ['small, green, with wheels', 'big and black', 'small and blue'], 'small, green, with wheels'),
-        ('Where did she leave it?', ['on the plane', 'in a taxi', 'at the hotel'], 'on the plane'),
-        ('Did she check the bag in?', ['No, hand luggage only.', 'Yes, she did.'], 'No, hand luggage only.'),
-        ('What does the man ask at the end?', ['Which flight were you on?', "What's your name?", 'Where do you live?'], 'Which flight were you on?'),
+    'gloss': [('lost property', '= đồ thất lạc'), ('baggage reclaim', '= khu nhận hành lý'), ('wheeled suitcase', '= vali có bánh xe'),
+              ('carry-on bag / hand luggage', '= hành lý xách tay'), ('check in', '= ký gửi'), ('overhead locker', '= ngăn hành lý trên đầu'),
+              ('get off', '= xuống (máy bay)')],
+    'names': {'A': 'Passenger', 'B': 'Airport staff', 'C': 'Help desk'},
+    'script': [  # transcript from the source page, word for word
+        ('A', 'Excuse me, is there a lost property desk here? I’ve lost my bag.'),
+        ('B', 'Well [[1|there’s a helpdesk at baggage reclaim]]. You can ask there. [[2|It’s just on the right as you go in]].'),
+        ('A', 'OK, thanks.'),
+        ('A', 'Er … hi, I wanted to report some lost property.'),
+        ('C', 'Alright, what have you lost?'),
+        ('A', 'A [[4|small]] [[3|green]] [[4|wheeled]] suitcase. I think I left it on the plane.'),
+        ('C', 'Ah, so it was a carry-on bag – you didn’t check it in?'),
+        ('A', 'Yes, [[5|my ticket was hand luggage only]]. I remember [[6|I took it down from the overhead locker]], but then I somehow got off the plane without it. Will I be able to get it back?'),
+        ('C', 'Well [[7|let’s see what we can do]]. [[8|Which flight were you on?]]'),
     ],
-    'times': [
-        ('I think I ___ it on the plane.', ['left']),
-        ('I remember I ___ it down from the overhead locker.', ['took']),
-        ('Then I somehow got ___ the plane without it.', ['off']),
+    'qs': [  # script order · one point each · no question gives away another
+        ('mc', 'Where is the helpdesk?', ['at baggage reclaim', 'at check-in', 'at the exit'], 'at baggage reclaim'),
+        ('mc', 'Where exactly is it?', ['on the right as you go in', 'on the left as you go in', 'upstairs, next to the café'], 'on the right as you go in'),
+        ('mc', 'What colour is her suitcase?', ['green', 'black', 'blue'], 'green'),
+        ('mc', 'What else is true about it?', ["It's small and has wheels.", "It's big and has wheels.", "It's small with no wheels."], "It's small and has wheels."),
+        ('mc', 'Did she check the bag in?', ['No — her ticket was hand luggage only.', 'Yes — at the check-in desk.', 'Yes — but it arrived late.'], 'No — her ticket was hand luggage only.'),
+        ('mc', 'Where did she take the bag down from?', ['the overhead locker', 'the seat next to her', 'the baggage belt'], 'the overhead locker'),
+        ('mc', 'Will she get it back?', ["The man isn't sure yet.", 'Yes, later today.', "No, it's too late."], "The man isn't sure yet."),
+        ('mc', 'What does he ask her at the end?', ['Which flight were you on?', "What's your name?", "What's inside the bag?"], 'Which flight were you on?'),
     ],
 }
 

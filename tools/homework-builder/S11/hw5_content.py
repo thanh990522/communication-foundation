@@ -54,15 +54,15 @@ LISTEN = [{
         (B_, 'Dan', 'That\'s lucky! What time did you get home?'),
         (A, 'Mai', 'Eventually, we got a taxi. In the end, we got home at eleven.'),
     ],
-    'items': [
-        mcq('Where did Mai go on Sunday?', ['to the cinema', 'to the beach', 'to a restaurant'], 'to the cinema'),
-        gap('She went with her ____.', 'sister'),
-        mcq('They enjoyed the film.', TF, 'True'),
+    'items': [  # script order · one point each · no question, option or title gives away another answer
+        mcq('Who did Mai go to the cinema with?', ['her sister', 'her brother', 'Dan'], 'her sister'),
+        mcq('What did they think of the film?', ['They enjoyed it.', 'It was boring.', 'They left early.'], 'They enjoyed it.'),
         mcq('What happened while they were walking home?', ['It started to rain.', 'They missed the bus.', 'They met a friend.'], 'It started to rain.'),
-        mcq('What did Mai realise?', ["She didn't have her phone.", "She didn't have her wallet.", 'The cinema was closed.'], "She didn't have her phone."),
-        mcq('Where was the phone?', ['under her seat', 'in her bag', 'in the taxi'], 'under her seat'),
-        mcq('How did they get home?', ['by taxi', 'by bus', 'on foot'], 'by taxi'),
-        gap('They got home at ____.', 'eleven', '11'),
+        mcq('What did Mai suddenly realise?', ["She didn't have her phone.", "She didn't have her wallet.", "She didn't have her keys."], "She didn't have her phone."),
+        mcq('Where was it?', ['under her seat', 'in the toilet', 'at the ticket desk'], 'under her seat'),
+        mcq('Who found it?', ['a man at the cinema', 'her sister', 'a police officer'], 'a man at the cinema'),
+        mcq('How did they get home in the end?', ['by taxi', 'by bus', 'on foot'], 'by taxi'),
+        gap('They got home at ____.', 'eleven', '11', "eleven o'clock", "11 o'clock"),
     ],
 }]
 

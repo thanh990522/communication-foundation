@@ -40,22 +40,6 @@ function repeatQueue(btn){
   const mark=k=>{ slide.querySelectorAll('.now').forEach(x=>x.classList.remove('now')); if(k>=0){ const el=slide.querySelector(`[data-a="${ids[k]}"]`); el&&el.classList.add('now'); } };
   playQueue(ids,mark,1900,btn).then(()=>mark(-1));
 }
-/* ---------- listening (real recording) */
-function buildListen(){
-  const L=DATA.LISTEN;
-  document.getElementById('lgist').innerHTML=`<div class="lq"><span class="n">1</span><span class="qt">${esc(L.gist[0])}</span><div class="co">${L.gist[1].map(o=>`<button class="opt" data-lg="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
-  const dRow=i=>{ const [q,opts]=L.detail[i]; return `<span class="qt">${esc(q).replace('___','<span class="gap">___</span>')}</span><div class="co">${opts.map(o=>`<button class="opt" data-ld="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`; };
-  const tRow=i=>`<span class="qt">${esc(L.times[i][0]).replace('___',`<input class="tin" id="lt${i}" autocomplete="off" spellcheck="false">`)}</span><span class="tans" id="lta${i}"></span>`;
-  const order=L.order||[...L.detail.map((_,i)=>'d'+i),...L.times.map((_,i)=>'t'+i)];   /* script order */
-  document.getElementById('ldetail').innerHTML=order.map((k,n)=>{ const i=+k.slice(1); return `<div class="lq"${k[0]==='d'?` id="ld${i}"`:''}><span class="n">${n+2}</span>${k[0]==='d'?dRow(i):tRow(i)}</div>`; }).join('');
-  document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{ const box=b.parentElement; if(box.dataset.done) return; box.dataset.done=1; box.querySelectorAll('.opt').forEach(x=>{ if(x.dataset.lg===L.gist[2]) x.classList.add('ok'); }); if(b.dataset.lg!==L.gist[2]) b.classList.add('no'); });
-  document.querySelectorAll('[data-ld]').forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.ld, box=b.parentElement; if(box.dataset.done) return; box.dataset.done=1;
-    const ans=L.detail[i][2]; box.querySelectorAll('.opt').forEach(x=>{ if(x.dataset.o===ans) x.classList.add('ok'); });
-    if(b.dataset.o!==ans) b.classList.add('no'); { const g=document.querySelector('#ld'+i+' .gap'); if(g) g.textContent=ans; }
-  });
-}
-function listenCheck(){ DATA.LISTEN.times.forEach(([s,ans],i)=>{ const el=document.getElementById('lt'+i), ok=ans.map(norm).includes(norm(el.value)); el.classList.toggle('ok',ok); el.classList.toggle('no',!ok&&el.value!==''); document.getElementById('lta'+i).textContent=ans[0]; }); }
 /* ---------- model dialogue */
 function buildDialogue(){
   const sc=document.getElementById('script');
@@ -155,14 +139,13 @@ window.addEventListener('DOMContentLoaded',()=>{
   toBlobUrls();
   buildCloud('cloud',[['👕','size'],['📏','fit'],['🧾','receipt'],['🔁','exchange'],['💷','refund'],['🏷','discount'],['💔','damaged'],['😍','suits you']]);
   buildCloud('cloud2',[['🚚','delivery'],['🔧','repair'],['⚠️','issue'],['☎️','customer service'],['🔁','replacement'],['💳','charge'],['🟢','available'],['✅','confirm']]);
-  clothesInit(); fitInit(); const mqReset=setupMC('mq',DATA.MAPQ,'mqScore','MQ'); contrastInit(); buildListen(); buildDialogue(); setupCard(); rolePlayInit(); shopInit(); deskInit();
+  clothesInit(); fitInit(); const mqReset=setupMC('mq',DATA.MAPQ,'mqScore','MQ'); contrastInit(); buildDialogue(); setupCard(); rolePlayInit(); shopInit(); deskInit();
   document.querySelectorAll('button[data-a]').forEach(b=>{ const id=b.dataset.a; if(!AUDIO[id]||id==='EL'||id==='EL2') return; if(b.closest('.clgrid,.fgrid,.frcap,.gfbox,.wq,.ctgrid,.fsbox,.sgrid,.rdc,.lftx')) return; if(b.nextElementSibling&&b.nextElementSibling.classList.contains('dl')) return; b.insertAdjacentHTML('afterend',dl(id)); });
   const $=id=>document.getElementById(id);
   $('mqReset').onclick=mqReset;
   document.querySelectorAll('[data-flipall]').forEach(b=>b.onclick=()=>flipAll(b,true));
   document.querySelectorAll('[data-flipreset]').forEach(b=>b.onclick=()=>flipAll(b,false));
   document.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>repeatQueue(b));
-  $('lCheck').onclick=listenCheck;
   $('dlgPlay').onclick=e=>playDialogue(e.currentTarget);
   $('dlgStop').onclick=stopAll;
   $('dlgScript').onclick=e=>{ const sc=$('script'); sc.classList.toggle('blur'); e.currentTarget.textContent=sc.classList.contains('blur')?'👁 Show script':'🙈 Hide script'; };

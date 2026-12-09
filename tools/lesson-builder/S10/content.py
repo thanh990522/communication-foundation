@@ -56,25 +56,38 @@ ED_WORDS = [('walked', '/t/'), ('stayed', '/d/'), ('visited', '/ɪd/'), ('enjoye
 
 # ---------------------------------------------------------------- listening (real recording, played from the source)
 LISTEN = {
+    'slide': 'How was your trip?',
     'title': 'How was your trip? — talking about a holiday',
     'source': 'Oxford Online English · “Talking About Holidays” listening lesson (A2)',
-    'page': 'https://www.oxfordonlineenglish.com/talking-about-holidays',
     'url': 'https://www.oxfordonlineenglish.com/wp-content/uploads/2021/04/Talking-about-holidays-full.mp3',
     'url_slow': 'https://www.oxfordonlineenglish.com/wp-content/uploads/2021/04/Talking-about-holidays-25pc.mp3',
     'dur': 45,
-    'gloss': '🆕 holiday of a lifetime = kỳ nghỉ tuyệt nhất đời · coast = bờ biển · souvenir = quà lưu niệm',
-    'gist': ('How was her trip?', ['It was amazing.', 'It was boring.'], 'It was amazing.'),
-    'detail': [
-        ('Where did she go?', ['Pisa and Cinque Terre', 'Venice', 'Rome'], 'Pisa and Cinque Terre'),
-        ('What can you do there?', ['swim and walk in the hills', 'go shopping', 'visit museums'], 'swim and walk in the hills'),
-        ('Did she speak Italian?', ['No, not really.', 'Yes, a lot.'], 'No, not really.'),
-        ('Why do people there speak English?', ['lots of tourists', 'English films', 'English schools'], 'lots of tourists'),
-        ('Did she bring back an Italian boyfriend?', ['No, of course not!', 'Yes, she did.'], 'No, of course not!'),
+    'gloss': [('holiday of a lifetime', '= kỳ nghỉ tuyệt nhất đời'), ('coast', '= bờ biển'), ('sunbathe', '= tắm nắng'),
+              ('be used to', '= quen với'), ('souvenir', '= quà lưu niệm'), ('cheeky', '= láo, trêu chọc')],
+    'names': {'M': 'Man', 'W': 'Woman'},
+    'script': [  # transcript from the source page, word for word
+        ('M', 'So, how was your trip?'),
+        ('W', 'Oh, it was amazing! [[1|Holiday of a lifetime]].'),
+        ('M', '[[2|You went to Venice, right?]]'),
+        ('W', 'No! Where did you get that idea? [[3|We went to Pisa and Cinque Terre]].'),
+        ('M', 'What’s it like around there?'),
+        ('W', 'Oh, it’s beautiful, [[4|especially on the coast]]. There are some really nice towns and you can [[5|swim and sunbathe and walk in the hills]] if that’s your thing.'),
+        ('M', 'Did you speak any Italian?'),
+        ('W', 'No, not really. [[6|They get a lot of tourists around there]], so they’re used to speaking English.'),
+        ('M', 'Bet the food was good though.'),
+        ('W', 'Oh, you can’t even imagine. [[7|You even eat when you’re full]] just because it tastes so good.'),
+        ('M', 'Did you bring back any souvenirs? [[8|some nice wine? olive oil?]] an Italian boyfriend?'),
+        ('W', 'No, of course not! Don’t be cheeky!'),
     ],
-    'times': [
-        ('It was amazing! Holiday of a ___!', ['lifetime']),
-        ('No! Where did you ___ that idea?', ['get']),
-        ('I bet the ___ was good, though.', ['food']),
+    'qs': [  # script order · one point each · no question gives away another
+        ('mc', 'How does she describe the trip?', ['the holiday of a lifetime', 'a long, tiring trip', 'a nice, quiet weekend'], 'the holiday of a lifetime'),
+        ('mc', 'Where does the man think she went?', ['Venice', 'Rome', 'Milan'], 'Venice'),
+        ('mc', 'Where did she really go?', ['Pisa and Cinque Terre', 'Rome and Florence', 'Milan and Pisa'], 'Pisa and Cinque Terre'),
+        ('mc', 'Which part is especially beautiful?', ['the coast', 'the hills', 'the old towns'], 'the coast'),
+        ('mc', 'Which activity does she NOT talk about?', ['skiing', 'swimming', 'walking in the hills'], 'skiing'),
+        ('mc', 'Why do people there speak English?', ['They get a lot of tourists.', 'They learn it at school.', 'They watch English TV.'], 'They get a lot of tourists.'),
+        ('mc', 'What does she say about the food?', ["You eat even when you're full.", 'It was too expensive.', 'It was too spicy for her.'], "You eat even when you're full."),
+        ('mc', 'Which souvenir does the man NOT mention?', ['cheese', 'wine', 'olive oil'], 'cheese'),
     ],
 }
 

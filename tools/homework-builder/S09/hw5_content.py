@@ -55,15 +55,14 @@ LISTEN = [{
         (A, 'Agent', 'Thank you. Finally, let me confirm the details. A free repair on Tuesday morning at 12 Green Street.'),
         (Cu, 'Customer', 'Perfect. Thank you for your help!'),
     ],
-    'items': [
-        mcq('What is the problem?', ["The washing machine doesn't start.", 'The fridge is not cold.', 'The delivery is late.'], "The washing machine doesn't start."),
-        gap('The washing machine is ____ months old.', 'ten', '10'),
-        mcq('The repair is free.', TF, 'True'),
-        mcq('Which two days can the repair person come?', ['Tuesday or Saturday', 'Monday or Friday', 'Tuesday or Thursday'], 'Tuesday or Saturday'),
-        gap('The extra charge on Saturday is ____ pounds.', 'fifteen', '15'),
-        mcq('When is the customer available?', ['Tuesday morning', 'Saturday morning', 'Tuesday afternoon'], 'Tuesday morning'),
+    'items': [  # script order · one point each · no question, option or title gives away another answer
+        mcq('What is wrong with the washing machine?', ["It doesn't start.", "It's very noisy.", 'It leaks water.'], "It doesn't start."),
+        gap('It is ____ months old.', 'ten', '10'),
+        mcq('How much is the repair?', ["nothing — it's free", '£10', '£50'], "nothing — it's free"),
+        mcq('Which days can the repair person come?', ['Tuesday or Saturday', 'Thursday or Saturday', 'Tuesday or Sunday'], 'Tuesday or Saturday'),
+        gap('On one of these days there is an extra charge of ____ pounds.', 'fifteen', '15'),
+        mcq('When does the customer want the repair?', ['Tuesday morning', 'Tuesday afternoon', 'Saturday morning'], 'Tuesday morning'),
         gap('Her address is 12 ____ Street.', 'Green'),
-        mcq('What does the agent do at the end?', ['confirms the details', 'gives a refund', 'sends a replacement'], 'confirms the details'),
     ],
 }]
 

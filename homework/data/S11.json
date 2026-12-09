@@ -256,94 +256,100 @@
    "items": [
     {
      "type": "mcq",
-     "prompt": "Where did Mai go on Sunday?",
+     "prompt": "Who did Mai go to the cinema with?",
      "options": [
-      "to the cinema",
-      "to the beach",
-      "to a restaurant"
+      "her sister",
+      "Dan",
+      "her brother"
      ],
      "answers": [
-      "to the cinema"
+      "her sister"
      ],
      "id": "L11",
      "points": 1,
-     "show": "to the cinema"
-    },
-    {
-     "type": "gap",
-     "prompt": "She went with her ____.",
-     "answers": [
-      "sister"
-     ],
-     "id": "L12",
-     "points": 1,
-     "show": "sister"
+     "show": "her sister"
     },
     {
      "type": "mcq",
-     "prompt": "They enjoyed the film.",
+     "prompt": "What did they think of the film?",
      "options": [
-      "True",
-      "False"
+      "They left early.",
+      "They enjoyed it.",
+      "It was boring."
      ],
      "answers": [
-      "True"
+      "They enjoyed it."
      ],
-     "id": "L13",
+     "id": "L12",
      "points": 1,
-     "show": "True"
+     "show": "They enjoyed it."
     },
     {
      "type": "mcq",
      "prompt": "What happened while they were walking home?",
      "options": [
-      "They missed the bus.",
       "It started to rain.",
+      "They missed the bus.",
       "They met a friend."
      ],
      "answers": [
       "It started to rain."
      ],
-     "id": "L14",
+     "id": "L13",
      "points": 1,
      "show": "It started to rain."
     },
     {
      "type": "mcq",
-     "prompt": "What did Mai realise?",
+     "prompt": "What did Mai suddenly realise?",
      "options": [
+      "She didn't have her keys.",
       "She didn't have her phone.",
-      "The cinema was closed.",
       "She didn't have her wallet."
      ],
      "answers": [
       "She didn't have her phone."
      ],
-     "id": "L15",
+     "id": "L14",
      "points": 1,
      "show": "She didn't have her phone."
     },
     {
      "type": "mcq",
-     "prompt": "Where was the phone?",
+     "prompt": "Where was it?",
      "options": [
-      "in the taxi",
-      "under her seat",
-      "in her bag"
+      "in the toilet",
+      "at the ticket desk",
+      "under her seat"
      ],
      "answers": [
       "under her seat"
      ],
-     "id": "L16",
+     "id": "L15",
      "points": 1,
      "show": "under her seat"
     },
     {
      "type": "mcq",
-     "prompt": "How did they get home?",
+     "prompt": "Who found it?",
      "options": [
-      "by bus",
+      "a police officer",
+      "a man at the cinema",
+      "her sister"
+     ],
+     "answers": [
+      "a man at the cinema"
+     ],
+     "id": "L16",
+     "points": 1,
+     "show": "a man at the cinema"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How did they get home in the end?",
+     "options": [
       "on foot",
+      "by bus",
       "by taxi"
      ],
      "answers": [
@@ -358,7 +364,9 @@
      "prompt": "They got home at ____.",
      "answers": [
       "eleven",
-      "11"
+      "11",
+      "eleven o'clock",
+      "11 o'clock"
      ],
      "id": "L18",
      "points": 1,

@@ -40,20 +40,6 @@ function repeatQueue(btn){
   const mark=k=>{ slide.querySelectorAll('.now').forEach(x=>x.classList.remove('now')); if(k>=0){ const el=slide.querySelector(`[data-a="${ids[k]}"]`); el&&el.classList.add('now'); } };
   playQueue(ids,mark,1900,btn).then(()=>mark(-1));
 }
-/* ---------- listening (real recording) */
-function buildListen(){
-  const L=DATA.LISTEN;
-  document.getElementById('lgist').innerHTML=`<div class="lq"><span class="n">1</span><span class="qt">${esc(L.gist[0])}</span><div class="co">${L.gist[1].map(o=>`<button class="opt" data-lg="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
-  document.getElementById('ldetail').innerHTML=L.detail.map(([s,opts,ans],i)=>`<div class="lq" id="ld${i}"><span class="n">${i+2}</span><span class="qt">${esc(s).replace('___','<span class="gap">___</span>')}</span><div class="co">${opts.map(o=>`<button class="opt" data-ld="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join('')
-    + L.times.map(([s,ans],i)=>`<div class="lq"><span class="n">${i+2+L.detail.length}</span><span class="qt">${esc(s).replace('___',`<input class="tin" id="lt${i}" autocomplete="off" spellcheck="false">`)}</span><span class="tans" id="lta${i}"></span></div>`).join('');
-  document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{ const box=b.parentElement; if(box.dataset.done) return; box.dataset.done=1; box.querySelectorAll('.opt').forEach(x=>{ if(x.dataset.lg===L.gist[2]) x.classList.add('ok'); }); if(b.dataset.lg!==L.gist[2]) b.classList.add('no'); });
-  document.querySelectorAll('[data-ld]').forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.ld, box=b.parentElement; if(box.dataset.done) return; box.dataset.done=1;
-    const ans=L.detail[i][2]; box.querySelectorAll('.opt').forEach(x=>{ if(x.dataset.o===ans) x.classList.add('ok'); });
-    if(b.dataset.o!==ans) b.classList.add('no'); { const g=document.querySelector('#ld'+i+' .gap'); if(g) g.textContent=ans; }
-  });
-}
-function listenCheck(){ DATA.LISTEN.times.forEach(([s,ans],i)=>{ const el=document.getElementById('lt'+i), ok=ans.map(norm).includes(norm(el.value)); el.classList.toggle('ok',ok); el.classList.toggle('no',!ok&&el.value!==''); document.getElementById('lta'+i).textContent=ans[0]; }); }
 /* ---------- model dialogue */
 function buildDialogue(){
   const sc=document.getElementById('script');
@@ -152,13 +138,12 @@ window.addEventListener('DOMContentLoaded',()=>{
   toBlobUrls();
   buildCloud('cloud',[['🎉','event'],['🛒','visit'],['🏨','stay'],['🏠','return'],['😄','enjoy'],['😩','exhausted'],['⭐','memorable'],['🎤','attend']]);
   buildCloud('cloud2',[['❓','happen'],['⚡','suddenly'],['🍀','fortunately'],['🚌','miss'],['💡','realise'],['🤔','decide'],['🏁','eventually'],['⏳','while']]);
-  revealInit('[data-ph]','phAll','phReset'); revealInit('[data-vt]','vtAll','vtReset'); edInit(); buildListen(); buildDialogue(); setupCard(); storyInit(); truthInit(); verbsInit(); yesterdayInit(); quickInit();
+  revealInit('[data-ph]','phAll','phReset'); revealInit('[data-vt]','vtAll','vtReset'); edInit(); buildDialogue(); setupCard(); storyInit(); truthInit(); verbsInit(); yesterdayInit(); quickInit();
   document.querySelectorAll('button[data-a]').forEach(b=>{ const id=b.dataset.a; if(!AUDIO[id]||id==='EL'||id==='EL2') return; if(b.closest('.fgrid,.phgrid,.vtgrid,.edgrid,.sgrid')) return; if(b.nextElementSibling&&b.nextElementSibling.classList.contains('dl')) return; b.insertAdjacentHTML('afterend',dl(id)); });
   const $=id=>document.getElementById(id);
   document.querySelectorAll('[data-flipall]').forEach(b=>b.onclick=()=>flipAll(b,true));
   document.querySelectorAll('[data-flipreset]').forEach(b=>b.onclick=()=>flipAll(b,false));
   document.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>repeatQueue(b));
-  $('lCheck').onclick=listenCheck;
   $('dlgPlay').onclick=e=>playDialogue(e.currentTarget);
   $('dlgStop').onclick=stopAll;
   $('dlgScript').onclick=e=>{ const sc=$('script'); sc.classList.toggle('blur'); e.currentTarget.textContent=sc.classList.contains('blur')?'👁 Show script':'🙈 Hide script'; };

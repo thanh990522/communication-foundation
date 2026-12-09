@@ -91,24 +91,7 @@ S.append(slide('Follow-up questions & pauses', head('Pronunciation', 'c-listen',
 '''))
 
 # listening (real recording, played from the source)
-L = C.LISTEN
-SLOW = f'<button class="btn ghost" data-a="EL2">▶ Slower</button>' if L['url_slow'] else ''
-S.append(slide('Listening: Lost property', head('Listening', 'c-listen', 'Lost property — <em>a real conversation</em>') + f'''  <div class="row" style="gap:18px;flex:1;min-height:0">
-    <div class="col" style="width:330px;flex:none;gap:10px">
-      <div class="lart">{I.AIRPORT_ART}</div>
-      <div class="card lsrc">
-        <div class="lt">🎧 {e(L['title'])}</div>
-        <div class="row" style="gap:8px"><button class="btn" data-a="EL">▶ Play</button>{SLOW}</div>
-        <div class="lsm">Source: {e(L['source'])}<br>{e(L['gloss'])}</div>
-      </div>
-      <button class="btn y" id="lCheck">✓ Check answers</button><a class="btn ghost" id="lScript" href="{L['page']}" target="_blank" rel="noopener">📜 Script (source page) ↗</a>
-    </div>
-    <div class="col grow" style="gap:6px;min-width:0;position:relative">
-      <div id="lgist"></div>
-      <div id="ldetail" class="col" style="gap:6px;flex:1"></div>
-    </div>
-  </div>
-'''))
+S.extend(listen_slides(slide, head, C.LISTEN, I.AIRPORT_ART, SID))
 
 # model dialogue
 CF = ''.join(f'<div class="cfld"><label>{e(lb)}</label><input id="cf{i}" autocomplete="off" spellcheck="false"><span class="cfa" id="cfa{i}"></span></div>'

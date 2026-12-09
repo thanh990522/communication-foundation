@@ -3,7 +3,7 @@
  "title": "Past Events: What Happened?",
  "kind": "5-part",
  "pass": 80,
- "autoMax": 45,
+ "autoMax": 46,
  "sections": [
   {
    "id": "V",
@@ -255,28 +255,48 @@
    "items": [
     {
      "type": "mcq",
-     "prompt": "What did Minh attend?",
+     "prompt": "Where was the event?",
      "options": [
-      "a music event",
-      "a cooking class",
-      "a food event"
+      "at his school",
+      "near the beach",
+      "in the city centre"
      ],
      "answers": [
-      "a food event"
+      "in the city centre"
      ],
      "id": "L11",
      "points": 1,
-     "show": "a food event"
+     "show": "in the city centre"
     },
     {
-     "type": "gap",
-     "prompt": "First, he met his ____ at the bus station.",
+     "type": "mcq",
+     "prompt": "Who did Minh meet first?",
+     "options": [
+      "his cousins",
+      "his friends",
+      "his sister"
+     ],
      "answers": [
-      "cousins"
+      "his cousins"
      ],
      "id": "L12",
      "points": 1,
-     "show": "cousins"
+     "show": "his cousins"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Where did he meet them?",
+     "options": [
+      "at the event",
+      "at the bus station",
+      "at the train station"
+     ],
+     "answers": [
+      "at the bus station"
+     ],
+     "id": "L13",
+     "points": 1,
+     "show": "at the bus station"
     },
     {
      "type": "gap",
@@ -285,7 +305,7 @@
       "ten",
       "10"
      ],
-     "id": "L13",
+     "id": "L14",
      "points": 1,
      "show": "ten"
     },
@@ -293,52 +313,38 @@
      "type": "mcq",
      "prompt": "What was the best part?",
      "options": [
-      "the Korean food",
       "the Thai food",
-      "the music"
+      "the Japanese food",
+      "the Korean food"
      ],
      "answers": [
       "the Korean food"
      ],
-     "id": "L14",
+     "id": "L15",
      "points": 1,
      "show": "the Korean food"
     },
     {
      "type": "mcq",
-     "prompt": "Where did they stay overnight?",
+     "prompt": "Did they get much sleep that night?",
      "options": [
-      "at home",
-      "at his cousin's apartment",
-      "in a hotel"
+      "No, not much.",
+      "They went to bed at ten.",
+      "Yes, they slept well."
      ],
      "answers": [
-      "at his cousin's apartment"
-     ],
-     "id": "L15",
-     "points": 1,
-     "show": "at his cousin's apartment"
-    },
-    {
-     "type": "mcq",
-     "prompt": "They slept a lot.",
-     "options": [
-      "True",
-      "False"
-     ],
-     "answers": [
-      "False"
+      "No, not much."
      ],
      "id": "L16",
      "points": 1,
-     "show": "False"
+     "show": "No, not much."
     },
     {
      "type": "mcq",
-     "prompt": "When did Minh return home?",
+     "prompt": "When did Minh get home?",
      "options": [
-      "on Sunday evening",
       "on Monday morning",
+      "on Sunday evening",
       "on Sunday afternoon"
      ],
      "answers": [
@@ -350,18 +356,33 @@
     },
     {
      "type": "mcq",
-     "prompt": "What was late?",
+     "prompt": "What went wrong on the way home?",
      "options": [
-      "the bus",
-      "his cousin",
-      "the train"
+      "The train was late.",
+      "The bus was late.",
+      "His cousin was late."
      ],
      "answers": [
-      "the bus"
+      "The bus was late."
      ],
      "id": "L18",
      "points": 1,
-     "show": "the bus"
+     "show": "The bus was late."
+    },
+    {
+     "type": "mcq",
+     "prompt": "How does Minh feel about the weekend?",
+     "options": [
+      "tired and bored",
+      "exhausted, but it was worth it",
+      "happy, but ill"
+     ],
+     "answers": [
+      "exhausted, but it was worth it"
+     ],
+     "id": "L19",
+     "points": 1,
+     "show": "exhausted, but it was worth it"
     }
    ],
    "audioLabel": "Two friends on Monday",

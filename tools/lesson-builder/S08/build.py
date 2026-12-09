@@ -6,6 +6,7 @@ import sys as _s; _s.path.insert(0, os.path.dirname(os.path.dirname(os.path.absp
 from mcshuffle import shuffle_content, shuffle_rows; shuffle_content(C, 'S08')
 import illus08 as I
 from structures import struct_slide, JS as STRUCT_JS, CSS as STRUCT_CSS
+from listening import listen_slides, JS as LISTEN_JS, CSS as LISTEN_CSS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SID = 'S08'
@@ -57,7 +58,7 @@ def num(m):
     n[0] += 1; return f'<span><b>{n[0]:02d}</b></span></div>'
 deck = re.sub(r'<span><b>\d\d</b></span></div>', num, deck)
 home = '<a href="../../" style="color:var(--blue);font-weight:800;text-decoration:none">← Tất cả bài học</a> · '
-CSS = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read() + STRUCT_CSS
+CSS = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read() + STRUCT_CSS + LISTEN_CSS
 
 
 TRACK = lambda sid: ('<script src="../../assets/config.js"></script>'
@@ -72,7 +73,7 @@ def build():
     head_ = open(os.path.join(HERE, 'shell_head.html'), encoding='utf-8').read().replace('</style>', CSS + '</style>', 1)
     tail_ = open(os.path.join(HERE, 'shell_tail.html'), encoding='utf-8').read()
     core = open(os.path.join(HERE, 'core.js'), encoding='utf-8').read()
-    app = open(os.path.join(HERE, 'app.js'), encoding='utf-8').read() + '\n' + STRUCT_JS
+    app = open(os.path.join(HERE, 'app.js'), encoding='utf-8').read() + '\n' + STRUCT_JS + '\n' + LISTEN_JS
     man = json.load(open(os.path.join(HERE, 'manifest.json')))
     data = {k: getattr(C, k) for k in ['DIALOGUE', 'DLG_NAMES', 'LISTEN', 'DLG_Q', 'CARD', 'MAPQ', 'SIZES', 'PRICES', 'BUDGET', 'SCENARIOS', 'COLOURS', 'BOT', 'CASES', 'DESK_SAY']}
     app = app.replace('/*DATA_JSON*/', json.dumps(data, ensure_ascii=False))

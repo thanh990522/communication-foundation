@@ -3,7 +3,7 @@
  "title": "Shopping, Sizes, Returns & Refunds",
  "kind": "5-part",
  "pass": 80,
- "autoMax": 45,
+ "autoMax": 44,
  "sections": [
   {
    "id": "V",
@@ -260,7 +260,7 @@
      "options": [
       "a dress",
       "a jacket",
-      "jeans"
+      "a pair of jeans"
      ],
      "answers": [
       "a jacket"
@@ -271,32 +271,33 @@
     },
     {
      "type": "mcq",
-     "prompt": "What is the problem with it?",
+     "prompt": "What did she think of it at first?",
      "options": [
-      "It's too big.",
-      "It's too expensive.",
-      "It's damaged."
+      "She liked it.",
+      "She thought it was expensive.",
+      "She didn't like the colour."
+     ],
+     "answers": [
+      "She liked it."
+     ],
+     "id": "L12",
+     "points": 1,
+     "show": "She liked it."
+    },
+    {
+     "type": "mcq",
+     "prompt": "What's the problem with it now?",
+     "options": [
+      "It's damaged.",
+      "It's the wrong colour.",
+      "It's too big."
      ],
      "answers": [
       "It's too big."
      ],
-     "id": "L12",
-     "points": 1,
-     "show": "It's too big."
-    },
-    {
-     "type": "mcq",
-     "prompt": "Does she have the receipt?",
-     "options": [
-      "Yes",
-      "No"
-     ],
-     "answers": [
-      "Yes"
-     ],
      "id": "L13",
      "points": 1,
-     "show": "Yes"
+     "show": "It's too big."
     },
     {
      "type": "gap",
@@ -310,58 +311,43 @@
     },
     {
      "type": "mcq",
-     "prompt": "The assistant offers a refund or…",
+     "prompt": "What does the assistant say about a smaller size?",
      "options": [
-      "a gift card",
-      "a free bag",
-      "an exchange for a smaller size"
+      "There aren't any.",
+      "There's one, but only in black.",
+      "There's one in blue."
      ],
      "answers": [
-      "an exchange for a smaller size"
+      "There's one, but only in black."
      ],
      "id": "L15",
      "points": 1,
-     "show": "an exchange for a smaller size"
+     "show": "There's one, but only in black."
     },
     {
      "type": "mcq",
-     "prompt": "In this colour, the shop only has the jacket in…",
+     "prompt": "What does she decide to do, and why?",
      "options": [
-      "small",
-      "large",
-      "medium"
+      "get a refund — the small one is damaged",
+      "get a refund — black doesn't suit her",
+      "exchange it — she likes black"
      ],
      "answers": [
-      "large"
+      "get a refund — black doesn't suit her"
      ],
      "id": "L16",
      "points": 1,
-     "show": "large"
-    },
-    {
-     "type": "mcq",
-     "prompt": "Why doesn't she take the small black jacket?",
-     "options": [
-      "It's too expensive.",
-      "Black doesn't suit her.",
-      "It's damaged."
-     ],
-     "answers": [
-      "Black doesn't suit her."
-     ],
-     "id": "L17",
-     "points": 1,
-     "show": "Black doesn't suit her."
+     "show": "get a refund — black doesn't suit her"
     },
     {
      "type": "gap",
-     "prompt": "She gets ____ pounds back.",
+     "prompt": "With the discount, the jacket cost ____ pounds.",
      "answers": [
       "forty-five",
       "45",
       "fortyfive"
      ],
-     "id": "L18",
+     "id": "L17",
      "points": 1,
      "show": "forty-five"
     }

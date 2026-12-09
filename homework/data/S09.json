@@ -3,7 +3,7 @@
  "title": "Everyday Services & Polite Requests",
  "kind": "5-part",
  "pass": 80,
- "autoMax": 45,
+ "autoMax": 44,
  "sections": [
   {
    "id": "V",
@@ -252,22 +252,22 @@
    "items": [
     {
      "type": "mcq",
-     "prompt": "What is the problem?",
+     "prompt": "What is wrong with the washing machine?",
      "options": [
-      "The delivery is late.",
-      "The washing machine doesn't start.",
-      "The fridge is not cold."
+      "It leaks water.",
+      "It doesn't start.",
+      "It's very noisy."
      ],
      "answers": [
-      "The washing machine doesn't start."
+      "It doesn't start."
      ],
      "id": "L11",
      "points": 1,
-     "show": "The washing machine doesn't start."
+     "show": "It doesn't start."
     },
     {
      "type": "gap",
-     "prompt": "The washing machine is ____ months old.",
+     "prompt": "It is ____ months old.",
      "answers": [
       "ten",
       "10"
@@ -278,25 +278,26 @@
     },
     {
      "type": "mcq",
-     "prompt": "The repair is free.",
+     "prompt": "How much is the repair?",
      "options": [
-      "True",
-      "False"
+      "nothing — it's free",
+      "£10",
+      "£50"
      ],
      "answers": [
-      "True"
+      "nothing — it's free"
      ],
      "id": "L13",
      "points": 1,
-     "show": "True"
+     "show": "nothing — it's free"
     },
     {
      "type": "mcq",
-     "prompt": "Which two days can the repair person come?",
+     "prompt": "Which days can the repair person come?",
      "options": [
-      "Tuesday or Saturday",
-      "Monday or Friday",
-      "Tuesday or Thursday"
+      "Thursday or Saturday",
+      "Tuesday or Sunday",
+      "Tuesday or Saturday"
      ],
      "answers": [
       "Tuesday or Saturday"
@@ -307,7 +308,7 @@
     },
     {
      "type": "gap",
-     "prompt": "The extra charge on Saturday is ____ pounds.",
+     "prompt": "On one of these days there is an extra charge of ____ pounds.",
      "answers": [
       "fifteen",
       "15"
@@ -318,11 +319,11 @@
     },
     {
      "type": "mcq",
-     "prompt": "When is the customer available?",
+     "prompt": "When does the customer want the repair?",
      "options": [
       "Saturday morning",
-      "Tuesday afternoon",
-      "Tuesday morning"
+      "Tuesday morning",
+      "Tuesday afternoon"
      ],
      "answers": [
       "Tuesday morning"
@@ -340,21 +341,6 @@
      "id": "L17",
      "points": 1,
      "show": "Green"
-    },
-    {
-     "type": "mcq",
-     "prompt": "What does the agent do at the end?",
-     "options": [
-      "sends a replacement",
-      "confirms the details",
-      "gives a refund"
-     ],
-     "answers": [
-      "confirms the details"
-     ],
-     "id": "L18",
-     "points": 1,
-     "show": "confirms the details"
     }
    ],
    "audioLabel": "Customer service & customer",

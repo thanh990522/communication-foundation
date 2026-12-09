@@ -54,15 +54,16 @@ LISTEN = [{
         (A, 'Sara', 'You look tired.'),
         (B_, 'Minh', 'I was exhausted, but it was worth it!'),
     ],
-    'items': [
-        mcq('What did Minh attend?', ['a food event', 'a music event', 'a cooking class'], 'a food event'),
-        gap('First, he met his ____ at the bus station.', 'cousins'),
+    'items': [  # script order · one point each · no question, option or title gives away another answer
+        mcq('Where was the event?', ['in the city centre', 'near the beach', 'at his school'], 'in the city centre'),
+        mcq('Who did Minh meet first?', ['his cousins', 'his friends', 'his sister'], 'his cousins'),
+        mcq('Where did he meet them?', ['at the bus station', 'at the train station', 'at the event'], 'at the bus station'),
         gap('He tried food from ____ different countries.', 'ten', '10'),
-        mcq('What was the best part?', ['the Korean food', 'the Thai food', 'the music'], 'the Korean food'),
-        mcq('Where did they stay overnight?', ["at his cousin's apartment", 'in a hotel', 'at home'], "at his cousin's apartment"),
-        mcq('They slept a lot.', TF, 'False'),
-        mcq('When did Minh return home?', ['on Sunday afternoon', 'on Sunday evening', 'on Monday morning'], 'on Sunday afternoon'),
-        mcq('What was late?', ['the bus', 'the train', 'his cousin'], 'the bus'),
+        mcq('What was the best part?', ['the Korean food', 'the Thai food', 'the Japanese food'], 'the Korean food'),
+        mcq('Did they get much sleep that night?', ['No, not much.', 'Yes, they slept well.', 'They went to bed at ten.'], 'No, not much.'),
+        mcq('When did Minh get home?', ['on Sunday afternoon', 'on Sunday evening', 'on Monday morning'], 'on Sunday afternoon'),
+        mcq('What went wrong on the way home?', ['The bus was late.', 'The train was late.', 'His cousin was late.'], 'The bus was late.'),
+        mcq('How does Minh feel about the weekend?', ['exhausted, but it was worth it', 'tired and bored', 'happy, but ill'], 'exhausted, but it was worth it'),
     ],
 }]
 
