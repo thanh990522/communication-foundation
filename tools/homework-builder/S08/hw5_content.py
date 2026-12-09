@@ -3,17 +3,17 @@ from hw5 import mcq, gap, TF, SONIA, RYAN, LIBBY
 
 TITLE = 'Shopping, Sizes, Returns & Refunds'
 
-VOCAB = [
-    mcq('“hoàn tiền” — get a ____', ['refund', 'receipt', 'discount'], 'refund'),
-    gap('These jeans are size 32. I’m size 32. They ____ perfectly!', 'fit'),
-    mcq('That red dress really ____ you. You look great!', ['suits', 'fits', 'exchanges'], 'suits'),
-    gap('Keep the ____. You need it for a refund.', 'receipt'),
-    mcq('Is this the correct ____? I’m a medium.', ['size', 'discount', 'refund'], 'size'),
-    gap('Can I ____ this item for a bigger size?', 'exchange'),
-    mcq('There’s a hole in it. It’s a ____ product.', ['damaged', 'correct', 'perfect'], 'damaged'),
-    gap('Do you offer a ____ for students? — Yes, 10% off.', 'discount'),
-    mcq('The shoes are size 38. I’m size 40. They are too ____.', ['small', 'big', 'cheap'], 'small'),
-    mcq("The jacket is £30. I have £50. It's cheap ____.", ['enough', 'too', 'very'], 'enough'),
+VOCAB = [  # new situations — not the sentences used as examples in class
+    mcq('The shop gives you your money back. You get a ____.', ['refund', 'receipt', 'size'], 'refund'),
+    gap('I love this coat, and it ____ perfectly. I’ll take it!', 'fits'),
+    mcq('Grandma loves her new hat. It really ____ her!', ['suits', 'fits', 'exchanges'], 'suits'),
+    gap('Don’t throw away the ____. You can’t return the shoes without it.', 'receipt'),
+    mcq('I’m a large, but this T-shirt is a small. It isn’t the correct ____.', ['size', 'receipt', 'discount'], 'size'),
+    gap('We don’t give refunds, but you can ____ the item for a different one within 30 days.', 'exchange'),
+    mcq('I open the box, and the cup inside is broken. It’s a ____ product.', ['damaged', 'correct', 'perfect'], 'damaged'),
+    gap('Everything is 30% off today! The shop is offering a big ____.', 'discount'),
+    mcq('I’m 1.90 m tall, and this bed is 1.80 m long. It’s too ____ for me.', ['short', 'long', 'cheap'], 'short'),
+    mcq('The tea is sweet ____ for me. No more sugar, thanks.', ['enough', 'too', 'very'], 'enough'),
 ]
 
 READING = {
@@ -55,15 +55,15 @@ LISTEN = [{
         (A, 'Assistant', 'No problem. That was forty-five pounds, with the discount. Here you are.'),
         (Cu, 'Customer', 'Thank you very much.'),
     ],
-    'items': [
+    'items': [  # in the order of the script, one point per question
         mcq('What does the customer want to return?', ['a jacket', 'a dress', 'jeans'], 'a jacket'),
-        mcq('The jacket is damaged.', TF, 'False'),
-        mcq('What is the problem?', ["It's too big.", "It's too small.", "It's too expensive."], "It's too big."),
+        mcq('What is the problem with it?', ["It's too big.", "It's damaged.", "It's too expensive."], "It's too big."),
         mcq('Does she have the receipt?', ['Yes', 'No'], 'Yes'),
         gap('She bought it last ____.', 'Saturday'),
-        mcq('The shop has a small jacket in…', ['black', 'blue', 'red'], 'black'),
-        mcq('What does she get in the end?', ['a refund', 'a smaller size', 'a black jacket'], 'a refund'),
-        gap('The refund is ____ pounds.', 'forty-five', '45', 'fortyfive'),
+        mcq('The assistant offers a refund or…', ['an exchange for a smaller size', 'a gift card', 'a free bag'], 'an exchange for a smaller size'),
+        mcq('In this colour, the shop only has the jacket in…', ['large', 'small', 'medium'], 'large'),
+        mcq("Why doesn't she take the small black jacket?", ["Black doesn't suit her.", "It's too expensive.", "It's damaged."], "Black doesn't suit her."),
+        gap('She gets ____ pounds back.', 'forty-five', '45', 'fortyfive'),
     ],
 }]
 
@@ -84,6 +84,6 @@ TRANS = [
     ('Bạn có chiếc áo sơ mi này cỡ nhỏ không?', ['Do you have this shirt in a small?', 'Do you have this shirt in small?', 'Do you have this shirt in a small size?'], 'Do you have this in …?'),
     ('Tôi thử đôi giày này được không?', ['Can I try these shoes on?', 'Can I try on these shoes?'], 'Can I try … on?'),
     ('Chiếc quần jean này quá dài.', ['These jeans are too long.', 'The jeans are too long.'], 'too + adjective'),
-    ('Chiếc váy này không đủ dài.', ["This dress isn't long enough.", 'This dress is not long enough.'], 'not + adjective + enough'),
-    ('Tôi muốn trả lại chiếc áo khoác này. Đây là biên lai.', ["I'd like to return this jacket. Here's the receipt.", "I would like to return this jacket. Here is the receipt.", "I'd like to return this jacket. Here is the receipt."], "I'd like to return …"),
+    ('Chiếc túi này không đủ to.', ["This bag isn't big enough.", 'This bag is not big enough.'], 'not + adjective + enough'),
+    ('Tôi muốn trả lại chiếc mũ lưỡi trai này. Nó bị hỏng.', ["I'd like to return this cap. It's damaged.", "I would like to return this cap. It is damaged.", "I'd like to return this cap. It is damaged.", "I would like to return this cap. It's damaged."], "I'd like to return …"),
 ]

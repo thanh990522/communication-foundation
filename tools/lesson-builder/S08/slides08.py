@@ -9,16 +9,16 @@ S.append(slide('Cover', '''  <span class="chip c-input">Week 03 · Session 08</s
 ''', 'slide cover'))
 
 AG = [('warm', '⚡', 'Warm-up · Speed naming', 'clothes in 3 seconds'),
-      ('input', '🪞', 'The fitting room', 'too big · fits · cheap enough'),
       ('input', '🃏', 'Words → collocations', 'fit perfectly · get a refund…'),
+      ('input', '🪞', 'The fitting room + grammar', 'too big · big enough · bigger'),
       ('prac', '✅', 'too or enough?', 'choose &amp; say'),
       ('input', '🧱', '4 key structures', 'step by step + translate'),
+      ('listen', '👖', 'Model dialogue', 'buying jeans'),
       ('listen', '🎯', 'Stress the difference', 'No, the BLUE one!'),
       ('listen', '🎧', 'Listening', 'Getting a refund'),
-      ('listen', '👖', 'Model dialogue', 'buying jeans'),
+      ('prac', '🧾', 'Game: Returns desk', 'what can you offer?'),
       ('speak', '🎭', 'Two linked role-plays', 'buy it → return it'),
       ('speak', '💬', 'Real-life task', 'ask an online shop'),
-      ('prac', '🧾', 'Game: Returns desk', 'what can you offer?'),
       ('wrap', '🏁', 'Wrap-up &amp; homework', '5 parts')]
 S.append(slide('Lesson map', head('Lesson map', 'c-wrap', "Today's <em>journey</em>") + '  <div class="agenda ag2">\n' +
                ''.join(f'    <div class="ag {c}"><div class="m">{i + 1}</div><span class="agi">{ic}</span><div><b>{t}</b><small>{s}</small></div></div>\n'
@@ -139,12 +139,12 @@ CF = ''.join(f'<div class="cfld"><label>{e(lb)}</label><input id="cf{i}" autocom
              for i, (lb, a, ok) in enumerate(C.CARD))
 S.append(slide('Model dialogue: buying jeans', head('Model dialogue', 'c-listen', 'Buying jeans — <em>size, colour, price</em>') + f'''  <div class="dlg">
     <div class="col" style="gap:10px;min-height:0">
+      <div id="dq" class="col" style="gap:8px"></div>
       <div class="card form apcard notec nc8">
         <div class="fhd">🏷 Shopping notes <span>LISTEN &amp; WRITE</span></div>
         {CF}
         <div class="row"><button class="btn sm" id="cfCheck">✓ Check</button><button class="btn sm y" id="cfShow">👁 Answers</button></div>
       </div>
-      <div id="dq" class="col" style="gap:8px"></div>
     </div>
     <div class="card" style="display:flex;flex-direction:column;min-height:0">
       <div class="row" style="padding:12px 14px 4px;align-items:center;flex-wrap:wrap;gap:8px">
@@ -247,3 +247,15 @@ S.append(slide('Thank you', '''  <span class="chip c-warm">See you next time!</s
   </div>
   <div class="cloud" id="cloud2"></div>
 ''', 'slide cover'))
+
+# ---------------------------------------------------------------- teaching order
+# words first → see them in the fitting room (too / enough) → grammar (injected before "too or enough?") → practice
+# → structures → BUY (model dialogue) → pronunciation → RETURN (listening: refund) → returns-desk rules → role-plays buy → return
+# → real-life task → wrap-up.
+ORDER = ['Cover', 'Lesson map', 'Objectives', 'Warm-up: Speed naming', 'Words → collocations 1', 'Words → collocations 2', 'The fitting room',
+         'too or enough?'] + [f'Structure {i + 1}: {st["name"]}' for i, st in enumerate(C.STRUCTS)] + [
+         'Model dialogue: buying jeans', 'Stress the difference', 'Listening: Getting a refund', 'Game: Returns desk', 'Two linked role-plays',
+         'Real-life task: online shop', 'Wrap-up', 'Homework', 'Thank you']
+_by = {__import__('re').search(r'data-title="([^"]*)"', x).group(1): x for x in S}
+assert sorted(_by) == sorted(ORDER) and len(_by) == len(S), (sorted(_by), sorted(ORDER))
+S = [_by[t] for t in ORDER]

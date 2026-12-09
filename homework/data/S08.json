@@ -12,11 +12,11 @@
    "items": [
     {
      "type": "mcq",
-     "prompt": "“hoàn tiền” — get a ____",
+     "prompt": "The shop gives you your money back. You get a ____.",
      "options": [
       "receipt",
       "refund",
-      "discount"
+      "size"
      ],
      "answers": [
       "refund"
@@ -27,17 +27,17 @@
     },
     {
      "type": "gap",
-     "prompt": "These jeans are size 32. I’m size 32. They ____ perfectly!",
+     "prompt": "I love this coat, and it ____ perfectly. I’ll take it!",
      "answers": [
-      "fit"
+      "fits"
      ],
      "id": "V2",
      "points": 1,
-     "show": "fit"
+     "show": "fits"
     },
     {
      "type": "mcq",
-     "prompt": "That red dress really ____ you. You look great!",
+     "prompt": "Grandma loves her new hat. It really ____ her!",
      "options": [
       "suits",
       "fits",
@@ -52,7 +52,7 @@
     },
     {
      "type": "gap",
-     "prompt": "Keep the ____. You need it for a refund.",
+     "prompt": "Don’t throw away the ____. You can’t return the shoes without it.",
      "answers": [
       "receipt"
      ],
@@ -62,11 +62,11 @@
     },
     {
      "type": "mcq",
-     "prompt": "Is this the correct ____? I’m a medium.",
+     "prompt": "I’m a large, but this T-shirt is a small. It isn’t the correct ____.",
      "options": [
       "size",
-      "refund",
-      "discount"
+      "discount",
+      "receipt"
      ],
      "answers": [
       "size"
@@ -77,7 +77,7 @@
     },
     {
      "type": "gap",
-     "prompt": "Can I ____ this item for a bigger size?",
+     "prompt": "We don’t give refunds, but you can ____ the item for a different one within 30 days.",
      "answers": [
       "exchange"
      ],
@@ -87,7 +87,7 @@
     },
     {
      "type": "mcq",
-     "prompt": "There’s a hole in it. It’s a ____ product.",
+     "prompt": "I open the box, and the cup inside is broken. It’s a ____ product.",
      "options": [
       "perfect",
       "damaged",
@@ -102,7 +102,7 @@
     },
     {
      "type": "gap",
-     "prompt": "Do you offer a ____ for students? — Yes, 10% off.",
+     "prompt": "Everything is 30% off today! The shop is offering a big ____.",
      "answers": [
       "discount"
      ],
@@ -112,22 +112,22 @@
     },
     {
      "type": "mcq",
-     "prompt": "The shoes are size 38. I’m size 40. They are too ____.",
+     "prompt": "I’m 1.90 m tall, and this bed is 1.80 m long. It’s too ____ for me.",
      "options": [
       "cheap",
-      "big",
-      "small"
+      "long",
+      "short"
      ],
      "answers": [
-      "small"
+      "short"
      ],
      "id": "V9",
      "points": 1,
-     "show": "small"
+     "show": "short"
     },
     {
      "type": "mcq",
-     "prompt": "The jacket is £30. I have £50. It's cheap ____.",
+     "prompt": "The tea is sweet ____ for me. No more sugar, thanks.",
      "options": [
       "enough",
       "too",
@@ -271,30 +271,16 @@
     },
     {
      "type": "mcq",
-     "prompt": "The jacket is damaged.",
-     "options": [
-      "True",
-      "False"
-     ],
-     "answers": [
-      "False"
-     ],
-     "id": "L12",
-     "points": 1,
-     "show": "False"
-    },
-    {
-     "type": "mcq",
-     "prompt": "What is the problem?",
+     "prompt": "What is the problem with it?",
      "options": [
       "It's too big.",
-      "It's too small.",
-      "It's too expensive."
+      "It's too expensive.",
+      "It's damaged."
      ],
      "answers": [
       "It's too big."
      ],
-     "id": "L13",
+     "id": "L12",
      "points": 1,
      "show": "It's too big."
     },
@@ -308,7 +294,7 @@
      "answers": [
       "Yes"
      ],
-     "id": "L14",
+     "id": "L13",
      "points": 1,
      "show": "Yes"
     },
@@ -318,43 +304,58 @@
      "answers": [
       "Saturday"
      ],
-     "id": "L15",
+     "id": "L14",
      "points": 1,
      "show": "Saturday"
     },
     {
      "type": "mcq",
-     "prompt": "The shop has a small jacket in…",
+     "prompt": "The assistant offers a refund or…",
      "options": [
-      "red",
-      "blue",
-      "black"
+      "a gift card",
+      "a free bag",
+      "an exchange for a smaller size"
      ],
      "answers": [
-      "black"
+      "an exchange for a smaller size"
      ],
-     "id": "L16",
+     "id": "L15",
      "points": 1,
-     "show": "black"
+     "show": "an exchange for a smaller size"
     },
     {
      "type": "mcq",
-     "prompt": "What does she get in the end?",
+     "prompt": "In this colour, the shop only has the jacket in…",
      "options": [
-      "a smaller size",
-      "a refund",
-      "a black jacket"
+      "small",
+      "large",
+      "medium"
      ],
      "answers": [
-      "a refund"
+      "large"
+     ],
+     "id": "L16",
+     "points": 1,
+     "show": "large"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Why doesn't she take the small black jacket?",
+     "options": [
+      "It's too expensive.",
+      "Black doesn't suit her.",
+      "It's damaged."
+     ],
+     "answers": [
+      "Black doesn't suit her."
      ],
      "id": "L17",
      "points": 1,
-     "show": "a refund"
+     "show": "Black doesn't suit her."
     },
     {
      "type": "gap",
-     "prompt": "The refund is ____ pounds.",
+     "prompt": "She gets ____ pounds back.",
      "answers": [
       "forty-five",
       "45",
@@ -507,25 +508,26 @@
      "id": "T4",
      "type": "translate",
      "points": 2,
-     "prompt": "Chiếc váy này không đủ dài.",
+     "prompt": "Chiếc túi này không đủ to.",
      "answers": [
-      "This dress isn't long enough.",
-      "This dress is not long enough."
+      "This bag isn't big enough.",
+      "This bag is not big enough."
      ],
-     "show": "This dress isn't long enough.",
+     "show": "This bag isn't big enough.",
      "hint": "not + adjective + enough"
     },
     {
      "id": "T5",
      "type": "translate",
      "points": 2,
-     "prompt": "Tôi muốn trả lại chiếc áo khoác này. Đây là biên lai.",
+     "prompt": "Tôi muốn trả lại chiếc mũ lưỡi trai này. Nó bị hỏng.",
      "answers": [
-      "I'd like to return this jacket. Here's the receipt.",
-      "I would like to return this jacket. Here is the receipt.",
-      "I'd like to return this jacket. Here is the receipt."
+      "I'd like to return this cap. It's damaged.",
+      "I would like to return this cap. It is damaged.",
+      "I'd like to return this cap. It is damaged.",
+      "I would like to return this cap. It's damaged."
      ],
-     "show": "I'd like to return this jacket. Here's the receipt.",
+     "show": "I'd like to return this cap. It's damaged.",
      "hint": "I'd like to return …"
     }
    ]

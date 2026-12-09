@@ -45,9 +45,9 @@ MAPQ = [
     ('The jeans are size 28. I need size 32. They are too ___.', ['small', 'big'], 'small'),
     ("This jacket is £120. I only have £50. It's too ___.", ['expensive', 'cheap'], 'expensive'),
     ('My feet are size 38. These shoes are size 38. They ___ perfectly.', ['fit', 'suit'], 'fit'),
-    ("The dress is short. It isn't long ___ for the party.", ['enough', 'too'], 'enough'),
-    ('Blue is a great colour on you. It really ___ you.', ['suits', 'fits'], 'suits'),
-    ("The T-shirt is only £8. That's cheap ___!", ['enough', 'too'], 'enough'),
+    ("The wifi is slow. It isn't fast ___ for video calls.", ['enough', 'too'], 'enough'),
+    ('Those glasses look great on you. They really ___ you.', ['suit', 'fit'], 'suit'),
+    ("I'm 18. The film is for people 16 and over. I'm old ___ to watch it.", ['enough', 'too'], 'enough'),
 ]
 
 # ---------------------------------------------------------------- pronunciation: contrastive stress + final sounds
@@ -70,19 +70,23 @@ LISTEN = {
     'dur': 102,
     'names': {},
     'script': [],
-    'gist': ('What does the customer want to do?', ['return a fan', 'buy a fan'], 'return a fan'),
+    # questions follow the order of the recording (source transcript, oxfordonlineenglish.com/shopping-refund):
+    # return a fan → too big → receipt left at home → no cash/card refund without it → refund within two weeks
+    # → shop can't keep the fan → two options, she takes vouchers → vouchers have no expiry date
+    'gist': ('What does the woman want to do?', ['return a fan', 'buy a fan', 'repair a fan'], 'return a fan'),
     'detail': [
-        ('Why is she returning the fan?', ["It's too big.", "It's damaged.", "It's the wrong colour."], "It's too big."),
-        ('What has she forgotten?', ['her receipt', 'her bag', 'her card'], 'her receipt'),
-        ('Without the receipt, the shop can give her…', ['vouchers', 'cash', 'a card refund'], 'vouchers'),
-        ('Can the shop take the fan today and give her money another day?', ['No', 'Yes'], 'No'),
-        ('What does she choose in the end?', ['the vouchers', 'to come back another day', 'to keep the fan'], 'the vouchers'),
+        ('Why is she returning it?', ["It's too big.", "It's damaged.", "It's too expensive."], "It's too big."),
+        ('Where is her receipt?', ['at home', 'in her bag', 'in the car'], 'at home'),
+        ("Without the receipt, she can't get…", ['a cash or card refund', 'a refund in vouchers'], 'a cash or card refund'),
+        ("Why can't the shop take the fan today?", ['no space for it', "it's too heavy", 'no manager'], 'no space for it'),
+        ('What does she choose in the end?', ['vouchers today', 'a cash refund another day', 'to keep the fan'], 'vouchers today'),
+        ('When can she use the vouchers?', ['any time', 'only this month', 'only today'], 'any time'),
     ],
     'times': [
-        ('She can get a cash or card refund within ___ weeks of her purchase.', ['two', '2']),
-        ('Do the vouchers have an expiry date? ___ (yes / no)', ['no']),
-        ("The shop can't take the fan because they haven't got anywhere to ___ it.", ['put']),
+        ('With the receipt: money back within ___ weeks.', ['two', '2']),
     ],
+    # display order after the gist question: d = detail row, t = gap row (keeps the script order)
+    'order': ['d0', 'd1', 'd2', 't0', 'd3', 'd4', 'd5'],
 }
 
 # ---------------------------------------------------------------- model dialogue (buying jeans)
@@ -103,9 +107,9 @@ DIALOGUE = [
     ('A', 'Yes, within thirty days. Please keep the receipt.'),
 ]
 DLG_NAMES = {'A': 'Assistant', 'C': 'Customer'}
-DLG_Q = [
+DLG_Q = [  # answered in lines 2–7, before the notes card (lines 8–14)
+    ('Does the shop have the jeans in a size 32?', ['Yes', 'No'], 'Yes'),
     ('Why does he need a bigger size?', ['The jeans are too small.', 'The jeans are too long.'], 'The jeans are too small.'),
-    ('Why are the jeans cheaper today?', ['There is a discount.', 'They are damaged.'], 'There is a discount.'),
 ]
 CARD = [('Size that fits', '34', ['34', 'size34', 'thirtyfour']), ('Colour', 'blue', ['blue']),
         ('Price today', '£32', ['32', '£32', '32pounds', 'thirtytwo', 'thirtytwopounds']),
@@ -157,7 +161,7 @@ STRUCTS = [
                   ('Let me check. Yes, we have it in blue, too.', 'Để tôi kiểm tra. Có, chúng tôi cũng có màu xanh dương.')],
          tr=[('Bạn có đôi giày này cỡ 40 không?', 'Do you have these shoes in a size 40?'),
              ('Bạn có áo khoác này màu đen không?', 'Do you have this jacket in black?'),
-             ('Xin lỗi, chúng tôi chỉ có cỡ vừa.', 'Sorry, we only have it in a medium.')]),
+             ('Xin lỗi, chúng tôi chỉ có màu trắng.', 'Sorry, we only have it in white.')]),
     dict(name='Can I try it on?', q='Can I try it on?', vi_q='Tôi thử nó được không?',
          a='Of course. The fitting room is over there.', vi_a='Tất nhiên. Phòng thử đồ ở đằng kia.',
          model='Can I try it on?',
@@ -165,8 +169,8 @@ STRUCTS = [
                   ('Sure. How does it fit?', 'Được thôi. Nó có vừa không?'),
                   ('It fits perfectly. It really suits you!', 'Nó vừa khít. Rất hợp với bạn!')],
          tr=[('Tôi thử chiếc váy này được không?', 'Can I try this dress on?'),
-             ('Chiếc quần jean này vừa khít.', 'These jeans fit perfectly.'),
-             ('Màu đỏ rất hợp với bạn.', 'Red really suits you.')]),
+             ('Chiếc mũ lưỡi trai này vừa khít.', 'This cap fits perfectly.'),
+             ('Màu xanh lá rất hợp với cô ấy.', 'Green really suits her.')]),
     dict(name="It's too… / not … enough", q="It's too ___. / It isn't ___ enough.", vi_q='Nó quá ___. / Nó không đủ ___.',
          a='Would you like a bigger / smaller size?', vi_a='Bạn có muốn cỡ lớn hơn / nhỏ hơn không?',
          model='How does it fit?',
@@ -175,7 +179,7 @@ STRUCTS = [
                   ("It's too expensive for me.", 'Nó quá đắt đối với tôi.')],
          tr=[('Đôi giày này quá to.', 'These shoes are too big.'),
              ('Chiếc áo khoác này không đủ ấm.', "This jacket isn't warm enough."),
-             ('Nó quá đắt, vì vậy tôi không mua.', "It's too expensive, so I'm not buying it.")]),
+             ('Chiếc váy này quá ngắn, vì vậy tôi không mua.', "This dress is too short, so I'm not buying it.")]),
     dict(name="I'd like to exchange / return…", q="I'd like to exchange / return ___.", vi_q='Tôi muốn đổi / trả lại ___.',
          a='Do you have the receipt? / You can get a refund.', vi_a='Bạn có biên lai không? / Bạn có thể được hoàn tiền.',
          model='Can I help you?',
@@ -184,7 +188,7 @@ STRUCTS = [
                   ("It's a damaged product. Can I get a refund?", 'Đây là sản phẩm bị hỏng. Tôi được hoàn tiền không?')],
          tr=[('Tôi muốn đổi chiếc áo sơ mi này lấy màu khác.', "I'd like to exchange this shirt for a different colour."),
              ('Tôi muốn trả lại đôi giày này. Đây là biên lai.', "I'd like to return these shoes. Here's the receipt."),
-             ('Tôi có được hoàn tiền không?', 'Can I get a refund?')]),
+             ('Tôi không có biên lai. Tôi có thể đổi nó không?', "I don't have the receipt. Can I exchange it?")]),
 ]
 
 # ---------------------------------------------------------------- grammar box (too / enough)

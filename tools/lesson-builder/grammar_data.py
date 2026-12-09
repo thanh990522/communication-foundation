@@ -246,14 +246,14 @@ G['S08'] = [dict(
     ],
     notes=['<b>enough</b> đứng <b>sau</b> tính từ: ✅ big enough ❌ enough big', 'too small ≈ not big enough · big → bi<b>gg</b>er'],
     practice=dict(type='type', title='Type the missing word', items=[
-        ('This bag is ___ heavy. I can’t carry it.', ['too'], ''),
-        ('This room is big ___ for us.', ['enough'], ''),
-        ("The water isn't warm ___.", ['enough'], ''),
-        ('The music is ___ loud!', ['too'], ''),
-        ('I need a ___ bag. This one is too small.', ['bigger'], '(big)'),
-        ('The black one is ___ expensive than the blue one.', ['more'], ''),
-        ("These shoes are too small. They aren't big ___.", ['enough'], ''),
-        ('This shirt is ___ than that one.', ['cheaper'], '(cheap)'),
+        ('This suitcase is ___ heavy. I can’t lift it.', ['too'], ''),
+        ('The kitchen is big ___ for a table and six chairs.', ['enough'], ''),
+        ("The soup isn't hot ___. Can you warm it up?", ['enough'], ''),
+        ('The film is ___ long — three and a half hours!', ['too'], ''),
+        ('My phone is very old. I want a ___ one.', ['newer'], '(new)'),
+        ('The taxi is ___ expensive than the bus.', ['more'], ''),
+        ("I can't hear the radio. It isn't loud ___.", ['enough'], ''),
+        ('The market is ___ than the shopping centre.', ['cheaper'], '(cheap)'),
     ]))]
 
 G['S09'] = [dict(
