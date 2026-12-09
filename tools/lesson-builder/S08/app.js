@@ -100,7 +100,7 @@ function rolePlayInit(){
   $('rpNew').onclick=()=>{ let i; do{ i=Math.floor(Math.random()*DATA.SCENARIOS.length); }while(i===cur&&DATA.SCENARIOS.length>1); cur=i;
     const [em,item,size,col,bud,prob]=DATA.SCENARIOS[i];
     $('rpB1').innerHTML=`<div class="rpe">${em}</div><div class="rpl"><p>🛍 You want to buy <b>${esc(item)}</b>.</p><p>📏 Size: <b>${esc(size)}</b> · 🎨 Colour: <b>${esc(col)}</b></p><p>👛 Your budget: <b>£${bud}</b></p><p class="muted">Assistant: you have it in <b>${esc(DATA.COLOURS[(DATA.COLOURS.indexOf(col)+1)%DATA.COLOURS.length])}</b> only. Offer a discount!</p></div>`;
-    $('rpB2').innerHTML=`<div class="rpe">${em}💔</div><div class="rpl"><p>🔁 One week later…</p><p>😟 Problem: <b>${esc(prob)}</b></p><p>🧾 You have the receipt.</p><p class="muted">Customer: refund or exchange? Tell the story with the linkers!</p></div>`;
+    $('rpB2').innerHTML=`<div class="rpe">${em}💔</div><div class="rpl"><p>🔁 One week later…</p><p>😟 Problem: <b>${esc(prob)}</b></p><p>🧾 You have the receipt.</p><p class="muted">Assistant: check the shop policy (14 days). Customer: tell the story with the linkers!</p></div>`;
     show(1); const c=$('rpS1'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); };
   $('rpNext').onclick=()=>{ if(cur<0) return; show(stage===1?2:1); };
 }

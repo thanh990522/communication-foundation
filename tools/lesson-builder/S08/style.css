@@ -714,3 +714,4 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .pol small{display:block;font-size:13.5px;font-weight:600;color:var(--blue);margin-top:3px}
 .polb .fr{padding:5px 10px}.polb .fr-l{font-size:13.5px}
 .ocl span{font-size:14.5px;color:var(--navy);line-height:1.3}.ocl.ok span{color:#15803D}
+.col .lkr{padding:8px 10px;gap:5px}.col .lkr .rh{font-size:15px}.col .lkrs{gap:5px}.col .lkrs span{font-size:13px;padding:1px 7px}

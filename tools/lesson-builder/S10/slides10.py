@@ -140,7 +140,7 @@ S.append(slide('Two truths and a lie', head('Speaking · Game', 'c-speak', "Two 
       <div class="card ttsteps">
         <div class="tts"><b>1</b><span>Speaker: say <b>3 sentences</b> about the topic — 2 true, 1 false.<br><i>Last weekend, I visited a local market. I stayed overnight at my friend's house. I didn't eat any street food.</i></span></div>
         <div class="tts"><b>2</b><span>Listeners: find the lie!<br><i>I think you didn't stay overnight at your friend's house!</i></span></div>
-        <div class="tts"><b>3</b><span>Speaker: <i>Yes, that's the lie! / No — I really stayed there! I was exhausted, but it was worth it.</i></span></div>
+        <div class="tts"><b>3</b><span>Speaker: <i>Yes, that's the lie! / No — I really stayed there! It was a memorable night.</i></span></div>
       </div>
     </div>
     <div class="col" style="width:290px;flex:none;gap:10px">

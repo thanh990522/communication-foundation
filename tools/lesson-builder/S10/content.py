@@ -122,9 +122,9 @@ STORY_EVENTS = [  # emoji, past (Last weekend, I … / Then I …), base form (I
     ('🏨', 'stayed overnight with friends', 'stay overnight with friends'), ('🍜', 'ate street food', 'eat street food'),
     ('📸', 'took lots of photos', 'take lots of photos'), ('👨‍👩‍👧', 'met my cousins', 'meet my cousins'),
     ('🎬', 'watched a film', 'watch a film'), ('🌊', 'went to the beach', 'go to the beach'),
-    ('🛍', 'bought some souvenirs', 'buy some souvenirs'), ('🏠', 'returned home late', 'return home late')]
+    ('🛍', 'bought some souvenirs', 'buy some souvenirs'), ('🎮', 'played games with my friends', 'play games with my friends')]
 BEST = ['the street food', 'the night market', 'the beautiful view', 'meeting new people']
-ALTHOUGH = ['it rained', 'it was very hot', 'the bus was late', 'I was tired']
+ALTHOUGH = ['it rained', 'it was very hot', 'the bus was late', 'it was very crowded']
 
 # ---------------------------------------------------------------- speaking: two truths and a lie
 TRUTH_TOPICS = ['last weekend', 'yesterday', 'last Sunday', 'last summer', 'your last trip', 'last night']
@@ -182,6 +182,6 @@ STRUCTS = [
 
 # ---------------------------------------------------------------- speaking frame: my weekend story (the lesson's structures)
 STORY_FRAME = [('', 'Last weekend, I {…}. Then I {…}. After that, I {…}.'),
-               ('', 'I had a chance to {…}.'),
-               ('', 'The best part was {…}.'),
-               ('', 'Although {…}, I was {exhausted}, but it was worth it!')]
+               ('', 'I had a chance to {…}. The best part was {…}.'),
+               ('', 'Although {it rained}, it was a memorable weekend.'),
+               ('', 'In the end, I returned home. I was {exhausted}, but it was worth it!')]

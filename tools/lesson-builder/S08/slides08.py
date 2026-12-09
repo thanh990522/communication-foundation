@@ -154,7 +154,6 @@ S.append(slide('Two linked role-plays', head('Speaking · Role-play', 'c-speak',
         <div class="rps" id="rpS2"><div class="rpn">2 · RETURN IT 🔁 <small>one week later</small></div><div class="rpb" id="rpB2"><span class="muted">After role-play 1…</span></div>
           {frame(C.RETURN_FRAME, '🗣 Say it like this', C.ROLES, 'C = customer · A = assistant', cls='rpfr')}</div>
       </div>
-      <div class="card lkr"><div class="rh">🔗 Linkers for role-play 2:</div><div class="lkrs">{LKR}</div></div>
     </div>
     <div class="col" style="width:300px;flex:none;gap:10px">
       <button class="btn y" id="rpNew">🎲 New shopping card</button>
@@ -162,6 +161,7 @@ S.append(slide('Two linked role-plays', head('Speaking · Role-play', 'c-speak',
       <div class="card tkc"><div id="tkTime" class="tkt">1:30</div><div class="tbar"><i id="tkBar"></i></div></div>
       <button class="btn ghost" id="tkStart">⏱ Start 90 seconds</button>
       <div class="tip" style="font-size:15px">👥 Then swap: customer ↔ shop assistant.</div>
+      <div class="card lkr"><div class="rh">🔗 Linkers for role-play 2:</div><div class="lkrs">{LKR}</div></div>
     </div>
   </div>
 '''))

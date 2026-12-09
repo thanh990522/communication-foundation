@@ -80,12 +80,12 @@ LISTEN = {
     'qs': [  # script order · one point each · no question gives away another
         ('mc', 'Where is the helpdesk?', ['at baggage reclaim', 'at check-in', 'at the exit'], 'at baggage reclaim'),
         ('mc', 'Where exactly is it?', ['on the right as you go in', 'on the left as you go in', 'upstairs, next to the café'], 'on the right as you go in'),
-        ('mc', 'Which describes her suitcase?', ['small, green, with wheels', 'big, green, with wheels', 'small, black, with wheels'], 'small, green, with wheels'),
-        ('mc', 'Where does she think she left it?', ['on the plane', 'at the check-in desk', 'in a café'], 'on the plane'),
-        ('mc', 'Did she check the bag in?', ['No — her ticket was hand luggage only.', 'Yes — at the check-in desk.', 'Yes — but it arrived late.'], 'No — her ticket was hand luggage only.'),
-        ('mc', 'Where did she take the bag down from?', ['the overhead locker', 'the seat next to her', 'the baggage belt'], 'the overhead locker'),
-        ('mc', 'Will she get it back?', ["The man isn't sure yet.", 'Yes, later today.', "No, it's too late."], "The man isn't sure yet."),
-        ('mc', 'What does he ask her at the end?', ['Which flight were you on?', "What's your name?", "What's inside the bag?"], 'Which flight were you on?'),
+        ('mc', 'Which describes the suitcase?', ['small, green, with wheels', 'big, green, with wheels', 'small, black, with wheels'], 'small, green, with wheels'),
+        ('mc', 'Where does the passenger think the bag is?', ['on the plane', 'at the check-in desk', 'in a café'], 'on the plane'),
+        ('mc', 'Did the passenger check the bag in?', ['No — the ticket was hand luggage only.', 'Yes — at the check-in desk.', 'Yes — but it arrived late.'], 'No — the ticket was hand luggage only.'),
+        ('mc', 'Where did the passenger take the bag down from?', ['the overhead locker', 'the next seat', 'the baggage belt'], 'the overhead locker'),
+        ('mc', 'Will the passenger get the bag back?', ["The help desk isn't sure yet.", 'Yes, later today.', "No, it's too late."], "The help desk isn't sure yet."),
+        ('mc', 'What does the help desk ask at the end?', ['Which flight were you on?', "What's your name?", "What's inside the bag?"], 'Which flight were you on?'),
     ],
 }
 

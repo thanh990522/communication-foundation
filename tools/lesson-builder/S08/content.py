@@ -134,8 +134,8 @@ SCENARIOS = [  # emoji, item, size, colour, budget, problem
     ('🧥', 'a jacket', 'medium', 'black', 50, 'The zip is broken.'),
     ('👟', 'trainers', 'size 42', 'white', 60, "They aren't big enough."),
     ('👖', 'jeans', 'size 32', 'blue', 40, "They aren't long enough."),
-    ('🧣', 'a scarf', 'one size', 'green', 15, "It's a damaged product. There's a hole in it."),
-    ('👕', 'a T-shirt', 'large', 'yellow', 12, "It doesn't suit you."),
+    ('👔', 'a shirt', 'medium', 'green', 30, "It's a damaged product. There's a hole in it."),
+    ('👕', 'a T-shirt', 'large', 'yellow', 12, "It doesn't suit me."),
     ('👗', 'a dress', 'small', 'red', 45, "It's too big."),
 ]
 COLOURS = ['black', 'white', 'blue', 'green', 'red', 'yellow']
@@ -229,13 +229,13 @@ BUY_FRAME = [
     ('C', 'It fits perfectly! How much is it?'),
     ('A', "It's £{50}, but we're offering a {10%} discount today."),
 ]
-RETURN_FRAME = [
-    ('C', "I'd like to {return / exchange} this {jacket}."),
-    ('C', 'At first {it was OK}, but {the zip is broken}.'),
-    ('A', 'Do you have the receipt?'),
-    ('C', "Yes, here's the receipt. Can I get a refund, please?"),
-    ('A', "Sorry, {it's after 14 days}, therefore you can only {exchange it}."),
-    ('C', 'OK. Can I have {a bigger size} instead?'),
+RETURN_FRAME = [   # one week later + receipt → shop policy: refund or exchange
+    ('C', "I'd like to {return} this {jacket} because {it's damaged}."),
+    ('A', 'I see. Do you have the receipt?'),
+    ('C', "Yes, here's the receipt. At first {it was OK}, but {now the zip is broken}."),
+    ('A', "I'm sorry. You bought it {last week}, therefore you can get a refund or exchange it."),
+    ('C', "Can I exchange it for {a new one} instead? / I'd like a refund, please."),
+    ('A', 'Of course. Here you are.'),
 ]
 DESK_FRAME = [('A', 'Hello. Can I help you? … Do you have the receipt?')]
 SHOP_ASK = [('size', '📏', 'Do you have it in {a medium}?'), ('colour', '🎨', 'Do you have it in {black}?'),

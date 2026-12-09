@@ -81,7 +81,7 @@ function edInit(){
 }
 /* ---------- my weekend story */
 function storyInit(){
-  /* the story follows the lesson's template: Last weekend, I… Then I… After that, I… · I had a chance to… · The best part was… · Although…, I was exhausted, but it was worth it! */
+  /* the story follows the lesson's template: Last weekend, I… Then I… After that, I… · I had a chance to… · The best part was… · Although…, it was a memorable weekend. · In the end, I returned home. I was exhausted, but it was worth it! */
   const $=id=>document.getElementById(id); let pick=[], al='', best='';
   const draw=()=>{ document.querySelectorAll('.sev').forEach(b=>{ const k=pick.indexOf(+b.dataset.sev); b.classList.toggle('sel',k>=0); b.dataset.k=k>=0?k+1:''; });
     document.querySelectorAll('.sal').forEach(b=>b.classList.toggle('ok',b.dataset.al===al));
@@ -89,8 +89,9 @@ function storyInit(){
     if(!pick.length&&!al&&!best){ $('stTx').innerHTML='<span class="muted">Your story appears here. Then tell it to your partner!</span>'; return; }
     const E=pick.map(i=>DATA.STORY_EVENTS[i]), gap='<span class="muted">…</span>', past=k=>E[k]?esc(E[k][1]):gap;
     const lines=[`<b>Last weekend, I</b> ${past(0)}. <b>Then I</b> ${past(1)}. <b>After that, I</b> ${past(2)}.`,
-      `<b>I had a chance to</b> ${E[3]?esc(E[3][2]):gap}.`, `<b>The best part was</b> ${best?esc(best):gap}.`,
-      `<b>Although</b> ${al?esc(al):gap}, <b>I was</b> exhausted, <b>but it was worth it!</b>`];
+      `<b>I had a chance to</b> ${E[3]?esc(E[3][2]):gap}. <b>The best part was</b> ${best?esc(best):gap}.`,
+      `<b>Although</b> ${al?esc(al):gap}, <b>it was a memorable weekend.</b>`,
+      `<b>In the end, I returned home. I was exhausted, but it was worth it!</b>`];
     $('stTx').innerHTML=lines.map(l=>`<p>${l}</p>`).join(''); };
   document.querySelectorAll('.sev').forEach(b=>b.onclick=()=>{ const i=+b.dataset.sev, k=pick.indexOf(i); if(k>=0) pick.splice(k,1); else if(pick.length<4) pick.push(i); draw(); });
   document.querySelectorAll('.sal').forEach(b=>b.onclick=()=>{ al=al===b.dataset.al?'':b.dataset.al; draw(); });

@@ -16,7 +16,7 @@ PROBLEMS = [
     ('👕', 'I got the wrong colour.', 'C'),
     ('📱', 'My phone screen is broken.', 'R'),
     ('🏠', 'The driver went to the wrong address.', 'D'),
-    ('💳', 'I paid two times for one order.', 'C'),
+    ('💳', 'I paid twice for one order.', 'C'),
     ('❄️', "My fridge isn't cold.", 'R'),
     ('🚪', "I wasn't at home. Where is my parcel?", 'D'),
 ]
@@ -27,7 +27,7 @@ CALL = [  # stage, linker, line, vi
     ('Problem', 'First', 'First, there seems to be a problem with the delivery. It is five days late.', 'Trước tiên, có vẻ như có vấn đề với việc giao hàng. Nó trễ năm ngày.'),
     ('Why', 'because', "I need it this week because it's a birthday present.", 'Tôi cần nó trong tuần này vì nó là quà sinh nhật.'),
     ('Request', 'if possible', 'Could you check the delivery status for me, if possible?', 'Bạn có thể kiểm tra tình trạng giao hàng giúp tôi được không, nếu có thể?'),
-    ('Options', 'therefore', "It's lost? Therefore, what are my options?", 'Nó bị thất lạc à? Vì vậy, tôi có những lựa chọn nào?'),
+    ('Options', 'therefore', "The parcel is lost, therefore I need a new one. What are my options?", 'Bưu kiện bị thất lạc, vì vậy tôi cần một cái mới. Tôi có những lựa chọn nào?'),
     ('Confirm', 'Finally', "Finally, could you confirm the details? A new one on Friday, and no extra charge.", 'Cuối cùng, bạn có thể xác nhận lại thông tin không? Một cái mới vào thứ Sáu, và không có phí thêm.'),
 ]
 
@@ -134,8 +134,8 @@ DIALOGUE = [
     ('A', 'You can get a refund, or we can send a replacement.'),
     ('C', "I'd like to request a replacement, because I use it every day. Do I need to pay an extra charge?"),
     ('A', "No, there's no extra charge. Are you available on Friday morning?"),
-    ('C', 'Yes, I am. Could you deliver it before ten, if possible?'),
-    ('A', 'Sure. Therefore, the driver will come between eight and ten.'),
+    ('C', 'Yes, I am. I start work at ten, therefore I need it early. Could you deliver it before ten, if possible?'),
+    ('A', 'Sure. The driver will come between eight and ten.'),
     ('C', 'Great. Finally, could you confirm the details, please?'),
     ('A', 'Of course. A new coffee machine, on Friday morning, between eight and ten, with no extra charge.'),
     ('C', 'Perfect. Thank you for your help!'),
@@ -219,13 +219,15 @@ STRUCTS = [
 # ---------------------------------------------------------------- speaking frame: the 2-minute service call (change only the {slots})
 ROLES = {'C': 'C', 'A': 'A'}   # C = caller · A = agent
 CALL_FRAME = [
-    ('C', "Hello. I'm calling about {my new headphones}."),
-    ('C', 'There seems to be a problem with {the delivery}. {They are five days late.}'),
+    ('C', "Hello. My name is {Linh}. I'm calling about {my new headphones}."),
+    ('C', 'First, there seems to be a problem with {the delivery}. {They are five days late.}'),
     ('A', "I'm sorry to hear that. Could I have your {order number}, please?"),
-    ('C', 'Could you check {the delivery status} for me, please?'),
+    ('C', "I need {them this week} because {I'm going on a trip}."),
+    ('C', 'Could you check {the delivery status} for me, if possible?'),
+    ('A', 'Of course. Let me check… {They are still in the warehouse.}'),
     ('C', 'What are my options?'),
-    ('A', 'You can {get a refund}, or we can {send them by express}.'),
-    ('C', "I'd like {the express delivery}, please. Is there an extra charge?"),
-    ('C', 'Could you confirm the details, please?'),
+    ('A', 'You can {get a refund}, or we can {send them by express on Thursday}.'),
+    ('C', "I'd like {the express delivery}, please. Do I need to pay an extra charge?"),
+    ('C', 'Finally, could you confirm the details, please?'),
     ('A', 'Sure. {Express delivery} on {Thursday}, {no extra charge}.'),
 ]
