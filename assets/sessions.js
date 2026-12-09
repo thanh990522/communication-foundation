@@ -102,7 +102,7 @@ window.SESSIONS = [
   "week": 3,
   "title": "Everyday Services & Polite Requests",
   "goal": "Yêu cầu dịch vụ, giải thích vấn đề và xác nhận giải pháp.",
-  "status": "closed",
+  "status": "live",
   "url": "lessons/S09/",
   "zip": "lessons/S09/S09_Audio_MP3.zip",
   "offline": "lessons/S09/S09_offline.html",
