@@ -62,17 +62,6 @@ def listen_slides(slide, head, L, art, sid):
                       f'<span class="ls-qt">{qt}</span></div><div class="ls-key"></div></div>')
     m, s = divmod(int(L['dur']), 60)
     rows = (len(qs) + 1) // 2
-    one = slide(f'Listening: {L["slide"]}', head('Listening · 1 / 2', 'c-listen', f'{e(L["slide"])} — <em>listen &amp; answer</em>') + f'''  <div class="ls">
-    <aside class="ls-side">
-      <div class="ls-art">{art}</div>
-      <div class="card ls-player"><div class="ls-pt">🎧 {e(L['title'])}</div><div class="ls-pb">{_players(L)}</div>
-        <div class="ls-meta">⏱ {m}:{s:02d} · real conversation</div></div>
-      <ol class="ls-steps"><li><b>Listen</b> — choose / write</li><li><b>Listen again</b> — check</li><li><b>✓ Check</b> → read the script</li></ol>
-      <div class="ls-act"><button class="btn y" data-lscheck>✓ Check</button><button class="btn sm ghost" data-lsreset>↺</button><span class="ls-score" data-lsscore>– / {len(qs)}</span></div>
-    </aside>
-    <div class="ls-qs" style="grid-template-rows:repeat({rows},1fr)">{cards}</div>
-  </div>
-''')
 
     names = list(L['names'])
     def text(t):
@@ -81,15 +70,34 @@ def listen_slides(slide, head, L, art, sid):
             out += e(t[k:mt.start()]) + f'<mark class="ls-ev"><i>{mt.group(1)}</i>{e(mt.group(2))}</mark>'
             k = mt.end()
         return out + e(t[k:])
-    bub = ''.join(f'<div class="ls-b sp{names.index(w)}"><b>{e(L["names"][w])}</b><span>{text(t)}</span></div>' for w, t in L['script'])
+    lines = [f'<div class="ls-b sp{names.index(w)}"><b>{e(L["names"][w])}</b><span>{text(t)}</span></div>' for w, t in L['script']]
     words = sum(len(t.split()) for _, t in L['script'])
     size = 'xl' if words < 120 else 'm'   # one column for a short script; font size is fitted in the browser
+    if size == 'm':
+        # two explicit columns, split in script order where the running length is closest to half
+        # (browser column balancing can push the last lines into a hidden third column)
+        ln = [len(t) + 12 for _, t in L['script']]
+        cut = min(range(1, len(ln)), key=lambda k: abs(sum(ln[:k]) - sum(ln[k:])))
+        bub = f'<div class="ls-col">{"".join(lines[:cut])}</div><div class="ls-col">{"".join(lines[cut:])}</div>'
+    else:
+        bub = ''.join(lines)
     gl = ''.join(f'<span><b>{e(a)}</b> {e(b)}</span>' for a, b in L.get('gloss', []))
-    two = slide(f'Script: {L["slide"]}', head('Listening · 2 / 2', 'c-listen', f'{e(L["slide"])} — <em>read the script</em>') + f'''  <div class="ls2">
-    <div class="ls-bar"><div class="ls-pb">{_players(L)}</div><button class="btn y" data-lsshow>💡 Show answers</button>
-      <div class="ls-gl">{gl}</div></div>
-    <div class="card ls-scr {size}" style="--nc:{max(len(n) for n in L['names'].values())}">{bub}</div>
-    <div class="ls-src">Audio &amp; transcript: {e(L['source'])}</div>
+
+    return [slide(f'Listening: {L["slide"]}', head('Listening', 'c-listen', f'{e(L["slide"])} — <em>a real conversation</em>') + f'''  <div class="ls">
+    <aside class="ls-side">
+      <div class="ls-art">{art}</div>
+      <div class="card ls-player"><div class="ls-pt">🎧 {e(L['title'])}</div><div class="ls-pb">{_players(L)}</div>
+        <div class="ls-meta">⏱ {m}:{s:02d} · listen twice</div></div>
+      <div class="ls-act"><button class="btn y" data-lscheck>✓ Check</button><button class="btn sm ghost" data-lsreset title="Reset">↺</button><span class="ls-score" data-lsscore>– / {len(qs)}</span></div>
+      <button class="btn ls-sbtn" data-lsscript>📜 Show script</button>
+    </aside>
+    <div class="ls-main">
+      <div class="ls-qs" style="grid-template-rows:repeat({rows},1fr)">{cards}</div>
+      <div class="card ls-ov" hidden>
+        <div class="ls-bar"><b class="ls-ovt">📜 Script</b><button class="btn sm y" data-lsshow>💡 Show answers</button><div class="ls-gl">{gl}</div></div>
+        <div class="ls-scr {size}" style="--nc:{max(len(n) for n in L['names'].values())}">{bub}</div>
+        <div class="ls-src">Audio &amp; transcript: {e(L['source'])}</div>
+      </div>
+    </div>
   </div>
-''')
-    return [one, two]
+''')]

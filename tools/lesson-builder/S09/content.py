@@ -215,3 +215,17 @@ STRUCTS = [
              ('Tôi muốn yêu cầu một sản phẩm thay thế.', "I'd like to request a replacement."),
              ('Tôi có phải trả thêm phí không?', 'Do I need to pay an extra charge?')]),
 ]
+
+# ---------------------------------------------------------------- speaking frame: the 2-minute service call (change only the {slots})
+ROLES = {'C': 'C', 'A': 'A'}   # C = caller · A = agent
+CALL_FRAME = [
+    ('C', "Hello. I'm calling about {my new headphones}."),
+    ('C', 'There seems to be a problem with {the delivery}. {They are five days late.}'),
+    ('A', "I'm sorry to hear that. Could I have your {order number}, please?"),
+    ('C', 'Could you check {the delivery status} for me, please?'),
+    ('C', 'What are my options?'),
+    ('A', 'You can {get a refund}, or we can {send them by express}.'),
+    ('C', "I'd like {the express delivery}, please. Is there an extra charge?"),
+    ('C', 'Could you confirm the details, please?'),
+    ('A', 'Sure. {Express delivery} on {Thursday}, {no extra charge}.'),
+]

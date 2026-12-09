@@ -117,9 +117,13 @@ CARD = [('City', 'Da Lat', ['dalat', 'đàlạt']), ('Event', 'a flower festival
         ('Best part', 'the night market', ['nightmarket', 'thenightmarket']), ('Returned', 'Sunday evening', ['sundayevening', 'onsundayevening', 'sunday'])]
 
 # ---------------------------------------------------------------- speaking: build my weekend story
-STORY_EVENTS = [('🛒', 'visited a local market'), ('🎉', 'attended a weekend event'), ('🏨', 'stayed overnight with friends'),
-                ('🍜', 'ate street food'), ('📸', 'took lots of photos'), ('👨‍👩‍👧', 'met my cousins'), ('🎬', 'watched a film'),
-                ('🌊', 'went to the beach'), ('🛍', 'bought some souvenirs'), ('🏠', 'returned home late')]
+STORY_EVENTS = [  # emoji, past (Last weekend, I … / Then I …), base form (I had a chance to …)
+    ('🛒', 'visited a local market', 'visit a local market'), ('🎉', 'attended a weekend event', 'attend a weekend event'),
+    ('🏨', 'stayed overnight with friends', 'stay overnight with friends'), ('🍜', 'ate street food', 'eat street food'),
+    ('📸', 'took lots of photos', 'take lots of photos'), ('👨‍👩‍👧', 'met my cousins', 'meet my cousins'),
+    ('🎬', 'watched a film', 'watch a film'), ('🌊', 'went to the beach', 'go to the beach'),
+    ('🛍', 'bought some souvenirs', 'buy some souvenirs'), ('🏠', 'returned home late', 'return home late')]
+BEST = ['the street food', 'the night market', 'the beautiful view', 'meeting new people']
 ALTHOUGH = ['it rained', 'it was very hot', 'the bus was late', 'I was tired']
 
 # ---------------------------------------------------------------- speaking: two truths and a lie
@@ -175,3 +179,9 @@ STRUCTS = [
              ('Tôi đã rất mệt, nhưng tôi thích trải nghiệm đó.', 'I was very tired, but I enjoyed the experience.'),
              ('Chúng tôi trở về nhà lúc nửa đêm.', 'We returned home at midnight.')]),
 ]
+
+# ---------------------------------------------------------------- speaking frame: my weekend story (the lesson's structures)
+STORY_FRAME = [('', 'Last weekend, I {…}. Then I {…}. After that, I {…}.'),
+               ('', 'I had a chance to {…}.'),
+               ('', 'The best part was {…}.'),
+               ('', 'Although {…}, I was {exhausted}, but it was worth it!')]

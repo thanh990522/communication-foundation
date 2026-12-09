@@ -218,3 +218,26 @@ DESK_SAY = ['No problem. You can get a refund or exchange it.',
 
 # ---------------------------------------------------------------- role-play 2 linker frame
 LINKERS = [('At first', 'Lúc đầu'), ('but', 'nhưng'), ('because', 'bởi vì'), ('therefore', 'vì vậy'), ('instead', 'thay vào đó')]
+
+# ---------------------------------------------------------------- speaking frames (copy the pattern, change only the {slots})
+ROLES = {'C': 'C', 'A': 'A'}   # C = customer · A = shop assistant
+BUY_FRAME = [
+    ('C', 'Excuse me. Do you have this {jacket} in {a medium / black}?'),
+    ('A', 'Yes, we do. / Sorry, we only have it in {white}.'),
+    ('C', 'Can I try it on?'),
+    ('C', "It's too {small}. / It isn't {long} enough. Do you have a {bigger} size?"),
+    ('C', 'It fits perfectly! How much is it?'),
+    ('A', "It's £{50}, but we're offering a {10%} discount today."),
+]
+RETURN_FRAME = [
+    ('C', "I'd like to {return / exchange} this {jacket}."),
+    ('C', 'At first {it was OK}, but {the zip is broken}.'),
+    ('A', 'Do you have the receipt?'),
+    ('C', "Yes, here's the receipt. Can I get a refund, please?"),
+    ('A', "Sorry, {it's after 14 days}, therefore you can only {exchange it}."),
+    ('C', 'OK. Can I have {a bigger size} instead?'),
+]
+DESK_FRAME = [('A', 'Hello. Can I help you? … Do you have the receipt?')]
+SHOP_ASK = [('size', '📏', 'Do you have it in {a medium}?'), ('colour', '🎨', 'Do you have it in {black}?'),
+            ('price', '💷', 'How much is it? Do you offer a {discount}?'),
+            ('return', '🔁', "Can I {return / exchange} it if it {doesn't fit}?")]

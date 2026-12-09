@@ -1,3 +1,4 @@
+from frames import frame, slots
 # Slides for S10 — executed inside build.py (uses slide, head, pb, e, P, C, I, qr_svg, HW_URL, struct_slide)
 S = []
 S.append(slide('Cover', '''  <span class="chip c-input">Week 04 · Session 10</span>
@@ -118,15 +119,17 @@ S.append(slide("Model dialogue: Nam's weekend", head('Model dialogue', 'c-listen
 '''))
 
 # my weekend story builder
-EV = ''.join(f'<button class="sev" data-sev="{i}"><span>{em}</span>{e(t)}</button>' for i, (em, t) in enumerate(C.STORY_EVENTS))
+EV = ''.join(f'<button class="sev" data-sev="{i}"><span>{em}</span>{e(t)}</button>' for i, (em, t, b) in enumerate(C.STORY_EVENTS))
+BE = ''.join(f'<button class="opt sbe" data-be="{e(a)}">{e(a)}</button>' for a in C.BEST)
 AL = ''.join(f'<button class="opt sal" data-al="{e(a)}">{e(a)}</button>' for a in C.ALTHOUGH)
-S.append(slide('My weekend story', head('Speaking · Story builder', 'c-speak', 'My weekend story — <em>first → then → in the end</em>') + f'''  <div class="row" style="gap:16px;flex:1;min-height:0">
+S.append(slide('My weekend story', head('Speaking · Story builder', 'c-speak', 'My weekend story — <em>use the template</em>') + f'''  <div class="row" style="gap:16px;flex:1;min-height:0">
     <div class="col" style="width:420px;flex:none;gap:8px">
       <div class="rh2">1️⃣ Click 4 things you did — in order</div><div class="sevs">{EV}</div>
-      <div class="rh2">2️⃣ Although…</div><div class="sals">{AL}</div>
+      <div class="rh2">2️⃣ The best part was…</div><div class="sals">{BE}</div>
+      <div class="rh2">3️⃣ Although…</div><div class="sals">{AL}</div>
       <button class="btn sm ghost" id="stReset">↺ Start again</button>
     </div>
-    <div class="card stout"><div class="rh">🗣 My story <span class="muted" id="stN">0 / 4</span></div><div id="stTx" class="sttx"><span class="muted">Your story appears here. Then tell it to your partner!</span></div></div>
+    <div class="card stout">{frame(C.STORY_FRAME, '🧩 Story template — change only the blue part', cls='stfr')}<div class="rh">🗣 My story <span class="muted" id="stN">0 / 4</span></div><div id="stTx" class="sttx"><span class="muted">Your story appears here. Then tell it to your partner!</span></div></div>
   </div>
 '''))
 

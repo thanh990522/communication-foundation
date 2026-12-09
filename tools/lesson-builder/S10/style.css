@@ -818,3 +818,10 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .qfq b{font-size:44px;color:var(--navy)}.qfq span{font-size:18px;color:var(--muted);font-weight:700}
 .qfin{width:260px;height:56px;border:3px solid var(--line);border-radius:14px;padding:0 14px;font-size:28px;font-weight:800;color:var(--navy);text-align:center}
 .qfin.ok{border-color:var(--green);background:var(--green-soft)}.qfin.no{border-color:var(--red);background:var(--red-soft)}
+
+/* story template */
+.stfr{flex:none}.stfr .fr-l{font-size:15.5px}
+.sttx{font-size:19px}
+.sals .sbe.ok,.sals .sal.ok{background:var(--green-soft);border-color:var(--green)}
+.sals .opt{height:auto;min-height:30px;padding:3px 10px;font-size:14px;white-space:nowrap;line-height:1.2}
+.sev{padding:4px 8px;font-size:14px}.sev span{font-size:19px}

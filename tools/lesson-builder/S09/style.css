@@ -771,3 +771,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .qrq{text-align:center;display:flex;flex-direction:column;gap:8px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px}
 .qrq b{font-size:28px;color:var(--navy)}.qrq span{font-size:17px;color:var(--muted);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
 .qros{display:flex;flex-direction:column;gap:8px}.qros .opt{height:auto;min-height:50px;font-size:19px;white-space:normal}
+
+/* service call: template column */
+.sccard{width:250px}
+.sctop{gap:8px;align-items:stretch}.sctop .btn{white-space:nowrap}
+.sctk{flex:1;padding:4px 10px;display:flex;flex-direction:column;justify-content:center}.sctk .tkt{font-size:26px}
+.scfr{flex:1}.scfr .fr-l{font-size:15.6px}.scfr{gap:6px}

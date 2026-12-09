@@ -1,3 +1,4 @@
+from frames import frame, slots, CSS as FRAME_CSS
 # Slides for S08 — executed inside build.py (uses slide, head, pb, e, P, C, I, qr_svg, HW_URL, struct_slide)
 S = []
 S.append(slide('Cover', '''  <span class="chip c-input">Week 03 · Session 08</span>
@@ -149,12 +150,11 @@ S.append(slide('Two linked role-plays', head('Speaking · Role-play', 'c-speak',
     <div class="col grow" style="gap:10px;min-width:0">
       <div class="rpst">
         <div class="rps on" id="rpS1"><div class="rpn">1 · BUY IT 🛍</div><div class="rpb" id="rpB1"><span class="muted">Draw a shopping card.</span></div>
-          <div class="rpf">Do you have this in…? · Can I try it on? · It's too… / It isn't … enough. · How much…?</div></div>
+          {frame(C.BUY_FRAME, '🗣 Say it like this', C.ROLES, 'C = customer · A = assistant', cls='rpfr')}</div>
         <div class="rps" id="rpS2"><div class="rpn">2 · RETURN IT 🔁 <small>one week later</small></div><div class="rpb" id="rpB2"><span class="muted">After role-play 1…</span></div>
-          <div class="rpf">I'd like to return / exchange… · Here's the receipt. · Can I get a refund?</div></div>
+          {frame(C.RETURN_FRAME, '🗣 Say it like this', C.ROLES, 'C = customer · A = assistant', cls='rpfr')}</div>
       </div>
-      <div class="card lkr"><div class="rh">🔗 In role-play 2, tell the story:</div><div class="lkrs">{LKR}</div>
-        <div class="lkre">“<b>At first</b> they were OK, <b>but</b> after one day the zip broke. I'd like a refund <b>because</b> it's damaged.” — “I'm sorry. <b>Therefore</b> you can get a refund. Or would you like a new one <b>instead</b>?”</div></div>
+      <div class="card lkr"><div class="rh">🔗 Linkers for role-play 2:</div><div class="lkrs">{LKR}</div></div>
     </div>
     <div class="col" style="width:300px;flex:none;gap:10px">
       <button class="btn y" id="rpNew">🎲 New shopping card</button>
@@ -168,11 +168,11 @@ S.append(slide('Two linked role-plays', head('Speaking · Role-play', 'c-speak',
 
 # 17 real-life task: ask an online shop
 SH = C.SHOP
-CHK = ''.join(f'<div class="ocl" id="oc_{k}"><i>☐</i>{t}</div>' for k, t in (('size', '📏 size'), ('colour', '🎨 colour'), ('price', '💷 price'), ('return', '🔁 returns')))
+CHK = ''.join(f'<div class="ocl" id="oc_{k}"><i>☐</i><span>{ic} {slots(t)}</span></div>' for k, ic, t in C.SHOP_ASK)
 S.append(slide('Real-life task: online shop', head('Real-life task', 'c-speak', 'Ask an <em>online shop</em> — say it, then type it') + f'''  <div class="row" style="gap:16px;flex:1;min-height:0">
     <div class="col" style="width:300px;flex:none;gap:10px">
       <div class="card oprod"><div class="ope">{SH['emoji']}</div><b>{e(SH['item'])}</b><span class="opp">{SH['price']}</span><span class="muted">{e(SH['name'])} · ⭐⭐⭐⭐⭐</span></div>
-      <div class="card ochk"><div class="rh">✅ Ask about…</div>{CHK}</div>
+      <div class="card ochk"><div class="rh">✅ Ask like this — change the <span class="fr-s">blue</span> words</div>{CHK}</div>
     </div>
     <div class="card ochat">
       <div class="och">💬 {e(SH['name'])} · Live chat <span class="odot"></span></div>
@@ -184,10 +184,11 @@ S.append(slide('Real-life task: online shop', head('Real-life task', 'c-speak', 
 '''))
 
 # 18 game: returns desk
-POL = ''.join(f'<div class="pol">{e(p)}</div>' for p in C.POLICY)
+SAY_FOR = [0, 2, 1, 3]   # POLICY line → DESK_SAY sentence
+POL = ''.join(f'<div class="pol">{e(p)}<small>🗣 {e(C.DESK_SAY[SAY_FOR[i]])}</small></div>' for i, p in enumerate(C.POLICY))
 OPT = ''.join(f'<button class="opt rdo" data-rd="{i}">{e(o)}</button>' for i, o in enumerate(C.OPTIONS))
 S.append(slide('Game: Returns desk', head('Game', 'c-prac', 'Returns desk — <em>what can you offer?</em>') + f'''  <div class="row" style="gap:16px;flex:1;min-height:0">
-    <div class="card polb"><div class="rh">📋 Shop policy</div>{POL}<div class="tip" style="font-size:14.5px">🗣 Say it: “Sorry, … / No problem. You can…”</div></div>
+    <div class="card polb"><div class="rh">📋 Shop policy → 🗣 say</div>{frame(C.DESK_FRAME, '', C.ROLES)}{POL}</div>
     <div class="col grow lfbox" style="min-width:0">
       <div class="row" style="justify-content:space-between"><span class="score" id="rdN">Customer 0 / {len(C.CASES)}</span><span class="score" id="rdScore">Score: 0</span></div>
       <div class="rdc" id="rdCard"><div class="rde">🧾</div><div class="rdt">Ready? Click “Next customer”.</div></div>
@@ -238,7 +239,7 @@ S.append(slide('Thank you', '''  <span class="chip c-warm">See you next time!</s
 # → real-life task → wrap-up.
 ORDER = ['Cover', 'Lesson map', 'Objectives', 'Warm-up: Speed naming', 'Words → collocations 1', 'Words → collocations 2', 'The fitting room',
          'too or enough?'] + [f'Structure {i + 1}: {st["name"]}' for i, st in enumerate(C.STRUCTS)] + [
-         'Model dialogue: buying jeans', 'Stress the difference', 'Listening: Getting a refund', 'Script: Getting a refund', 'Game: Returns desk', 'Two linked role-plays',
+         'Model dialogue: buying jeans', 'Stress the difference', 'Listening: Getting a refund', 'Game: Returns desk', 'Two linked role-plays',
          'Real-life task: online shop', 'Wrap-up', 'Homework', 'Thank you']
 _by = {__import__('re').search(r'data-title="([^"]*)"', x).group(1): x for x in S}
 assert sorted(_by) == sorted(ORDER) and len(_by) == len(S), (sorted(_by), sorted(ORDER))

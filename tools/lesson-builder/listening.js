@@ -31,6 +31,9 @@
   });
   /* fit: largest font size at which the questions / the script fit their box (measured with the slide shown) */
   const fits=el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1;
+  /* a script must also fit with the answers shown (bold + padding) */
+  const inside=el=>{ const r=el.getBoundingClientRect(); return fits(el)&&[...el.querySelectorAll('.ls-b')].every(c=>{ const q=c.getBoundingClientRect(); return q.right<=r.right+1&&q.bottom<=r.bottom+1&&q.left>=r.left-1; }); };
+  const fitsScript=el=>{ const had=el.classList.contains('show'); el.classList.add('show'); const ok=inside(el); if(!had) el.classList.remove('show'); return ok; };
   function fitBox(el,max,min,ok){
     const sl=el.closest('.slide'), hid=getComputedStyle(sl).display==='none';
     if(hid){ sl.style.visibility='hidden'; sl.style.display='flex'; }
@@ -40,9 +43,15 @@
   }
   const lsFit=()=>{
     document.querySelectorAll('.ls-qs').forEach(g=>fitBox(g,16.5,12,g=>[...g.children].every(fits)));
-    document.querySelectorAll('.ls-scr').forEach(s=>fitBox(s,s.classList.contains('xl')?24:21,11,fits));
+    document.querySelectorAll('.ls-ov:not([hidden]) .ls-scr').forEach(s=>fitBox(s,s.classList.contains('xl')?24:21,11,fitsScript));
   };
   lsFit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(lsFit);
+  document.querySelectorAll('[data-lsscript]').forEach(b=>b.addEventListener('click',()=>{
+    const ov=b.closest('.ls').querySelector('.ls-ov'); ov.hidden=!ov.hidden;
+    b.classList.toggle('on',!ov.hidden); b.textContent=ov.hidden?'📜 Show script':'❓ Back to questions';
+    if(!ov.hidden){ const sc=ov.querySelector('.ls-scr'), go=()=>{ if(!ov.hidden) fitBox(sc,sc.classList.contains('xl')?24:21,11,fitsScript); };
+      go(); setTimeout(go,450); ov.addEventListener('animationend',go,{once:true}); }  /* re-fit once the panel has finished appearing */
+  }));
   document.querySelectorAll('[data-lsshow]').forEach(b=>b.addEventListener('click',()=>{
     const s=b.closest('.slide').querySelector('.ls-scr'); s.classList.toggle('show');
     b.textContent=s.classList.contains('show')?'🙈 Hide answers':'💡 Show answers';

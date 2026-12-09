@@ -81,19 +81,21 @@ function edInit(){
 }
 /* ---------- my weekend story */
 function storyInit(){
-  const $=id=>document.getElementById(id); let pick=[], al='';
-  const LK=['First,','Then','After that,','In the end,'];
+  /* the story follows the lesson's template: Last weekend, I… Then I… After that, I… · I had a chance to… · The best part was… · Although…, I was exhausted, but it was worth it! */
+  const $=id=>document.getElementById(id); let pick=[], al='', best='';
   const draw=()=>{ document.querySelectorAll('.sev').forEach(b=>{ const k=pick.indexOf(+b.dataset.sev); b.classList.toggle('sel',k>=0); b.dataset.k=k>=0?k+1:''; });
-    document.querySelectorAll('.sal').forEach(b=>b.classList.toggle('ok',b.dataset.al===al)); $('stN').textContent=`${pick.length} / 4`;
-    if(!pick.length){ $('stTx').innerHTML='<span class="muted">Your story appears here. Then tell it to your partner!</span>'; return; }
-    const ev=pick.map(i=>DATA.STORY_EVENTS[i][1]);
-    const lines=['Last weekend was great.'].concat(ev.map((t,k)=>`<b>${LK[k===ev.length-1&&ev.length>1?3:Math.min(k,2)]}</b> I ${esc(t)}.`));
-    if(al) lines.push(`<b>Although</b> ${esc(al)}, I really enjoyed the experience.`);
-    lines.push('I was exhausted, but it was worth it!');
+    document.querySelectorAll('.sal').forEach(b=>b.classList.toggle('ok',b.dataset.al===al));
+    document.querySelectorAll('.sbe').forEach(b=>b.classList.toggle('ok',b.dataset.be===best)); $('stN').textContent=`${pick.length} / 4`;
+    if(!pick.length&&!al&&!best){ $('stTx').innerHTML='<span class="muted">Your story appears here. Then tell it to your partner!</span>'; return; }
+    const E=pick.map(i=>DATA.STORY_EVENTS[i]), gap='<span class="muted">…</span>', past=k=>E[k]?esc(E[k][1]):gap;
+    const lines=[`<b>Last weekend, I</b> ${past(0)}. <b>Then I</b> ${past(1)}. <b>After that, I</b> ${past(2)}.`,
+      `<b>I had a chance to</b> ${E[3]?esc(E[3][2]):gap}.`, `<b>The best part was</b> ${best?esc(best):gap}.`,
+      `<b>Although</b> ${al?esc(al):gap}, <b>I was</b> exhausted, <b>but it was worth it!</b>`];
     $('stTx').innerHTML=lines.map(l=>`<p>${l}</p>`).join(''); };
   document.querySelectorAll('.sev').forEach(b=>b.onclick=()=>{ const i=+b.dataset.sev, k=pick.indexOf(i); if(k>=0) pick.splice(k,1); else if(pick.length<4) pick.push(i); draw(); });
   document.querySelectorAll('.sal').forEach(b=>b.onclick=()=>{ al=al===b.dataset.al?'':b.dataset.al; draw(); });
-  $('stReset').onclick=()=>{ pick=[]; al=''; draw(); }; draw();
+  document.querySelectorAll('.sbe').forEach(b=>b.onclick=()=>{ best=best===b.dataset.be?'':b.dataset.be; draw(); });
+  $('stReset').onclick=()=>{ pick=[]; al=''; best=''; draw(); }; draw();
 }
 /* ---------- small countdown (two truths) */
 function miniTimer(tId,bId,secs){ let t=secs, run=null; const el=document.getElementById(tId), bar=document.getElementById(bId);

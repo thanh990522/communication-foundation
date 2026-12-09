@@ -58,7 +58,7 @@ def num(m):
     n[0] += 1; return f'<span><b>{n[0]:02d}</b></span></div>'
 deck = re.sub(r'<span><b>\d\d</b></span></div>', num, deck)
 home = '<a href="../../" style="color:var(--blue);font-weight:800;text-decoration:none">← Tất cả bài học</a> · '
-CSS = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read() + STRUCT_CSS + LISTEN_CSS
+CSS = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read() + STRUCT_CSS + LISTEN_CSS + __import__('frames').CSS
 
 
 TRACK = lambda sid: ('<script src="../../assets/config.js"></script>'

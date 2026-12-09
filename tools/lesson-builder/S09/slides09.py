@@ -1,3 +1,4 @@
+from frames import frame, slots
 # Slides for S09 — executed inside build.py (uses slide, head, pb, e, P, C, I, qr_svg, HW_URL, struct_slide)
 import re as _re
 S = []
@@ -153,15 +154,12 @@ S.append(slide('Model dialogue: customer service', head('Model dialogue', 'c-lis
 '''))
 
 # 17 2-minute service call
-STG = ''.join(f'<label class="stg"><input type="checkbox"><span>{ic}</span>{e(t)}</label>' for ic, t in C.STAGES)
 S.append(slide('2-minute service call', head('Speaking · Service call', 'c-speak', 'A 2-minute <em>service call</em>') + f'''  <div class="row" style="gap:14px;flex:1;min-height:0">
     <div class="rcard small sccard" id="scCaller"><div class="rce">📞</div><div class="rct">Caller card</div><div class="rcx">Click “New call”. The caller reads this card only.</div></div>
     <div class="card scagent"><div class="sch">🖥 Agent screen <button class="btn sm ghost" id="scHide">🙈 Hide</button></div><div id="scAgent" class="sca"><span class="muted">Options appear here. Only the agent looks!</span></div></div>
-    <div class="col" style="width:290px;flex:none;gap:8px">
-      <button class="btn y" id="scNew">🎲 New call</button>
-      <div class="card tkc"><div id="tkTime" class="tkt">2:00</div><div class="tbar"><i id="tkBar"></i></div></div>
-      <button class="btn ghost" id="tkStart">⏱ Start 2 minutes</button>
-      <div class="card stgs"><div class="rh">✅ Listener ticks:</div>{STG}</div>
+    <div class="col" style="width:430px;flex:none;gap:8px">
+      <div class="row sctop"><button class="btn y" id="scNew">🎲 New call</button><div class="card tkc sctk"><div id="tkTime" class="tkt">2:00</div><div class="tbar"><i id="tkBar"></i></div></div><button class="btn ghost" id="tkStart">⏱ Start</button></div>
+      {frame(C.CALL_FRAME, '🗣 Call template', C.ROLES, 'C = caller · A = agent · listener ticks ✓', ticks=True, cls='scfr')}
     </div>
   </div>
 '''))
