@@ -1,0 +1,540 @@
+{
+ "session": "S15",
+ "title": "Predictions, Decisions & Offers",
+ "kind": "5-part",
+ "pass": 80,
+ "autoMax": 45,
+ "sections": [
+  {
+   "id": "V",
+   "title": "Part 1 · Vocabulary test",
+   "sub": "Chọn hoặc điền từ / cụm từ đã học.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "“đưa ra quyết định” — make a ____",
+     "options": [
+      "decision",
+      "solution",
+      "promise"
+     ],
+     "answers": [
+      "decision"
+     ],
+     "id": "V1",
+     "points": 1,
+     "show": "decision"
+    },
+    {
+     "type": "gap",
+     "prompt": "Take an umbrella. It will ____ rain this afternoon.",
+     "answers": [
+      "probably"
+     ],
+     "id": "V2",
+     "points": 1,
+     "show": "probably"
+    },
+    {
+     "type": "mcq",
+     "prompt": "I can't come today. ____ next time!",
+     "options": [
+      "Probably",
+      "Perhaps",
+      "Promise"
+     ],
+     "answers": [
+      "Perhaps"
+     ],
+     "id": "V3",
+     "points": 1,
+     "show": "Perhaps"
+    },
+    {
+     "type": "gap",
+     "prompt": "He always keeps his ____. He never forgets.",
+     "answers": [
+      "promises",
+      "promise"
+     ],
+     "id": "V4",
+     "points": 1,
+     "show": "promises"
+    },
+    {
+     "type": "mcq",
+     "prompt": "The bus is cheap and fast. It's a good ____.",
+     "options": [
+      "option",
+      "decision",
+      "worry"
+     ],
+     "answers": [
+      "option"
+     ],
+     "id": "V5",
+     "points": 1,
+     "show": "option"
+    },
+    {
+     "type": "mcq",
+     "prompt": "We ____ a good result in the exam this year.",
+     "options": [
+      "worry",
+      "promise",
+      "expect"
+     ],
+     "answers": [
+      "expect"
+     ],
+     "id": "V6",
+     "points": 1,
+     "show": "expect"
+    },
+    {
+     "type": "gap",
+     "prompt": "Don't ____ about the test. You'll be fine!",
+     "answers": [
+      "worry"
+     ],
+     "id": "V7",
+     "points": 1,
+     "show": "worry"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Let's work together and find a ____.",
+     "options": [
+      "solution",
+      "promise",
+      "option"
+     ],
+     "answers": [
+      "solution"
+     ],
+     "id": "V8",
+     "points": 1,
+     "show": "solution"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Your bag looks heavy. ____ I carry it for you?",
+     "options": [
+      "Do",
+      "Shall",
+      "Will"
+     ],
+     "answers": [
+      "Shall"
+     ],
+     "id": "V9",
+     "points": 1,
+     "show": "Shall"
+    },
+    {
+     "type": "mcq",
+     "prompt": "I promise I ____ tell anyone.",
+     "options": [
+      "don't",
+      "won't",
+      "am not"
+     ],
+     "answers": [
+      "won't"
+     ],
+     "id": "V10",
+     "points": 1,
+     "show": "won't"
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "title": "Part 2 · Reading — A bad start, a good end",
+   "sub": "Đọc đoạn văn rồi trả lời câu hỏi.",
+   "passage": "Last Monday was a difficult day for Mai. In the morning, she missed the bus, and it was raining. \"I'll be late for work,\" she thought. \"My boss will probably be angry.\"\n\nThen her friend Hung drove past. He stopped and said, \"Don't worry. I'll take you to work. Get in!\" Mai was very happy.\n\nIn the car, Mai told Hung about another problem. \"My laptop isn't working, and I have an important meeting tomorrow. I don't know what to do.\"\n\n\"Shall I have a look at it tonight?\" Hung asked. \"I'm quite good with computers. Perhaps it's a small problem.\"\n\nMai had two options: buy a new laptop or let Hung try first. She made a quick decision. \"OK, thank you! I'll bring it to your house at seven. And I'll cook dinner for you — I promise!\"\n\nThat evening, Hung found the solution in ten minutes. Mai kept her promise and made a delicious dinner. In the end, it was a good day after all.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "Why did Mai think she would be late?",
+     "options": [
+      "She woke up late.",
+      "Her car broke down.",
+      "She missed the bus."
+     ],
+     "answers": [
+      "She missed the bus."
+     ],
+     "id": "R1",
+     "points": 1,
+     "show": "She missed the bus."
+    },
+    {
+     "type": "mcq",
+     "prompt": "What was the weather like?",
+     "options": [
+      "rainy",
+      "sunny",
+      "windy"
+     ],
+     "answers": [
+      "rainy"
+     ],
+     "id": "R2",
+     "points": 1,
+     "show": "rainy"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What did Hung offer first?",
+     "options": [
+      "to call her boss",
+      "to lend her an umbrella",
+      "to take her to work"
+     ],
+     "answers": [
+      "to take her to work"
+     ],
+     "id": "R3",
+     "points": 1,
+     "show": "to take her to work"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What was Mai's second problem?",
+     "options": [
+      "Her laptop wasn't working.",
+      "She lost her phone.",
+      "She forgot her meeting."
+     ],
+     "answers": [
+      "Her laptop wasn't working."
+     ],
+     "id": "R4",
+     "points": 1,
+     "show": "Her laptop wasn't working."
+    },
+    {
+     "type": "mcq",
+     "prompt": "Mai decided to buy a new laptop.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "False"
+     ],
+     "id": "R5",
+     "points": 1,
+     "show": "False"
+    },
+    {
+     "type": "gap",
+     "prompt": "Hung found the solution in ____ minutes.",
+     "answers": [
+      "ten",
+      "10"
+     ],
+     "id": "R6",
+     "points": 1,
+     "show": "ten"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Mai cooked dinner for Hung.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "True"
+     ],
+     "id": "R7",
+     "points": 1,
+     "show": "True"
+    }
+   ]
+  },
+  {
+   "id": "L1",
+   "title": "Part 3 · Listening — Plans for the picnic",
+   "sub": "Nghe và trả lời. Script hiện ra sau khi nộp bài.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "What does Linh think about tomorrow?",
+     "options": [
+      "It'll be sunny.",
+      "It'll be very cold.",
+      "It'll rain."
+     ],
+     "answers": [
+      "It'll rain."
+     ],
+     "id": "L11",
+     "points": 1,
+     "show": "It'll rain."
+    },
+    {
+     "type": "mcq",
+     "prompt": "Where are they having the picnic now?",
+     "options": [
+      "at Linh's flat",
+      "at Sam's house",
+      "in the park"
+     ],
+     "answers": [
+      "at Linh's flat"
+     ],
+     "id": "L12",
+     "points": 1,
+     "show": "at Linh's flat"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What is Sam going to bring to eat?",
+     "options": [
+      "sandwiches",
+      "fruit",
+      "pizza"
+     ],
+     "answers": [
+      "sandwiches"
+     ],
+     "id": "L13",
+     "points": 1,
+     "show": "sandwiches"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What will Linh make?",
+     "options": [
+      "a cake",
+      "lemonade",
+      "coffee"
+     ],
+     "answers": [
+      "lemonade"
+     ],
+     "id": "L14",
+     "points": 1,
+     "show": "lemonade"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What will Sam bring for games?",
+     "options": [
+      "his cards",
+      "a ball",
+      "his guitar"
+     ],
+     "answers": [
+      "his cards"
+     ],
+     "id": "L15",
+     "points": 1,
+     "show": "his cards"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Who called Sam?",
+     "options": [
+      "Linh",
+      "Tuan",
+      "his mother"
+     ],
+     "answers": [
+      "Tuan"
+     ],
+     "id": "L16",
+     "points": 1,
+     "show": "Tuan"
+    },
+    {
+     "type": "gap",
+     "prompt": "In the end, ____ people are coming.",
+     "answers": [
+      "five",
+      "5"
+     ],
+     "id": "L17",
+     "points": 1,
+     "show": "five"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What does Sam promise?",
+     "options": [
+      "He'll clean the flat.",
+      "He won't be late.",
+      "He'll bring drinks."
+     ],
+     "answers": [
+      "He won't be late."
+     ],
+     "id": "L18",
+     "points": 1,
+     "show": "He won't be late."
+    }
+   ],
+   "audioLabel": "Two friends",
+   "audioHint": "Nghe 2 lần rồi trả lời.",
+   "audio": "homework/audio/S15/S15_H5_listen1.mp3",
+   "script": [
+    [
+     "Linh",
+     "Oh no. Look at the sky. I think it'll rain tomorrow."
+    ],
+    [
+     "Sam",
+     "Really? But we're having a picnic in the park!"
+    ],
+    [
+     "Linh",
+     "I know. In that case, perhaps we can have it at my flat."
+    ],
+    [
+     "Sam",
+     "Good idea. Shall I bring some sandwiches?"
+    ],
+    [
+     "Linh",
+     "Yes, please. I'll make some lemonade."
+    ],
+    [
+     "Sam",
+     "What about games? I'll bring my cards."
+    ],
+    [
+     "Linh",
+     "Great. How many people are coming?"
+    ],
+    [
+     "Sam",
+     "Six, I think. Oh, the phone's ringing. I'll answer it… It was Tuan. He can't come. So, five."
+    ],
+    [
+     "Linh",
+     "That's a shame. I'll send everyone my address tonight."
+    ],
+    [
+     "Sam",
+     "And I won't be late this time. I promise!"
+    ]
+   ]
+  },
+  {
+   "id": "S",
+   "title": "Part 4 · Speaking — Shadowing",
+   "sub": "Nghe mẫu → đọc theo → ghi âm. Máy chấm điểm trên thang 10 và tô màu từng từ.",
+   "items": [
+    {
+     "id": "S1",
+     "type": "shadow",
+     "points": 10,
+     "prompt": "Predict, decide, offer, promise",
+     "audio": "homework/audio/S15/S15_H5_shadow_full.mp3",
+     "sentences": [
+      {
+       "text": "I think it'll rain tomorrow.",
+       "audio": "homework/audio/S15/S15_H5_shadow_01.mp3"
+      },
+      {
+       "text": "The phone's ringing. I'll answer it.",
+       "audio": "homework/audio/S15/S15_H5_shadow_02.mp3"
+      },
+      {
+       "text": "Your bag looks heavy. Shall I carry it?",
+       "audio": "homework/audio/S15/S15_H5_shadow_03.mp3"
+      },
+      {
+       "text": "Don't worry. I'll help you.",
+       "audio": "homework/audio/S15/S15_H5_shadow_04.mp3"
+      },
+      {
+       "text": "It'll probably be fine.",
+       "audio": "homework/audio/S15/S15_H5_shadow_05.mp3"
+      },
+      {
+       "text": "I won't forget. I promise!",
+       "audio": "homework/audio/S15/S15_H5_shadow_06.mp3"
+      }
+     ],
+     "dur": 16.7,
+     "free": []
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "title": "Part 5 · Translation (Việt → Anh)",
+   "sub": "Viết lại câu bằng cấu trúc đã học. Đúng hoàn toàn: 2 điểm · sai 1 từ: 1 điểm.",
+   "items": [
+    {
+     "id": "T1",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Tôi nghĩ ngày mai trời sẽ nắng.",
+     "answers": [
+      "I think it'll be sunny tomorrow.",
+      "I think it will be sunny tomorrow."
+     ],
+     "show": "I think it'll be sunny tomorrow.",
+     "hint": "I think it'll …"
+    },
+    {
+     "id": "T2",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Lạnh quá. Tôi sẽ đóng cửa sổ.",
+     "answers": [
+      "It's cold. I'll close the window.",
+      "It's very cold. I'll close the window.",
+      "It's so cold. I'll close the window.",
+      "It is cold. I will close the window.",
+      "It's too cold. I'll close the window."
+     ],
+     "show": "It's cold. I'll close the window.",
+     "hint": "I'll …"
+    },
+    {
+     "id": "T3",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Để tôi giúp bạn nhé?",
+     "answers": [
+      "Shall I help you?"
+     ],
+     "show": "Shall I help you?",
+     "hint": "Shall I …?"
+    },
+    {
+     "id": "T4",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Đừng lo. Tôi sẽ gọi cho bạn tối nay.",
+     "answers": [
+      "Don't worry. I'll call you tonight.",
+      "Do not worry. I will call you tonight.",
+      "Don't worry. I will call you tonight."
+     ],
+     "show": "Don't worry. I'll call you tonight.",
+     "hint": "Don't worry. I'll …"
+    },
+    {
+     "id": "T5",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Tôi hứa tôi sẽ không đến muộn.",
+     "answers": [
+      "I promise I won't be late.",
+      "I promise I will not be late.",
+      "I promise that I won't be late."
+     ],
+     "show": "I promise I won't be late.",
+     "hint": "I promise I won't …"
+    }
+   ]
+  }
+ ]
+}

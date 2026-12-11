@@ -1,0 +1,548 @@
+{
+ "session": "S14",
+ "title": "Invitations & Social Arrangements",
+ "kind": "5-part",
+ "pass": 80,
+ "autoMax": 45,
+ "sections": [
+  {
+   "id": "V",
+   "title": "Part 1 · Vocabulary test",
+   "sub": "Chọn hoặc điền từ / cụm từ đã học.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "“gửi lời mời” — send an ____",
+     "options": [
+      "arrangement",
+      "option",
+      "invitation"
+     ],
+     "answers": [
+      "invitation"
+     ],
+     "id": "V1",
+     "points": 1,
+     "show": "invitation"
+    },
+    {
+     "type": "gap",
+     "prompt": "Are you ____ on Saturday evening? I want to invite you to dinner.",
+     "answers": [
+      "available"
+     ],
+     "id": "V2",
+     "points": 1,
+     "show": "available"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Can we ____ a meeting for next Tuesday?",
+     "options": [
+      "arrange",
+      "join",
+      "accept"
+     ],
+     "answers": [
+      "arrange"
+     ],
+     "id": "V3",
+     "points": 1,
+     "show": "arrange"
+    },
+    {
+     "type": "gap",
+     "prompt": "It is raining, so we have to ____ our picnic.",
+     "answers": [
+      "cancel"
+     ],
+     "id": "V4",
+     "points": 1,
+     "show": "cancel"
+    },
+    {
+     "type": "mcq",
+     "prompt": "She was very happy to ____ the invitation. She said, “I'd love to!”",
+     "options": [
+      "decline",
+      "cancel",
+      "accept"
+     ],
+     "answers": [
+      "accept"
+     ],
+     "id": "V5",
+     "points": 1,
+     "show": "accept"
+    },
+    {
+     "type": "mcq",
+     "prompt": "He can't come, so he declined ____.",
+     "options": [
+      "available",
+      "politely",
+      "convenient"
+     ],
+     "answers": [
+      "politely"
+     ],
+     "id": "V6",
+     "points": 1,
+     "show": "politely"
+    },
+    {
+     "type": "gap",
+     "prompt": "Would you like to ____ the group for coffee after class?",
+     "answers": [
+      "join"
+     ],
+     "id": "V7",
+     "points": 1,
+     "show": "join"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Is 10 a.m. a ____ time for you?",
+     "options": [
+      "busy",
+      "convenient",
+      "polite"
+     ],
+     "answers": [
+      "convenient"
+     ],
+     "id": "V8",
+     "points": 1,
+     "show": "convenient"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How about ____ to the beach on Sunday?",
+     "options": [
+      "to go",
+      "go",
+      "going"
+     ],
+     "answers": [
+      "going"
+     ],
+     "id": "V9",
+     "points": 1,
+     "show": "going"
+    },
+    {
+     "type": "mcq",
+     "prompt": "I'd love ____, but I'm working tonight.",
+     "options": [
+      "to",
+      "going",
+      "for"
+     ],
+     "answers": [
+      "to"
+     ],
+     "id": "V10",
+     "points": 1,
+     "show": "to"
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "title": "Part 2 · Reading — A message to the class",
+   "sub": "Đọc đoạn văn rồi trả lời câu hỏi.",
+   "passage": "Hi everyone! 👋\n\nI'm sending this invitation to the whole class. Next Friday is our teacher's birthday, and we're arranging a small party for her after class. Would you like to join us?\n\nWe're meeting in Room 12 at 5:30. Hoa is bringing a cake, and Duc is buying some drinks. Can you bring some snacks or fruit? If you are available, please reply by Wednesday so I know how many people are coming.\n\nSome of you are working on Friday evening — that's OK! Unfortunately, Minh has to decline because he is visiting his family in Vung Tau, but he is writing a card for her.\n\nIf the room isn't free, we're not going to cancel the party. We can have it in the café next to the school instead. It's a convenient place for everyone.\n\nPlease don't tell the teacher — it's a surprise! 🤫\n\nLan",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "Why is the class having a party?",
+     "options": [
+      "It's the end of the course.",
+      "It's Lan's birthday.",
+      "It's their teacher's birthday."
+     ],
+     "answers": [
+      "It's their teacher's birthday."
+     ],
+     "id": "R1",
+     "points": 1,
+     "show": "It's their teacher's birthday."
+    },
+    {
+     "type": "mcq",
+     "prompt": "Where and when are they meeting?",
+     "options": [
+      "in Room 12 at 5:30",
+      "in Room 12 at 7",
+      "in the café at 5:30"
+     ],
+     "answers": [
+      "in Room 12 at 5:30"
+     ],
+     "id": "R2",
+     "points": 1,
+     "show": "in Room 12 at 5:30"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What is Duc bringing?",
+     "options": [
+      "a cake",
+      "some fruit",
+      "some drinks"
+     ],
+     "answers": [
+      "some drinks"
+     ],
+     "id": "R3",
+     "points": 1,
+     "show": "some drinks"
+    },
+    {
+     "type": "gap",
+     "prompt": "Students should reply by ____.",
+     "answers": [
+      "Wednesday"
+     ],
+     "id": "R4",
+     "points": 1,
+     "show": "Wednesday"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Why can't Minh go?",
+     "options": [
+      "He has an exam.",
+      "He is visiting his family.",
+      "He is working."
+     ],
+     "answers": [
+      "He is visiting his family."
+     ],
+     "id": "R5",
+     "points": 1,
+     "show": "He is visiting his family."
+    },
+    {
+     "type": "mcq",
+     "prompt": "If the room isn't free, they are going to cancel the party.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "False"
+     ],
+     "id": "R6",
+     "points": 1,
+     "show": "False"
+    },
+    {
+     "type": "mcq",
+     "prompt": "The teacher knows about the party.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "False"
+     ],
+     "id": "R7",
+     "points": 1,
+     "show": "False"
+    }
+   ]
+  },
+  {
+   "id": "L1",
+   "title": "Part 3 · Listening — A weekend plan",
+   "sub": "Nghe và trả lời. Script hiện ra sau khi nộp bài.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "Where does Tom want to go on Saturday?",
+     "options": [
+      "to a restaurant",
+      "to the night market",
+      "to the cinema"
+     ],
+     "answers": [
+      "to the night market"
+     ],
+     "id": "L11",
+     "points": 1,
+     "show": "to the night market"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Why can't Anna go on Saturday?",
+     "options": [
+      "She's visiting her grandma.",
+      "She's having dinner with her parents.",
+      "She's working late."
+     ],
+     "answers": [
+      "She's having dinner with her parents."
+     ],
+     "id": "L12",
+     "points": 1,
+     "show": "She's having dinner with her parents."
+    },
+    {
+     "type": "mcq",
+     "prompt": "What is Anna doing on Sunday morning?",
+     "options": [
+      "shopping",
+      "studying",
+      "playing tennis"
+     ],
+     "answers": [
+      "playing tennis"
+     ],
+     "id": "L13",
+     "points": 1,
+     "show": "playing tennis"
+    },
+    {
+     "type": "mcq",
+     "prompt": "When is Anna free?",
+     "options": [
+      "on Sunday afternoon",
+      "on Saturday evening",
+      "on Monday"
+     ],
+     "answers": [
+      "on Sunday afternoon"
+     ],
+     "id": "L14",
+     "points": 1,
+     "show": "on Sunday afternoon"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What kind of film is it?",
+     "options": [
+      "a comedy",
+      "an action film",
+      "a love story"
+     ],
+     "answers": [
+      "a comedy"
+     ],
+     "id": "L15",
+     "points": 1,
+     "show": "a comedy"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Where is the cinema?",
+     "options": [
+      "near the school",
+      "near the river",
+      "in the shopping centre"
+     ],
+     "answers": [
+      "near the river"
+     ],
+     "id": "L16",
+     "points": 1,
+     "show": "near the river"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What time are they going to meet?",
+     "options": [
+      "at three",
+      "at five",
+      "at four"
+     ],
+     "answers": [
+      "at four"
+     ],
+     "id": "L17",
+     "points": 1,
+     "show": "at four"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Who else is coming?",
+     "options": [
+      "Anna's sister",
+      "Anna's parents",
+      "Tom's brother"
+     ],
+     "answers": [
+      "Tom's brother"
+     ],
+     "id": "L18",
+     "points": 1,
+     "show": "Tom's brother"
+    }
+   ],
+   "audioLabel": "Two friends on the phone",
+   "audioHint": "Nghe 2 lần rồi trả lời.",
+   "audio": "homework/audio/S14/S14_H5_listen1.mp3",
+   "script": [
+    [
+     "Tom",
+     "Hi Anna! Would you like to go to the night market with me on Saturday?"
+    ],
+    [
+     "Anna",
+     "I'd love to, but I'm having dinner with my parents on Saturday."
+    ],
+    [
+     "Tom",
+     "That's a shame. Are you available on Sunday?"
+    ],
+    [
+     "Anna",
+     "Sunday morning is no good. I'm playing tennis. But I'm free in the afternoon."
+    ],
+    [
+     "Tom",
+     "How about going to the cinema on Sunday afternoon instead?"
+    ],
+    [
+     "Anna",
+     "Good idea! There is a new comedy at the cinema near the river."
+    ],
+    [
+     "Tom",
+     "Great. Shall we meet at three, outside the cinema?"
+    ],
+    [
+     "Anna",
+     "Hmm, three isn't very convenient. Can we make it four?"
+    ],
+    [
+     "Tom",
+     "Sure, four is fine. Can my brother join us?"
+    ],
+    [
+     "Anna",
+     "Of course! That sounds like a plan. See you on Sunday!"
+    ]
+   ]
+  },
+  {
+   "id": "S",
+   "title": "Part 4 · Speaking — Shadowing",
+   "sub": "Nghe mẫu → đọc theo → ghi âm. Máy chấm điểm trên thang 10 và tô màu từng từ.",
+   "items": [
+    {
+     "id": "S1",
+     "type": "shadow",
+     "points": 10,
+     "prompt": "Invite, decline, suggest",
+     "audio": "homework/audio/S14/S14_H5_shadow_full.mp3",
+     "sentences": [
+      {
+       "text": "Would you like to have dinner with us on Friday?",
+       "audio": "homework/audio/S14/S14_H5_shadow_01.mp3"
+      },
+      {
+       "text": "I'd love to, but I'm working on Friday.",
+       "audio": "homework/audio/S14/S14_H5_shadow_02.mp3"
+      },
+      {
+       "text": "Are you available on Saturday?",
+       "audio": "homework/audio/S14/S14_H5_shadow_03.mp3"
+      },
+      {
+       "text": "How about going to the park instead?",
+       "audio": "homework/audio/S14/S14_H5_shadow_04.mp3"
+      },
+      {
+       "text": "We're meeting at the main gate at six.",
+       "audio": "homework/audio/S14/S14_H5_shadow_05.mp3"
+      },
+      {
+       "text": "That sounds like a plan. See you then!",
+       "audio": "homework/audio/S14/S14_H5_shadow_06.mp3"
+      }
+     ],
+     "dur": 17.9,
+     "free": []
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "title": "Part 5 · Translation (Việt → Anh)",
+   "sub": "Viết lại câu bằng cấu trúc đã học. Đúng hoàn toàn: 2 điểm · sai 1 từ: 1 điểm.",
+   "items": [
+    {
+     "id": "T1",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Bạn có muốn đi xem phim vào thứ Bảy không?",
+     "answers": [
+      "Would you like to go to the cinema on Saturday?",
+      "Would you like to see a film on Saturday?",
+      "Would you like to watch a film on Saturday?",
+      "Would you like to see a movie on Saturday?",
+      "Would you like to watch a movie on Saturday?",
+      "Would you like to go to the movies on Saturday?"
+     ],
+     "show": "Would you like to go to the cinema on Saturday?",
+     "hint": "Would you like to …?"
+    },
+    {
+     "id": "T2",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Mình rất muốn, nhưng mình bận vào tối thứ Sáu.",
+     "answers": [
+      "I'd love to, but I'm busy on Friday evening.",
+      "I would love to, but I'm busy on Friday evening.",
+      "I'd love to, but I am busy on Friday evening."
+     ],
+     "show": "I'd love to, but I'm busy on Friday evening.",
+     "hint": "I'd love to, but …"
+    },
+    {
+     "id": "T3",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Thay vào đó Chủ nhật thì sao?",
+     "answers": [
+      "How about Sunday instead?",
+      "What about Sunday instead?"
+     ],
+     "show": "How about Sunday instead?",
+     "hint": "How about … instead?"
+    },
+    {
+     "id": "T4",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Chúng mình gặp nhau ở quán cà phê lúc bảy giờ.",
+     "answers": [
+      "We're meeting at the café at seven.",
+      "We're meeting at the cafe at seven.",
+      "We are meeting at the café at seven.",
+      "We are meeting at the cafe at seven.",
+      "We're meeting at the café at 7.",
+      "We're meeting at the cafe at 7."
+     ],
+     "show": "We're meeting at the café at seven.",
+     "hint": "We're meeting …"
+    },
+    {
+     "id": "T5",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Nghe được đấy. Hẹn gặp bạn sau!",
+     "answers": [
+      "That sounds like a plan. See you then!",
+      "That sounds like a plan. See you later!",
+      "That sounds like a plan. See you!"
+     ],
+     "show": "That sounds like a plan. See you then!",
+     "hint": "That sounds like a plan."
+    }
+   ]
+  }
+ ]
+}

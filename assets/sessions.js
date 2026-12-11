@@ -144,21 +144,33 @@ window.SESSIONS = [
   "week": 5,
   "title": "Plans, Goals & Intentions",
   "goal": "Trình bày kế hoạch 3–12 tháng và giải thích lý do, bước thực hiện.",
-  "status": "soon"
+  "status": "closed",
+   "url": "lessons/S13/",
+   "zip": "lessons/S13/S13_Audio_MP3.zip",
+   "offline": "lessons/S13/S13_offline.html",
+   "hw": "homework/?s=S13"
  },
  {
   "id": "S14",
   "week": 5,
   "title": "Invitations & Social Arrangements",
   "goal": "Mời, nhận lời, từ chối và sắp xếp lại một hoạt động xã hội.",
-  "status": "soon"
+  "status": "closed",
+   "url": "lessons/S14/",
+   "zip": "lessons/S14/S14_Audio_MP3.zip",
+   "offline": "lessons/S14/S14_offline.html",
+   "hw": "homework/?s=S14"
  },
  {
   "id": "S15",
   "week": 5,
   "title": "Predictions, Decisions & Offers",
   "goal": "Đưa ra dự đoán, quyết định tức thời, lời hứa và đề nghị giúp đỡ.",
-  "status": "soon"
+  "status": "closed",
+   "url": "lessons/S15/",
+   "zip": "lessons/S15/S15_Audio_MP3.zip",
+   "offline": "lessons/S15/S15_offline.html",
+   "hw": "homework/?s=S15"
  },
  {
   "id": "S16",

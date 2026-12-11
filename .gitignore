@@ -6,3 +6,4 @@ __pycache__/
 tools/homework-builder/*/cache/
 backend/test/node_modules/
 *.bak
+tools/homework-builder/cache5/

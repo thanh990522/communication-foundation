@@ -1,0 +1,539 @@
+{
+ "session": "S13",
+ "title": "Plans, Goals & Intentions",
+ "kind": "5-part",
+ "pass": 80,
+ "autoMax": 45,
+ "sections": [
+  {
+   "id": "V",
+   "title": "Part 1 · Vocabulary test",
+   "sub": "Chọn hoặc điền từ / cụm từ đã học.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "“đặt một mục tiêu thực tế” — set a realistic ____",
+     "options": [
+      "goal",
+      "intention",
+      "course"
+     ],
+     "answers": [
+      "goal"
+     ],
+     "id": "V1",
+     "points": 1,
+     "show": "goal"
+    },
+    {
+     "type": "gap",
+     "prompt": "I want to ____ a course in photography this summer.",
+     "answers": [
+      "take"
+     ],
+     "id": "V2",
+     "points": 1,
+     "show": "take"
+    },
+    {
+     "type": "mcq",
+     "prompt": "He is saving ____ money for a new motorbike.",
+     "options": [
+      "on",
+      "up",
+      "for"
+     ],
+     "answers": [
+      "up"
+     ],
+     "id": "V3",
+     "points": 1,
+     "show": "up"
+    },
+    {
+     "type": "gap",
+     "prompt": "Reading every day is a good way to ____ a skill.",
+     "answers": [
+      "improve"
+     ],
+     "id": "V4",
+     "points": 1,
+     "show": "improve"
+    },
+    {
+     "type": "mcq",
+     "prompt": "My cousin is going to ____ for a job in a bank.",
+     "options": [
+      "move",
+      "save",
+      "apply"
+     ],
+     "answers": [
+      "apply"
+     ],
+     "id": "V5",
+     "points": 1,
+     "show": "apply"
+    },
+    {
+     "type": "gap",
+     "prompt": "They are going to move to a new ____ next year.",
+     "answers": [
+      "city"
+     ],
+     "id": "V6",
+     "points": 1,
+     "show": "city"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Students can do ____ work at the hospital on Sundays.",
+     "options": [
+      "volunteer",
+      "course",
+      "goal"
+     ],
+     "answers": [
+      "volunteer"
+     ],
+     "id": "V7",
+     "points": 1,
+     "show": "volunteer"
+    },
+    {
+     "type": "mcq",
+     "prompt": "She has a clear ____: she wants to study in Australia.",
+     "options": [
+      "intention",
+      "skill",
+      "step"
+     ],
+     "answers": [
+      "intention"
+     ],
+     "id": "V8",
+     "points": 1,
+     "show": "intention"
+    },
+    {
+     "type": "mcq",
+     "prompt": "I ____ going to buy a new laptop.",
+     "options": [
+      "will",
+      "do",
+      "'m"
+     ],
+     "answers": [
+      "'m"
+     ],
+     "id": "V9",
+     "points": 1,
+     "show": "'m"
+    },
+    {
+     "type": "gap",
+     "prompt": "I go jogging every morning in order ____ get fit.",
+     "answers": [
+      "to"
+     ],
+     "id": "V10",
+     "points": 1,
+     "show": "to"
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "title": "Part 2 · Reading — Tuan's big plan",
+   "sub": "Đọc đoạn văn rồi trả lời câu hỏi.",
+   "passage": "Hi! My name is Tuan, and I work in a small restaurant in Can Tho. I like my job, but I have a clear intention: I want to open my own coffee shop.\n\nMy main goal is to open the shop in two years. I know it is a big goal, so I'm planning to do it step by step.\n\nThe first step is to save up money. I'm going to work extra hours at the weekend, and I'm not going to buy a new phone this year. After that, I want to take a course in business in order to learn about money and customers. The course is on Monday and Wednesday evenings.\n\nI'm also going to do volunteer work at a coffee farm in Da Lat for one month. I hope to learn how to choose good coffee beans.\n\nFinally, I'm going to find a small place for my shop. I haven't decided where yet — maybe near the river, or maybe near the university. My friends think it's a realistic goal. I hope they're right!",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "What is Tuan's job now?",
+     "options": [
+      "He works on a coffee farm.",
+      "He is a student.",
+      "He works in a restaurant."
+     ],
+     "answers": [
+      "He works in a restaurant."
+     ],
+     "id": "R1",
+     "points": 1,
+     "show": "He works in a restaurant."
+    },
+    {
+     "type": "mcq",
+     "prompt": "When does he want to open his coffee shop?",
+     "options": [
+      "this year",
+      "next month",
+      "in two years"
+     ],
+     "answers": [
+      "in two years"
+     ],
+     "id": "R2",
+     "points": 1,
+     "show": "in two years"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How is he going to save up money?",
+     "options": [
+      "by working extra hours at the weekend",
+      "by selling his phone",
+      "by moving to Da Lat"
+     ],
+     "answers": [
+      "by working extra hours at the weekend"
+     ],
+     "id": "R3",
+     "points": 1,
+     "show": "by working extra hours at the weekend"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Tuan is going to buy a new phone this year.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "False"
+     ],
+     "id": "R4",
+     "points": 1,
+     "show": "False"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Why does he want to take a business course?",
+     "options": [
+      "to learn about money and customers",
+      "to learn English",
+      "to meet new friends"
+     ],
+     "answers": [
+      "to learn about money and customers"
+     ],
+     "id": "R5",
+     "points": 1,
+     "show": "to learn about money and customers"
+    },
+    {
+     "type": "gap",
+     "prompt": "He is going to do volunteer work at a coffee farm for one ____.",
+     "answers": [
+      "month"
+     ],
+     "id": "R6",
+     "points": 1,
+     "show": "month"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Tuan has already decided where his shop will be.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "False"
+     ],
+     "id": "R7",
+     "points": 1,
+     "show": "False"
+    }
+   ]
+  },
+  {
+   "id": "L1",
+   "title": "Part 3 · Listening — Plans after graduation",
+   "sub": "Nghe và trả lời. Script hiện ra sau khi nộp bài.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "Where is Linh planning to move?",
+     "options": [
+      "to Ha Noi",
+      "to Da Nang",
+      "to Hue"
+     ],
+     "answers": [
+      "to Ha Noi"
+     ],
+     "id": "L11",
+     "points": 1,
+     "show": "to Ha Noi"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What kind of company does she want to work for?",
+     "options": [
+      "a hotel",
+      "a travel company",
+      "a bank"
+     ],
+     "answers": [
+      "a travel company"
+     ],
+     "id": "L12",
+     "points": 1,
+     "show": "a travel company"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What is the first step of her plan?",
+     "options": [
+      "buy a laptop",
+      "improve her English",
+      "find a flat"
+     ],
+     "answers": [
+      "improve her English"
+     ],
+     "id": "L13",
+     "points": 1,
+     "show": "improve her English"
+    },
+    {
+     "type": "mcq",
+     "prompt": "When is her online course?",
+     "options": [
+      "in December",
+      "in September",
+      "in June"
+     ],
+     "answers": [
+      "in June"
+     ],
+     "id": "L14",
+     "points": 1,
+     "show": "in June"
+    },
+    {
+     "type": "mcq",
+     "prompt": "When is she going to apply for jobs?",
+     "options": [
+      "next week",
+      "in June",
+      "in September"
+     ],
+     "answers": [
+      "in September"
+     ],
+     "id": "L15",
+     "points": 1,
+     "show": "in September"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Where does she want to do volunteer work?",
+     "options": [
+      "at a school",
+      "at a museum",
+      "at a hospital"
+     ],
+     "answers": [
+      "at a museum"
+     ],
+     "id": "L16",
+     "points": 1,
+     "show": "at a museum"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Who might she live with?",
+     "options": [
+      "her aunt",
+      "Khoa",
+      "her parents"
+     ],
+     "answers": [
+      "her aunt"
+     ],
+     "id": "L17",
+     "points": 1,
+     "show": "her aunt"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What is Khoa going to do?",
+     "options": [
+      "stay and help his parents",
+      "move to Ha Noi too",
+      "take an English course"
+     ],
+     "answers": [
+      "stay and help his parents"
+     ],
+     "id": "L18",
+     "points": 1,
+     "show": "stay and help his parents"
+    }
+   ],
+   "audioLabel": "Two friends",
+   "audioHint": "Nghe 2 lần rồi trả lời.",
+   "audio": "homework/audio/S13/S13_H5_listen1.mp3",
+   "script": [
+    [
+     "Khoa",
+     "So, Linh, what are your plans after graduation?"
+    ],
+    [
+     "Linh",
+     "I'm planning to move to Ha Noi."
+    ],
+    [
+     "Khoa",
+     "Really? Why Ha Noi?"
+    ],
+    [
+     "Linh",
+     "Because my main goal is to work for a travel company, and there are lots of them there."
+    ],
+    [
+     "Khoa",
+     "What is the first step?"
+    ],
+    [
+     "Linh",
+     "The first step is to improve my English. I'm going to take an online course in June."
+    ],
+    [
+     "Khoa",
+     "Good idea. Are you going to apply for jobs soon?"
+    ],
+    [
+     "Linh",
+     "Yes, in September. But first I want to do volunteer work at a museum in order to practise speaking with tourists."
+    ],
+    [
+     "Khoa",
+     "Where are you going to live in Ha Noi?"
+    ],
+    [
+     "Linh",
+     "I haven't decided yet. Maybe with my aunt."
+    ],
+    [
+     "Khoa",
+     "That sounds like a great plan. I'm not going to move. I'm going to stay here and help my parents."
+    ]
+   ]
+  },
+  {
+   "id": "S",
+   "title": "Part 4 · Speaking — Shadowing",
+   "sub": "Nghe mẫu → đọc theo → ghi âm. Máy chấm điểm trên thang 10 và tô màu từng từ.",
+   "items": [
+    {
+     "id": "S1",
+     "type": "shadow",
+     "points": 10,
+     "prompt": "Talk about your plan",
+     "audio": "homework/audio/S13/S13_H5_shadow_full.mp3",
+     "sentences": [
+      {
+       "text": "I'm planning to take a course in June.",
+       "audio": "homework/audio/S13/S13_H5_shadow_01.mp3"
+      },
+      {
+       "text": "My main goal is to improve my English.",
+       "audio": "homework/audio/S13/S13_H5_shadow_02.mp3"
+      },
+      {
+       "text": "The first step is to find a good teacher.",
+       "audio": "homework/audio/S13/S13_H5_shadow_03.mp3"
+      },
+      {
+       "text": "After that, I'm going to apply for a new job.",
+       "audio": "homework/audio/S13/S13_H5_shadow_04.mp3"
+      },
+      {
+       "text": "I'm saving up money in order to move to a new city.",
+       "audio": "homework/audio/S13/S13_H5_shadow_05.mp3"
+      },
+      {
+       "text": "I haven't decided where yet.",
+       "audio": "homework/audio/S13/S13_H5_shadow_06.mp3"
+      }
+     ],
+     "dur": 18.4,
+     "free": []
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "title": "Part 5 · Translation (Việt → Anh)",
+   "sub": "Viết lại câu bằng cấu trúc đã học. Đúng hoàn toàn: 2 điểm · sai 1 từ: 1 điểm.",
+   "items": [
+    {
+     "id": "T1",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Tôi đang dự định học một khóa nấu ăn.",
+     "answers": [
+      "I'm planning to take a cooking course.",
+      "I am planning to take a cooking course."
+     ],
+     "show": "I'm planning to take a cooking course.",
+     "hint": "I'm planning to …"
+    },
+    {
+     "id": "T2",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Mục tiêu chính của tôi là cải thiện kỹ năng nói.",
+     "answers": [
+      "My main goal is to improve my speaking.",
+      "My main goal is to improve my speaking skills.",
+      "My main goal is to improve my speaking skill."
+     ],
+     "show": "My main goal is to improve my speaking.",
+     "hint": "My main goal is to …"
+    },
+    {
+     "id": "T3",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Bước đầu tiên là tiết kiệm tiền.",
+     "answers": [
+      "The first step is to save up money.",
+      "The first step is to save money."
+     ],
+     "show": "The first step is to save up money.",
+     "hint": "The first step is to …"
+    },
+    {
+     "id": "T4",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Chúng tôi sẽ chuyển đến một thành phố mới vào năm sau.",
+     "answers": [
+      "We're going to move to a new city next year.",
+      "We are going to move to a new city next year."
+     ],
+     "show": "We're going to move to a new city next year.",
+     "hint": "be going to …"
+    },
+    {
+     "id": "T5",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Tôi chưa quyết định khi nào bắt đầu.",
+     "answers": [
+      "I haven't decided when to start yet.",
+      "I haven't decided when to start.",
+      "I have not decided when to start yet."
+     ],
+     "show": "I haven't decided when to start yet.",
+     "hint": "I haven't decided … yet."
+    }
+   ]
+  }
+ ]
+}
