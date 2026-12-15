@@ -137,6 +137,9 @@ window.SESSIONS = [
   "goal": "Tích hợp nội dung Buổi 1–11 trong ba tình huống và tự sửa khi bị gián đoạn giao tiếp.",
   "status": "closed",
   "test": true,
+  "url": "lessons/S12/",
+  "zip": "lessons/S12/S12_Audio_MP3.zip",
+  "offline": "lessons/S12/S12_offline.html",
   "hw": "homework/?s=S12"
  },
  {
