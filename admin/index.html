@@ -309,7 +309,7 @@ async function renderTests(){
   const tot=s=>{ if(!parts.every(p=>s.parts[p])) return '<td>—</td>'; const sc=parts.map(p=>scoreOf(s.parts[p][0])); if(sc.some(x=>!x)) return '<td>—</td>';
     const c=sc.reduce((a,x)=>a+x.c,0), n=sc.reduce((a,x)=>a+x.n,0); return `<td><b>${c}/${n}</b> <small style="color:var(--muted)">${Math.round(c/n*100)}%</small></td>`; };
   $('#tTbl').hidden=false;
-  $('#tTbl').innerHTML=`<table><tr><th class="nm">Học viên</th>${parts.map(p=>`<th>Part ${p}${D?'<br><small style="font-weight:600">'+D.parts.find(x=>x.key===p).items.length+' câu · '+D.parts.find(x=>x.key===p).minutes+' phút</small>':''}</th>`).join('')}<th>Tổng</th><th>Nộp lúc</th></tr>`+
+  $('#tTbl').innerHTML=`<table><tr><th class="nm">Học viên</th>${parts.map(p=>`<th>Part ${p}${D?'<br><small style="font-weight:600">'+D.parts.find(x=>x.key===p).items.length+' câu</small>':''}</th>`).join('')}<th>Tổng${D?'<br><small style="font-weight:600">'+D.parts.reduce((a,x)=>a+x.items.length,0)+' câu · '+D.parts.reduce((a,x)=>a+x.minutes,0)+' phút</small>':''}</th><th>Nộp lúc</th></tr>`+
     list.map(s=>{ const last=Math.max(...Object.values(s.parts).flat().map(r=>new Date(r.t).getTime()));
       return `<tr><td class="nm"><b>${esc(s.name)}</b>${s.cls?`<small>${esc(s.cls)}</small>`:''}</td>${parts.map(p=>cell(s,p)).join('')}${tot(s)}<td>${new Date(last).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'})}</td></tr>`; }).join('')+'</table>'+
     (list.length?'':'<p style="padding:16px;color:var(--muted)">Không có học viên phù hợp.</p>')+(tRows().some(r=>r.sid===sid&&r.note)?'<p style="padding:8px 12px;color:var(--muted);font-size:13px;white-space:normal">⏰ = tự động nộp khi hết giờ · ⚠ = học viên rời khỏi trang (chuyển tab/ứng dụng) trong lúc làm bài.</p>':'');
@@ -317,7 +317,8 @@ async function renderTests(){
   // KPIs + hardest questions (first attempts only)
   const firsts=p=>list.map(s=>s.parts[p]&&s.parts[p][0]).filter(Boolean);
   $('#tKpis').hidden=false;
-  $('#tKpis').innerHTML=`<div class="kpi"><b>${list.length}</b><span>học viên đã nộp</span></div>`+parts.slice(0,3).map(p=>{ const f=firsts(p).map(scoreOf).filter(Boolean); const avg=f.length?Math.round(f.reduce((a,x)=>a+x.c/x.n,0)/f.length*100):null;
+  const tots=list.map(s=>{ if(!parts.every(p=>s.parts[p])) return null; const sc=parts.map(p=>scoreOf(s.parts[p][0])); return sc.some(x=>!x)?null:sc.reduce((a,x)=>a+x.c,0)/sc.reduce((a,x)=>a+x.n,0); }).filter(x=>x!=null);
+  $('#tKpis').innerHTML=`<div class="kpi"><b>${list.length}</b><span>học viên đã nộp</span></div><div class="kpi"><b>${tots.length?Math.round(tots.reduce((a,x)=>a+x,0)/tots.length*100)+'%':'—'}</b><span>điểm TB cả bài (${tots.length} bài đủ A + B)</span></div>`+parts.slice(0,3).map(p=>{ const f=firsts(p).map(scoreOf).filter(Boolean); const avg=f.length?Math.round(f.reduce((a,x)=>a+x.c/x.n,0)/f.length*100):null;
     return `<div class="kpi"><b>${avg==null?'—':avg+'%'}</b><span>điểm TB Part ${p} (${firsts(p).length} bài)</span></div>`; }).join('');
   if(D){
     const hard=parts.map(p=>{ const P=D.parts.find(x=>x.key===p), fs=firsts(p).filter(r=>ansOf(r)); if(!fs.length) return '';

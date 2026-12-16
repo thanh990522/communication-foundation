@@ -34,13 +34,14 @@ S.append(slide('Objectives', head('Can-do goals', 'c-wrap', 'By the end of today
                ''.join(f'    <div class="card"><div class="ic">{ic}</div><b>{t}</b><p>{p}</p></div>\n' for ic, t, p in OBJ) + '  </div>\n'))
 
 # checkpoint format (same as the test pack + the online test)
+QR = {'A': f"1–{WT['A'][0]}", 'B': f"{WT['A'][0] + 1}–{WT['A'][0] + WT['B'][0]}"}   # one test: Part A then Part B, numbered like the paper
 WP = ''.join(f'<div class="wp"><span class="wpi">{ic}</span><div class="grow"><b>{e(t)}</b><p>{e(w)}</p></div>'
-             f'<div class="wpn"><span>{WT[k][0]}</span><small>questions</small></div><div class="wpn t"><span>{WT[k][1]}</span><small>minutes</small></div></div>'
+             f'<div class="wpn"><span>{WT[k][0]}</span><small>questions</small></div><div class="wpn t"><span class="sm">{QR[k]}</span><small>question no.</small></div></div>'
              for k, ic, t, w in C.WRITTEN_PARTS)
 SPK = ''.join(f'<div class="wp sp"><span class="wpi">{ic}</span><div class="grow"><b>{e(pt)} <small>{e(tm)}</small></b><p>{e(w)}</p></div></div>' for ic, pt, tm, w in C.TEST_PARTS)
 S.append(slide('Checkpoint format', head('Checkpoint 1 · Format', 'c-wrap', 'Your checkpoint — <em>2 tests</em>') + f'''  <div class="fmt">
-    <div class="card fmtc"><div class="fmth">📝 Written test · <b>online</b><span>{sum(v[0] for v in WT.values())} questions · {sum(v[1] for v in WT.values())} min</span></div>{WP}
-      <div class="fmtl"><span>✅ 4 options · <b>only 1</b> is correct</span><span>⏱ countdown · auto-submit when time is up</span><span>💡 your score + an explanation for every question</span></div></div>
+    <div class="card fmtc"><div class="fmth">📝 Written test · <b>online</b><span>1 test · {sum(v[0] for v in WT.values())} questions · {sum(v[1] for v in WT.values())} min</span></div>{WP}
+      <div class="fmtl"><span>⏱ <b>one test</b> · Part A + Part B together · one {sum(v[1] for v in WT.values())}-minute countdown · auto-submit</span><span>✅ 4 options · <b>only 1</b> is correct</span><span>💡 your score + an explanation for every question</span></div></div>
     <div class="card fmtc"><div class="fmth">🎤 Speaking test · <b>with your teacher</b><span>≈ 7 minutes · 20 points</span></div>{SPK}</div>
   </div>
   <div class="tip" style="font-size:16px">🎯 Today we practise <b>every part</b>: Part 1 → warm-up · Part A → language bank &amp; repair · Part B → grammar · Part 2 → role-plays · Part 3 → story</div>
@@ -252,17 +253,17 @@ S.append(slide('Wrap-up', head('Wrap-up', 'c-wrap', 'Self-check — <em>what can
                '  <div class="ftools"><span>Tick ✓ what you can do · not sure? Review that lesson before the checkpoint</span><span class="score" id="cdScore">0 / 11</span></div>\n'))
 
 S.append(slide('Checkpoint test (online)', head('After class', 'c-listen', 'Your <em>Checkpoint test</em> — online') + f'''  <div class="hw hw2">
-    <div class="card"><h3>🧪 Checkpoint test · Part A + Part B</h3>
+    <div class="card"><h3>🧪 One test · {sum(v[0] for v in WT.values())} questions · {sum(v[1] for v in WT.values())} minutes</h3>
       <div class="steps">
-        <div class="step"><span class="n">A</span><div><b>Part A · Communication situations</b> — {WT['A'][0]} questions · <u>{WT['A'][1]} min</u></div></div>
-        <div class="step"><span class="n">B</span><div><b>Part B · Grammar</b> — {WT['B'][0]} questions · <u>{WT['B'][1]} min</u></div></div>
-        <div class="step"><span class="n">⏱</span><div>The countdown starts when you press <b>Start</b> · auto-submit when time is up</div></div>
+        <div class="step"><span class="n">A</span><div><b>Part A · Communication situations</b> — <span class="nw">questions {QR['A']}</span></div></div>
+        <div class="step"><span class="n">B</span><div><b>Part B · Grammar</b> — <span class="nw">questions {QR['B']}</span></div></div>
+        <div class="step"><span class="n">⏱</span><div>One countdown for A + B: it starts when you press <b>Start</b> · auto-submit when time is up</div></div>
         <div class="step"><span class="n">💡</span><div>See your score + an explanation for every question · your answers go to the teacher</div></div>
         <div class="step"><span class="n">📝</span><div>Before the test (optional): <b>review homework</b> — vocabulary, grammar, reading, listening, translation</div></div>
       </div>
     </div>
     <div class="card qrcard"><h3>🧪 Open the test</h3>{qr_svg(TEST_URL)}
-      <p><b>thanh990522.github.io/communication-foundation</b><br>→ S12 → 🧪 Làm bài test</p><span class="pass">Part A {WT['A'][1]}' · Part B {WT['B'][1]}'</span></div>
+      <p><b>thanh990522.github.io/communication-foundation</b><br>→ S12 → 🧪 Làm bài test</p><span class="pass">{sum(v[0] for v in WT.values())} questions · {sum(v[1] for v in WT.values())} minutes</span></div>
   </div>
 '''))
 

@@ -215,15 +215,16 @@ footer b{color:var(--yellow)}
   }
   function examChip(s){
     const st=GT.get(); if(!s.exam||!st) return '';
-    const r=['A','B'].map(k=>{ try{ return [k,JSON.parse(localStorage.getItem(`gt_test_${s.id}_${k}_${st.id}`)||'null')]; }catch(e){ return [k,null]; } }).filter(x=>x[1]);
-    if(!r.length) return '';
-    return `<span class="hwst st ${r.length===2&&r.every(x=>x[1].result)?'done':'redo'}">🧪 ${r.map(([k,v])=>v.result?`${k} ${v.result.correct}/${v.result.n}`:`${k} đang làm`).join(' · ')}</span>`;
+    let v=null; try{ v=JSON.parse(localStorage.getItem(`gt_test_${s.id}_${st.id}`)||'null'); }catch(e){}
+    if(!v||!v.start) return '';
+    return v.result?`<span class="hwst st done">🧪 ${v.result.correct}/${v.result.n} câu đúng</span>`:'<span class="hwst st redo">🧪 đang làm</span>';
   }
   function examBtn(s){
     if(!s.exam) return '';
-    if(s.examOpen===false&&!GT.isTeacher()&&!examChip(s)) return '<span class="lock" style="padding:9px 4px">🔒 Bài test chưa mở</span>';
-    const shut=s.examOpen===false&&!GT.isTeacher(), doing=shut&&/đang làm/.test(examChip(s));
-    return `<a class="hwbtn" href="${esc(s.exam)}">🧪 ${!shut?'Làm bài test':doing?'Tiếp tục bài test':'Xem kết quả test'}</a>${examChip(s)}`;
+    const chip=examChip(s);
+    if(s.examOpen===false&&!GT.isTeacher()&&!chip) return '<span class="lock" style="padding:9px 4px">🔒 Bài test chưa mở</span>';
+    const lbl=/câu đúng/.test(chip)?'Xem kết quả test':/đang làm/.test(chip)?'Tiếp tục bài test':'Làm bài test';
+    return `<a class="hwbtn" href="${esc(s.exam)}">🧪 ${lbl}</a>${chip}`;
   }
   function card(s){
     const ph=phaseOf(s.week), cp=/^Checkpoint/i.test(s.title), isLive=s.status==='live';

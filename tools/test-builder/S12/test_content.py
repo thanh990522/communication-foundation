@@ -4,7 +4,7 @@
 # (balanced A/B/C/D, same order in the PDF and in the online test key).
 
 TITLE = 'Checkpoint 1: Everyday Life Simulation'
-MINUTES = {'A': 30, 'B': 15}
+MINUTES = {'A': 30, 'B': 15}   # suggested time per part; A + B are ONE online test with one 45-minute countdown
 
 PART_A = [
  # ---- S01 · Introductions & spelling

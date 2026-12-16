@@ -972,6 +972,8 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .wpn{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;background:var(--navy);color:var(--yellow);border-radius:12px;padding:6px 0}
 .wpn span{font-size:28px;font-weight:900;line-height:1}.wpn small{font-size:11.5px;font-weight:800;color:#fff;letter-spacing:.4px}
 .wpn.t{background:var(--yellow);color:var(--navy)}.wpn.t small{color:var(--navy)}
+.wpn span.sm{font-size:19px;line-height:1.5}
+.nw{white-space:nowrap}
 .wp.sp{flex:1}.wp.sp p{font-size:14.5px}
 .fmtl{display:flex;flex-direction:column;gap:5px;background:var(--green-soft);border-radius:12px;padding:9px 12px}
 .fmtl span{font-size:15px;font-weight:700;color:#166534}
