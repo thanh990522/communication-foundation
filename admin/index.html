@@ -144,7 +144,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:13.5px}
         <li><span><b>Deploy → New deployment</b> → chọn loại <b>Web app</b> · Execute as: <b>Me</b> · Who has access: <b>Anyone</b> → Deploy → cho phép quyền truy cập.</span></li>
         <li><span>Copy <b>Web app URL</b> (dạng <code>https://script.google.com/macros/s/…/exec</code>) → dán vào ô dưới → Lưu.</span></li>
       </ol>
-      <div class="msg info" style="margin:0 0 10px">🆕 <b>Cập nhật 12/2026 — để nhận đáp án chi tiết của Checkpoint test:</b> mở Apps Script của bạn → xoá code cũ, dán code mới bên dưới (nhớ giữ <code>ADMIN_KEY</code> của bạn) → 💾 Save → <b>Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy</b>. Làm cách này URL giữ nguyên, không cần lưu lại URL.</div>
+      <div class="msg info" style="margin:0 0 10px">ℹ <b>Không bắt buộc:</b> Apps Script cũ vẫn đủ để xem <b>số câu đúng và %</b> của Checkpoint test. Chỉ cập nhật nếu muốn xem thêm đáp án từng câu, thời gian làm bài: dán code mới bên dưới (giữ nguyên <code>ADMIN_KEY</code> của bạn) → 💾 Save → <b>Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy</b> (URL giữ nguyên).</div>
       <div class="row" style="margin-bottom:8px"><button class="btn ghost" id="copyGs">📋 Copy code Apps Script</button></div>
       <pre id="gs">Đang tải…</pre>
       <div class="lbl">Web app URL (lưu lên website để học viên gửi tiến độ)</div>
@@ -279,7 +279,10 @@ function tGroups(sid){
     const p=r.kind.slice(5); (s.parts[p]||(s.parts[p]=[])).push(r); });
   return Object.values(g);
 }
-function scoreOf(r){ const m=String(r.score||'').replace(/^'/,'').match(/(\d+)\s*\/\s*(\d+)/); return m?{c:+m[1],n:+m[2]}:null; }
+function scoreOf(r){ const m=String(r.score||'').replace(/^'/,'').match(/(\d+)\s*\/\s*(\d+)/); if(m) return {c:+m[1],n:+m[2]};
+  // Sheet without the Score column: % = round(correct/n·100) is one-to-one for n < 100, so the number correct is exact
+  const D=TDATA[r.sid], P=D&&D.parts.find(x=>x.key===String(r.kind).slice(5)), pct=Number(r.pct);
+  if(!P||r.pct===''||r.pct==null||isNaN(pct)) return null; const n=P.items.length; return {c:Math.round(pct*n/100),n}; }
 async function renderTests(){
   const sids=[...new Set(tRows().map(r=>r.sid))].sort(), sel=$('#tSid'), cur=sel.value||sids[sids.length-1]||'';
   sel.innerHTML=sids.length?sids.map(s=>`<option ${s===cur?'selected':''}>${esc(s)}</option>`).join(''):'<option value="">—</option>';
@@ -290,18 +293,17 @@ async function renderTests(){
   fc.innerHTML='<option value="">Tất cả lớp</option>'+cls.map(c=>`<option ${c===cc?'selected':''}>${esc(c)}</option>`).join('');
   const q=$('#tQ').value.trim().toLowerCase();
   const list=all.filter(s=>(!fc.value||s.cls===fc.value)&&(!q||s.name.toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'vi'));
-  const noDetail=tRows().some(r=>r.sid===sid&&!r.score);
-  msg('#tMsg',noDetail?'info':'',noDetail?'ℹ Một số lượt nộp chỉ có % (chưa có đáp án chi tiết) — Apps Script chưa được cập nhật lúc đó. Xem hướng dẫn ở tab ⚙️ Cài đặt.':'');
+  if(D) msg('#tMsg','','');
   const cell=(s,p)=>{ const a=s.parts[p]; if(!a) return '<td><span class="pill none">—</span></td>';
     const r=a[0], sc=scoreOf(r), pct=Number(r.pct), lv=pct>=80?'hi':pct>=50?'mid':'lo';
-    return `<td><button class="tcell ${lv}" data-st="${esc(r.id||r.name)}" data-p="${p}">${sc?sc.c+'/'+sc.n:pct+'%'}${a.length>1?' ×'+a.length:''}<small>${sc?pct+'% · ':''}${fmtS(r.secs)}${/auto/.test(r.note)?' · ⏰':''}${/left/.test(r.note)?' · ⚠':''}</small></button></td>`; };
+    return `<td><button class="tcell ${lv}" data-st="${esc(r.id||r.name)}" data-p="${p}">${sc?sc.c+'/'+sc.n:pct+'%'}${a.length>1?' ×'+a.length:''}<small>${[sc?pct+'%':'',fmtS(r.secs),/auto/.test(r.note)?'⏰':'',/left/.test(r.note)?'⚠':''].filter(Boolean).join(' · ')}</small></button></td>`; };
   const tot=s=>{ if(!parts.every(p=>s.parts[p])) return '<td>—</td>'; const sc=parts.map(p=>scoreOf(s.parts[p][0])); if(sc.some(x=>!x)) return '<td>—</td>';
     const c=sc.reduce((a,x)=>a+x.c,0), n=sc.reduce((a,x)=>a+x.n,0); return `<td><b>${c}/${n}</b> <small style="color:var(--muted)">${Math.round(c/n*100)}%</small></td>`; };
   $('#tTbl').hidden=false;
   $('#tTbl').innerHTML=`<table><tr><th class="nm">Học viên</th>${parts.map(p=>`<th>Part ${p}${D?'<br><small style="font-weight:600">'+D.parts.find(x=>x.key===p).items.length+' câu · '+D.parts.find(x=>x.key===p).minutes+' phút</small>':''}</th>`).join('')}<th>Tổng</th><th>Nộp lúc</th></tr>`+
     list.map(s=>{ const last=Math.max(...Object.values(s.parts).flat().map(r=>new Date(r.t).getTime()));
       return `<tr><td class="nm"><b>${esc(s.name)}</b>${s.cls?`<small>${esc(s.cls)}</small>`:''}</td>${parts.map(p=>cell(s,p)).join('')}${tot(s)}<td>${new Date(last).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'})}</td></tr>`; }).join('')+'</table>'+
-    (list.length?'':'<p style="padding:16px;color:var(--muted)">Không có học viên phù hợp.</p>')+'<p style="padding:8px 12px;color:var(--muted);font-size:13px;white-space:normal">⏰ = tự động nộp khi hết giờ · ⚠ = học viên rời khỏi trang (chuyển tab/ứng dụng) trong lúc làm bài.</p>';
+    (list.length?'':'<p style="padding:16px;color:var(--muted)">Không có học viên phù hợp.</p>')+(tRows().some(r=>r.sid===sid&&r.note)?'<p style="padding:8px 12px;color:var(--muted);font-size:13px;white-space:normal">⏰ = tự động nộp khi hết giờ · ⚠ = học viên rời khỏi trang (chuyển tab/ứng dụng) trong lúc làm bài.</p>':'');
   $('#tTbl').querySelectorAll('.tcell').forEach(b=>b.onclick=()=>showAttempts(sid,b.dataset.st,b.dataset.p));
   // KPIs + hardest questions (first attempts only)
   const firsts=p=>list.map(s=>s.parts[p]&&s.parts[p][0]).filter(Boolean);
@@ -321,8 +323,8 @@ async function showAttempts(sid,stu,p){
   const P=D&&D.parts.find(x=>x.key===p);
   $('#dHead').innerHTML=`<h3>${esc(s.name)}${s.cls?' · '+esc(s.cls):''}</h3><p>${esc(sid)} · ${P?esc(P.title):'Part '+esc(p)}</p>`;
   $('#dBody').innerHTML=s.parts[p].map((r,ai)=>{ const sc=scoreOf(r), a=ansOf(r);
-    let h=`<div class="card" style="margin:12px 0 0;box-shadow:none"><div class="row" style="justify-content:space-between"><b style="color:var(--navy);font-size:16px">${s.parts[p].length>1?'Lần '+(ai+1)+(ai===0?' (tính điểm)':'')+' · ':''}${sc?sc.c+' / '+sc.n+' câu đúng':''} · ${esc(r.pct)}%</b><span style="color:var(--muted);font-weight:700;font-size:13.5px">${new Date(r.t).toLocaleString('vi-VN')} · ${r.secs!==''?'⏱ '+fmtS(r.secs):''}${r.note?' · '+esc(r.note):''}</span></div>`;
-    if(!a||!P) return h+`<p style="color:var(--muted);margin-top:6px">${a?'Không tải được đề.':'Lượt nộp này không có đáp án chi tiết (Apps Script cũ).'}</p></div>`;
+    let h=`<div class="card" style="margin:12px 0 0;box-shadow:none"><div class="row" style="justify-content:space-between"><b style="color:var(--navy);font-size:16px">${s.parts[p].length>1?'Lần '+(ai+1)+(ai===0?' (tính điểm)':'')+' · ':''}${sc?sc.c+' / '+sc.n+' câu đúng · ':''}${esc(r.pct)}%</b><span style="color:var(--muted);font-weight:700;font-size:13.5px">${[new Date(r.t).toLocaleString('vi-VN'),r.secs!==''&&r.secs!=null?'⏱ '+fmtS(r.secs):'',esc(r.note||'')].filter(Boolean).join(' · ')}</span></div>`;
+    if(!a||!P) return h+`<p style="color:var(--muted);margin-top:6px">${a?'Không tải được đề.':'Chỉ lưu số câu đúng và % (không lưu đáp án từng câu).'}</p></div>`;
     const wrong=P.items.map((it,i)=>a[i]!==TL[D.key[it.id][0]]?i+1:0).filter(Boolean);
     h+=`<p style="margin-top:6px;font-weight:700">${wrong.length?'Câu sai / bỏ trống: '+wrong.join(', '):'Đúng tất cả các câu 🎉'}</p>`;
     h+=P.items.map((it,i)=>{ const c=D.key[it.id][0], m=a[i], ok=m===TL[c], mi=TL.indexOf(m);
