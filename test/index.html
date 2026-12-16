@@ -216,6 +216,9 @@ function order(itemId){ // per-student option order (display index → canonical
   for(let i=3;i>0;i--){ const j=r()%(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a;
 }
 const uid=()=>{ const s=GT.get(); return s&&s.id; };
+const SES=(window.SESSIONS||[]).find(x=>x.id===SID);
+const closed=()=>!!SES&&SES.examOpen===false;            // switch in Admin → 🔓 Đóng / mở
+const blocked=()=>closed()&&!GT.isTeacher();             // not started + closed → cannot start
 const part=k=>DATA.parts.find(p=>p.key===k);
 const skey=k=>`gt_test_${SID}_${k}_${uid()||'guest'}`;
 function load(k){ try{ return JSON.parse(localStorage.getItem(skey(k))||'null'); }catch(e){ return null; } }
@@ -237,6 +240,7 @@ function hub(){
   const cards=DATA.parts.map(p=>{
     const s=load(p.key), n=p.items.length;
     let st=`<div class="st todo">Chưa làm</div>`, act=`<a class="btn blue" href="?s=${SID}&p=${p.key}">Bắt đầu ${esc(p.key==='A'?'Part A':'Part B')} →</a>`;
+    if(blocked()){ st=`<div class="st todo">🔒 Đang đóng</div>`; act=''; }
     if(s&&s.result){ st=`<div class="st done">✓ Đã nộp · <b>${s.result.correct}/${n}</b> câu đúng · ${dur(s.result.secs)}</div>`; act=`<a class="btn light" href="?s=${SID}&p=${p.key}">Xem kết quả & giải thích</a>`; }
     else if(s&&s.start){ st=`<div class="st doing">⏳ Đang làm · còn ${mmss(Math.max(0,Math.round(total(p)-(Date.now()-s.start)/1000)))}</div>`; act=`<a class="btn yel" href="?s=${SID}&p=${p.key}">Tiếp tục làm →</a>`; }
     return `<div class="pcard"><span class="pl">${esc(p.key==='A'?'Part A':'Part B')}</span><h2>${esc(p.title.replace(/^Part [AB] · /,''))}</h2>
@@ -249,6 +253,7 @@ function hub(){
   <div class="page"><div class="inner">
     <div class="hero"><h1>${esc(DATA.title.split(':')[0])} · <em>Online test</em></h1>
     <p><b>${esc((DATA.title.split(':')[1]||'').trim())}</b> — bài test trắc nghiệm ôn tập Buổi 1–11, gồm 2 part làm riêng: <b>Part A</b> – tình huống giao tiếp và <b>Part B</b> – ngữ pháp. Phần <b>Speaking</b> thi trực tiếp với giáo viên.</p></div>
+    ${closed()?`<div class="total" style="background:#FEF3C7;border-color:#F59E0B;color:#92400E">🔒 Bài test đang đóng${GT.isTeacher()?' với học viên — máy giáo viên vẫn mở được để xem thử.':'. Giáo viên sẽ mở khi đến giờ làm bài. Phần đã nộp vẫn xem lại được.'}</div>`:''}
     <div class="pcards">${cards}</div>${tot}
     <div class="rules"><h3>📌 Lưu ý trước khi làm</h3><ul>
       <li>Mỗi câu chỉ có <b>một</b> đáp án đúng. Bạn có thể đổi đáp án và quay lại câu trước bất cứ lúc nào trước khi nộp.</li>
@@ -263,6 +268,7 @@ async function openPart(k){
   P=k; ST=load(k);
   if(ST&&ST.result) return result();
   if(ST&&ST.start){ if(left()<=0) return submit(true); return exam(); }
+  if(blocked()) return hub();
   const p=part(k); view(false);
   $('#app').innerHTML=topbar(esc(p.title))+`<a class="home" href="?s=${SID}">← Bài test ${esc(SID)}</a></div>
   <div class="page"><div class="inner" style="max-width:860px">
@@ -280,6 +286,7 @@ async function openPart(k){
 async function start(){
   if(!GT.get()){ const st=await GT.requireName('Nhập họ tên để giáo viên nhận được bài làm của bạn.'); if(!st) return; }
   const again=load(P); if(again){ ST=again; return openPart(P); }      // name changed to a student who already started
+  if(blocked()) return hub();
   fsOn();
   ST={start:Date.now(),answers:{},flags:[],cur:0,away:0};
   save(); exam();

@@ -141,7 +141,8 @@ window.SESSIONS = [
   "zip": "lessons/S12/S12_Audio_MP3.zip",
   "offline": "lessons/S12/S12_offline.html",
   "hw": "homework/?s=S12",
-  "exam": "test/?s=S12"
+  "exam": "test/?s=S12",
+  "examOpen": true
  },
  {
   "id": "S13",

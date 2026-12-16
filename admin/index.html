@@ -47,7 +47,7 @@ td.nm,th.nm{text-align:left}td.nm b{color:var(--navy)}td.nm small{display:block;
 .pill{display:inline-block;min-width:54px;border-radius:999px;padding:2px 8px;font-weight:900;font-size:13px}
 .pill.pass{background:var(--green-soft);color:var(--green)}.pill.fail{background:var(--red-soft);color:var(--red)}
 .pill.open{background:var(--sky);color:var(--blue)}.pill.none{color:#CBD5E1}
-.ss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;align-items:start}
 .si{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
 .si .id{flex:none;background:var(--navy);color:var(--yellow);font-weight:900;border-radius:8px;padding:3px 8px;font-size:13px}
 .si .t{flex:1;min-width:0;font-weight:700;font-size:14px;color:var(--navy);line-height:1.3}
@@ -59,6 +59,10 @@ td.nm,th.nm{text-align:left}td.nm b{color:var(--navy)}td.nm small{display:block;
 .sw span::before{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
 .sw input:checked+span{background:var(--green)}.sw input:checked+span::before{transform:translateX(22px)}
 .na{font-size:12.5px;font-weight:800;color:#94A3B8;flex:none}
+.si{flex-wrap:wrap}
+.si .ex{flex-basis:100%;display:flex;align-items:center;gap:10px;border-top:2px dashed var(--line);padding-top:8px;margin-top:2px}
+.si .ex .t{font-size:13.5px}
+.si .ex.dirty{border-top-color:var(--yellow)}
 .steps{counter-reset:s;display:flex;flex-direction:column;gap:8px;margin:8px 0}
 .steps li{list-style:none;counter-increment:s;display:flex;gap:10px;font-size:15px}
 .steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
@@ -116,7 +120,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:13.5px}
   <!-- ============ OPEN / CLOSE ============ -->
   <section id="t-open" hidden>
     <div class="card"><div class="row" style="justify-content:space-between">
-      <div><h2>Đóng / mở bài học</h2><p class="sub" style="margin:0">Bật = học viên thấy và vào học được. Tắt = bài bị khoá (kể cả khi có link trực tiếp). Lưu xong khoảng <b>1 phút</b> trang học viên cập nhật.</p></div>
+      <div><h2>Đóng / mở bài học &amp; bài test</h2><p class="sub" style="margin:0">Bật = học viên thấy và vào học được. Tắt = bài bị khoá (kể cả khi có link trực tiếp). Lưu xong khoảng <b>1 phút</b> trang học viên cập nhật.<br>🧪 <b>Bài test online</b> có công tắc riêng. Tắt = học viên chưa làm thì không bắt đầu được; ai đang làm dở vẫn làm tiếp đến hết giờ; ai đã nộp vẫn xem được kết quả.</p></div>
       <div class="row"><button class="btn ghost" id="oReload">↻ Tải lại</button><button class="btn y" id="oSave" disabled>💾 Lưu thay đổi</button></div>
     </div><div id="oMsg"></div></div>
     <div class="ss" id="ss"></div>
@@ -188,29 +192,34 @@ async function putFile(p,text,sha,message){
 }
 
 /* ---------------- open / close ---------------- */
-let SS=null, SSfile=null, orig={};
+let SS=null, SSfile=null, orig={}, origE={};
+const exOn=s=>s.examOpen!==false;   // no field = open
 function parseSessions(text){ const i=text.indexOf('window.SESSIONS = '), j=text.lastIndexOf(']'); return JSON.parse(text.slice(i+18,j+1)); }
 function swap(text,arr){ const i=text.indexOf('window.SESSIONS = '), j=text.lastIndexOf(']'); return text.slice(0,i+18)+JSON.stringify(arr,null,1)+text.slice(j+1); }
 async function loadSessions(){
   msg('#oMsg','info','Đang tải danh sách bài…');
-  try{ SSfile=await getFile('assets/sessions.js'); SS=parseSessions(SSfile.text); LS.set('gt_teacher','1'); devInfo(); orig={}; SS.forEach(s=>orig[s.id]=s.status); renderSessions(); msg('#oMsg','',''); }
+  try{ SSfile=await getFile('assets/sessions.js'); SS=parseSessions(SSfile.text); LS.set('gt_teacher','1'); devInfo(); orig={}; origE={}; SS.forEach(s=>{ orig[s.id]=s.status; origE[s.id]=exOn(s); }); renderSessions(); msg('#oMsg','',''); }
   catch(e){ msg('#oMsg','err','⚠ '+esc(e.message)); }
 }
+const changed=s=>s.status!==orig[s.id]||(s.exam&&exOn(s)!==origE[s.id]);
 function renderSessions(){
-  $('#ss').innerHTML=SS.map((s,i)=>{ const built=!!(s.url||s.hw), on=s.status==='live';
-    return `<div class="si${s.status!==orig[s.id]?' dirty':''}"><span class="id">${s.id}</span><div class="t">${esc(s.title)}<small>Tuần ${s.week} · ${built?(on?'Đang mở':'Đang đóng'):'Chưa soạn'}</small></div>${built?`<label class="sw"><input type="checkbox" data-i="${i}" ${on?'checked':''}><span></span></label>`:'<span class="na">—</span>'}</div>`; }).join('');
-  document.querySelectorAll('#ss input').forEach(c=>c.onchange=()=>{ SS[+c.dataset.i].status=c.checked?'live':'closed'; renderSessions(); });
-  $('#oSave').disabled=!SS.some(s=>s.status!==orig[s.id]);
+  $('#ss').innerHTML=SS.map((s,i)=>{ const built=!!(s.url||s.hw), on=s.status==='live', eo=exOn(s);
+    const ex=s.exam?`<div class="ex${eo!==origE[s.id]?' dirty':''}"><span class="id" style="background:var(--yellow);color:var(--navy)">🧪</span><div class="t">Bài test online<small>Part A + B · ${eo?'Đang mở':'Đang đóng'}${eo&&!on?' · nhưng bài '+s.id+' đang đóng nên học viên chưa vào được':''}</small></div><label class="sw"><input type="checkbox" data-e="${i}" ${eo?'checked':''}><span></span></label></div>`:'';
+    return `<div class="si${changed(s)?' dirty':''}"><span class="id">${s.id}</span><div class="t">${esc(s.title)}<small>Tuần ${s.week} · ${built?(on?'Đang mở':'Đang đóng'):'Chưa soạn'}</small></div>${built?`<label class="sw"><input type="checkbox" data-i="${i}" ${on?'checked':''}><span></span></label>`:'<span class="na">—</span>'}${ex}</div>`; }).join('');
+  document.querySelectorAll('#ss input[data-i]').forEach(c=>c.onchange=()=>{ SS[+c.dataset.i].status=c.checked?'live':'closed'; renderSessions(); });
+  document.querySelectorAll('#ss input[data-e]').forEach(c=>c.onchange=()=>{ SS[+c.dataset.e].examOpen=c.checked; renderSessions(); });
+  $('#oSave').disabled=!SS.some(changed);
 }
 $('#oReload').onclick=loadSessions;
 $('#oSave').onclick=async()=>{
-  const ch=SS.filter(s=>s.status!==orig[s.id]); if(!ch.length) return;
+  const ch=SS.filter(changed); if(!ch.length) return;
+  const what=[]; ch.forEach(c=>{ if(c.status!==orig[c.id]) what.push([c.status==='live',c.id,c.id]); if(c.exam&&exOn(c)!==origE[c.id]) what.push([exOn(c),'test '+c.id,'bài test '+c.id]); });
   $('#oSave').disabled=true; msg('#oMsg','info','Đang lưu…');
   try{ const fresh=await getFile('assets/sessions.js'); const arr=parseSessions(fresh.text);
-    ch.forEach(c=>{ const s=arr.find(x=>x.id===c.id); if(s) s.status=c.status; });
-    await putFile('assets/sessions.js',swap(fresh.text,arr),fresh.sha,'Admin: '+ch.map(c=>`${c.status==='live'?'open':'close'} ${c.id}`).join(', '));
-    msg('#oMsg','ok','✅ Đã lưu: '+ch.map(c=>`${c.id} ${c.status==='live'?'mở':'đóng'}`).join(' · ')+'. Trang học viên cập nhật sau khoảng 1 phút.');
-    await loadSessions(); msg('#oMsg','ok','✅ Đã lưu. Trang học viên cập nhật sau khoảng 1 phút.');
+    ch.forEach(c=>{ const s=arr.find(x=>x.id===c.id); if(!s) return; if(c.status!==orig[c.id]) s.status=c.status; if(c.exam&&exOn(c)!==origE[c.id]) s.examOpen=exOn(c); });
+    await putFile('assets/sessions.js',swap(fresh.text,arr),fresh.sha,'Admin: '+what.map(([o,en])=>`${o?'open':'close'} ${en}`).join(', '));
+    const done='✅ Đã lưu: '+what.map(([o,,vi])=>`${vi} ${o?'mở':'đóng'}`).join(' · ')+'. Trang học viên cập nhật sau khoảng 1 phút.';
+    await loadSessions(); msg('#oMsg','ok',done);
   }catch(e){ msg('#oMsg','err','⚠ '+esc(e.message)); $('#oSave').disabled=false; }
 };
 
