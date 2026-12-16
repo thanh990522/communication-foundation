@@ -69,7 +69,7 @@ def build(sid):
     for f in os.listdir(aud_dir):
         if f.startswith(f'{sid}_H5_'): os.remove(os.path.join(aud_dir, f))
     rel = lambda f: f'homework/audio/{sid}/{f}'
-    TEST = getattr(C, 'KIND', '') == 'test'
+    TEST = getattr(C, 'KIND', '') in ('test', 'review')   # 5 parts incl. grammar (no shadowing)
     sh = getattr(C, 'SHADOW', None); sv = sh.get('voice', SONIA) if sh else SONIA
     need = {(sv, s) for s in sh['sentences']} if sh else set()
     for L in C.LISTEN:
@@ -115,7 +115,7 @@ def build(sid):
             if it['type'] in ('mcq', 'listen_mcq', 'gap'): it.setdefault('show', it['answers'][0])
             mx += it['points']
         shuffle_items(sec['items'], f"{sid}-H5-{sec['id']}")
-    hw = {'session': sid, 'title': C.TITLE, 'kind': 'test' if TEST else '5-part', 'pass': 80, 'autoMax': mx, 'sections': sections}
+    hw = {'session': sid, 'title': C.TITLE, 'kind': C.KIND if TEST else '5-part', 'pass': 80, 'autoMax': mx, 'sections': sections}
     out = os.path.join(ROOT, 'homework', 'data', f'{sid}.json')
     json.dump(hw, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(sid, '->', out, '| points', mx, '| shadow', round(dur), 's')

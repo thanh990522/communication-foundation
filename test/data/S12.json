@@ -1,0 +1,629 @@
+{
+ "session": "S12",
+ "title": "Checkpoint 1: Everyday Life Simulation",
+ "kind": "checkpoint",
+ "parts": [
+  {
+   "key": "A",
+   "title": "Part A · Communication situations",
+   "sub": "Choose the best thing to say in each situation.",
+   "minutes": 30,
+   "items": [
+    {
+     "id": "A1",
+     "sid": "S01",
+     "q": "You didn't hear how your new classmate spells their surname. What do you say?",
+     "options": [
+      "Sorry, could you spell me again, please?",
+      "Sorry, could you spell that again, please?",
+      "Sorry, how are you spelling?",
+      "Sorry, what do you spell?"
+     ]
+    },
+    {
+     "id": "A2",
+     "sid": "S01",
+     "q": "A receptionist asks for your email address. It is lan_tran@gmail.com. How do you say it?",
+     "options": [
+      "lan dash tran at gmail dot com",
+      "lan dot tran at gmail dot com",
+      "lan underscore tran at gmail dot com",
+      "lan underscore tran dot gmail at com"
+     ]
+    },
+    {
+     "id": "A3",
+     "sid": "S01",
+     "q": "The receptionist asks: \"Is that B as in blue or P as in pink?\" Your name starts with P. What do you answer?",
+     "options": [
+      "P as in pink.",
+      "It's blue.",
+      "B as in pink.",
+      "Yes, B as in blue."
+     ]
+    },
+    {
+     "id": "A4",
+     "sid": "S02",
+     "q": "Your friend asks: \"How long does it take you to get to work?\" You go by bus and it takes about 30 minutes. What do you say?",
+     "options": [
+      "It takes me about thirty minutes on bus.",
+      "It's about thirty kilometres by bus.",
+      "I take thirty minutes the bus.",
+      "It takes me about thirty minutes by bus."
+     ]
+    },
+    {
+     "id": "A5",
+     "sid": "S02",
+     "q": "Someone asks: \"How often do you go to the gym?\" You go on Mondays and Thursdays. What do you say?",
+     "options": [
+      "At the weekend.",
+      "Twice a week, on Mondays and Thursdays.",
+      "Once a week, on Mondays and Thursdays.",
+      "For two hours."
+     ]
+    },
+    {
+     "id": "A6",
+     "sid": "S02",
+     "q": "You want to compare your weekdays and your weekends. Which sentence is correct?",
+     "options": [
+      "On weekdays I getting up at six, whereas at weekends I sleep until nine.",
+      "On weekdays I get up at six, whereas at weekends I am sleep until nine.",
+      "On weekdays I get up at six, whereas at weekends I sleep until nine.",
+      "On weekdays I get up at six, because at weekends I sleep until nine."
+     ]
+    },
+    {
+     "id": "A7",
+     "sid": "S03",
+     "q": "A new colleague asks: \"What’s your neighbourhood like?\" What do you answer?",
+     "options": [
+      "It's in District 3 since five years.",
+      "There are a peaceful park.",
+      "Yes, I like my neighbourhood.",
+      "It's quite peaceful, and there's a big park nearby."
+     ]
+    },
+    {
+     "id": "A8",
+     "sid": "S03",
+     "q": "You want to say one bad thing about your area. What do you say?",
+     "options": [
+      "One good thing is that it's quite noisy at night.",
+      "The only problem is that it's very peaceful and safe.",
+      "The only problem is that it's quite noisy at night.",
+      "The only problem are the noise at night."
+     ]
+    },
+    {
+     "id": "A9",
+     "sid": "S03",
+     "q": "Your friend asks if there is a supermarket near your home. There are two. What do you say?",
+     "options": [
+      "Yes, there are two supermarkets within walking distance.",
+      "Yes, there are two supermarket within walking distance.",
+      "Yes, there is two supermarkets within walking distance.",
+      "No, there aren't any supermarkets."
+     ]
+    },
+    {
+     "id": "A10",
+     "sid": "S04",
+     "q": "You want to suggest a meeting time politely. What do you ask?",
+     "options": [
+      "Does Thursday afternoon work for you?",
+      "Is Thursday afternoon working you?",
+      "Do Thursday afternoon work for you?",
+      "Does Thursday afternoon work to you?"
+     ]
+    },
+    {
+     "id": "A11",
+     "sid": "S04",
+     "q": "You are busy on Friday. You want to move the meeting to Monday. What do you say?",
+     "options": [
+      "I'm afraid I can make it on Friday. Could we move it to Monday?",
+      "I'm afraid I can't make it on Friday. Let me confirm Friday at ten.",
+      "I'm afraid I can't make it on Friday. Could we move it on Monday?",
+      "I'm afraid I can't make it on Friday. Could we move it to Monday?"
+     ]
+    },
+    {
+     "id": "A12",
+     "sid": "S04",
+     "q": "At the end of the call, you want to check the details of your next meeting. What do you say?",
+     "options": [
+      "Let me postpone: we're meeting on Tuesday at 3 p.m.",
+      "Let me confirm: we're meeting on Tuesday at 3 p.m. at the café.",
+      "Let me confirming: we're meeting on Tuesday at 3 p.m.",
+      "Let me confirm: we met yesterday at 3 p.m."
+     ]
+    },
+    {
+     "id": "A13",
+     "sid": "S05",
+     "q": "You are lost. You want to go to the train station. What do you ask a person in the street?",
+     "options": [
+      "Excuse me, what's the best way to get to the train station?",
+      "Excuse me, what's the best way to the train station go?",
+      "Excuse me, how long is the train station?",
+      "Excuse me, where is the best way get to the train station?"
+     ]
+    },
+    {
+     "id": "A14",
+     "sid": "S05",
+     "q": "A tourist asks where the bank is. The bank is opposite the post office. What do you say?",
+     "options": [
+      "It's next the post office.",
+      "It's across to the post office.",
+      "It's on the corner from the post office.",
+      "It's across from the post office."
+     ]
+    },
+    {
+     "id": "A15",
+     "sid": "S05",
+     "q": "Someone asks: \"Is it far?\" It is a five-minute walk. What do you answer?",
+     "options": [
+      "No, it's within walking distance. It takes about five minutes.",
+      "No, it's in walking distance from five minutes.",
+      "Yes, it's very far. It takes about five minutes on foot.",
+      "No, it's within walking distance. It's take about five minutes."
+     ]
+    },
+    {
+     "id": "A16",
+     "sid": "S06",
+     "q": "You check the fridge with your flatmate. There is very little milk left. What do you say?",
+     "options": [
+      "We're running out from milk. Let's buy a carton.",
+      "We're running out of milk. Let's buy a carton.",
+      "We're run out of milk. Let's buy a carton.",
+      "We have a lot of milk. Let's buy a carton."
+     ]
+    },
+    {
+     "id": "A17",
+     "sid": "S06",
+     "q": "You want to ask your flatmate if there are eggs at home. What do you ask?",
+     "options": [
+      "Do we have a little eggs?",
+      "Do we have much eggs?",
+      "Do we have any eggs?",
+      "Have we got some egg?"
+     ]
+    },
+    {
+     "id": "A18",
+     "sid": "S06",
+     "q": "A shop assistant says: \"Sorry, that brand is out of stock.\" What does this mean?",
+     "options": [
+      "It's at the back of the shop.",
+      "It's very expensive.",
+      "The shop doesn't have it right now.",
+      "It's on sale today."
+     ]
+    },
+    {
+     "id": "A19",
+     "sid": "S07",
+     "q": "You don't know what to order. You want the waiter's advice. What do you say?",
+     "options": [
+      "What are you recommend?",
+      "What do you recommend?",
+      "What do you suggestion?",
+      "What did you order?"
+     ]
+    },
+    {
+     "id": "A20",
+     "sid": "S07",
+     "q": "You are allergic to nuts. You order a salad. What do you say?",
+     "options": [
+      "I'd like the salad no have nuts, please.",
+      "Could I having the salad without nuts, please?",
+      "Could I have the salad without nuts, please? I have a nut allergy.",
+      "Could I have the salad with extra nuts, please? I have a nut allergy."
+     ]
+    },
+    {
+     "id": "A21",
+     "sid": "S07",
+     "q": "You and your friend want to pay half of the bill each. What do you say?",
+     "options": [
+      "Could we cut the bill, please?",
+      "Could we share a service charge, please?",
+      "Could we pay the tip, please?",
+      "Could we split the bill, please?"
+     ]
+    },
+    {
+     "id": "A22",
+     "sid": "S08",
+     "q": "You like a shirt, but you need a medium. What do you ask the shop assistant?",
+     "options": [
+      "Do you have this shirt on a medium?",
+      "Are you have this shirt in medium?",
+      "Do you have this shirt in a medium?",
+      "Have you this shirt a medium?"
+     ]
+    },
+    {
+     "id": "A23",
+     "sid": "S08",
+     "q": "You try on some jeans, but they are too short. What do you say?",
+     "options": [
+      "They aren't long enough.",
+      "They're too long.",
+      "They're long enough.",
+      "They aren't enough long."
+     ]
+    },
+    {
+     "id": "A24",
+     "sid": "S08",
+     "q": "You want to give something back to the shop and get your money back. What do you say?",
+     "options": [
+      "I'd like to return this and get a receipt.",
+      "I'd like to exchange this for a bigger size.",
+      "I'd like to buy this and get a voucher.",
+      "I'd like to return this and get a refund. Here's my receipt."
+     ]
+    },
+    {
+     "id": "A25",
+     "sid": "S09",
+     "q": "You call a company because your internet at home has a problem. How do you start?",
+     "options": [
+      "Hello, I'm calling about my internet connection. There seem to be a problem with it.",
+      "Hello, I'm calling about my internet connection. There seems to be a problem with it.",
+      "Hello, I'm calling for to my internet connection. There seems to be a problem with it.",
+      "Hello, I'm calling about my internet connection. There seems to being a problem with it."
+     ]
+    },
+    {
+     "id": "A26",
+     "sid": "S09",
+     "q": "You want the agent to look at your order for you. What do you say?",
+     "options": [
+      "Would you mind check my order status?",
+      "Could you checking my order status for me?",
+      "Can you to check my order status?",
+      "Could you check my order status for me, please?"
+     ]
+    },
+    {
+     "id": "A27",
+     "sid": "S09",
+     "q": "The agent can't fix the problem today. You want to know what you can choose. What do you ask?",
+     "options": [
+      "What are my options?",
+      "Which options do I am?",
+      "What is my options?",
+      "How are my options?"
+     ]
+    },
+    {
+     "id": "A28",
+     "sid": "S10",
+     "q": "Your friend asks about your weekend trip. It was tiring, but it was great. What do you say?",
+     "options": [
+      "I was exhausted, but it wasn't worth it.",
+      "I was exhausted, but it was worth it.",
+      "I was exhausting, but it was worth it.",
+      "I am exhausted, but it is worth."
+     ]
+    },
+    {
+     "id": "A29",
+     "sid": "S10",
+     "q": "You want to talk about your favourite moment of the trip. What do you say?",
+     "options": [
+      "The best part was swimming in the sea at sunset.",
+      "The worst part was swimming in the sea at sunset.",
+      "The best part is swim in the sea at sunset.",
+      "The best part were swimming in the sea at sunset."
+     ]
+    },
+    {
+     "id": "A30",
+     "sid": "S10",
+     "q": "Your friend asks: \"What did you do last weekend?\" What do you answer?",
+     "options": [
+      "I visit my grandparents in the countryside.",
+      "I'm visiting my grandparents next weekend.",
+      "I visited my grandparents in the countryside.",
+      "I did visited my grandparents in the countryside."
+     ]
+    },
+    {
+     "id": "A31",
+     "sid": "S11",
+     "q": "You want to start an interesting story for your friends. What do you say?",
+     "options": [
+      "You never guessed what happens yesterday!",
+      "Guess you what happened yesterday!",
+      "You'll never guess what happened yesterday!",
+      "You'll never guess what will happen yesterday!"
+     ]
+    },
+    {
+     "id": "A32",
+     "sid": "S11",
+     "q": "Your friend is telling a story and stops. You want them to continue. What do you ask?",
+     "options": [
+      "What happens next week?",
+      "What happened next?",
+      "Where happened next?",
+      "What did you happened next?"
+     ]
+    },
+    {
+     "id": "A33",
+     "sid": "S11",
+     "q": "You were cooking dinner. Suddenly, there was no electricity. Which sentence is correct?",
+     "options": [
+      "While I was cooking dinner, the lights suddenly went out.",
+      "While I was cooking dinner, the lights suddenly were go out.",
+      "While I was cooking dinner, the lights suddenly go out.",
+      "When I was cook dinner, the lights suddenly went out."
+     ]
+    },
+    {
+     "id": "A34",
+     "sid": "S01·S12",
+     "q": "The café is very noisy, and you didn't hear what your friend said. What do you say?",
+     "options": [
+      "Sorry, could you speak more loud?",
+      "Sorry, could you say that again? It’s a bit noisy here.",
+      "Sorry, you can repeat?",
+      "Sorry, could you say again that?"
+     ]
+    },
+    {
+     "id": "A35",
+     "sid": "S04·S12",
+     "q": "You said \"Thursday\", but you meant \"Tuesday\". How do you correct yourself?",
+     "options": [
+      "Sorry, I mean Thursday, not Tuesday.",
+      "Sorry, I mind Tuesday, not Thursday.",
+      "Sorry, I'm meaning Tuesday, not Thursday.",
+      "Sorry, I mean Tuesday, not Thursday."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "B",
+   "title": "Part B · Grammar",
+   "sub": "Choose the correct answer to complete each sentence.",
+   "minutes": 15,
+   "items": [
+    {
+     "id": "B1",
+     "sid": "S01",
+     "q": "___ your brother a student?",
+     "options": [
+      "Do",
+      "Are",
+      "Is",
+      "Does"
+     ]
+    },
+    {
+     "id": "B2",
+     "sid": "S02",
+     "q": "He ___ to work by bike every day.",
+     "options": [
+      "goes",
+      "is go",
+      "going",
+      "go"
+     ]
+    },
+    {
+     "id": "B3",
+     "sid": "S02",
+     "q": "She ___ coffee in the evening because she can’t sleep.",
+     "options": [
+      "hardly ever drink",
+      "hardly ever drinks",
+      "is hardly ever drink",
+      "drinks hardly ever"
+     ]
+    },
+    {
+     "id": "B4",
+     "sid": "S03",
+     "q": "___ there any cafés near your office?",
+     "options": [
+      "Are",
+      "Do",
+      "Have",
+      "Is"
+     ]
+    },
+    {
+     "id": "B5",
+     "sid": "S03",
+     "q": "There ___ a lot of traffic in the city centre.",
+     "options": [
+      "have",
+      "has",
+      "are",
+      "is"
+     ]
+    },
+    {
+     "id": "B6",
+     "sid": "S04",
+     "q": "What ___ you doing this Saturday evening?",
+     "options": [
+      "is",
+      "do",
+      "are",
+      "will"
+     ]
+    },
+    {
+     "id": "B7",
+     "sid": "S04",
+     "q": "We ___ dinner with Tom tomorrow. We booked a table.",
+     "options": [
+      "are having",
+      "having",
+      "is having",
+      "has"
+     ]
+    },
+    {
+     "id": "B8",
+     "sid": "S05",
+     "q": "___ straight on and take the second left.",
+     "options": [
+      "To go",
+      "Go",
+      "Goes",
+      "Going"
+     ]
+    },
+    {
+     "id": "B9",
+     "sid": "S05",
+     "q": "The café is next ___ the cinema.",
+     "options": [
+      "with",
+      "to",
+      "from",
+      "of"
+     ]
+    },
+    {
+     "id": "B10",
+     "sid": "S06",
+     "q": "How ___ apples do we need for the cake?",
+     "options": [
+      "lots",
+      "much",
+      "many",
+      "a lot"
+     ]
+    },
+    {
+     "id": "B11",
+     "sid": "S06",
+     "q": "We don't have ___ bread. Can you buy a loaf?",
+     "options": [
+      "many",
+      "any",
+      "a few",
+      "some"
+     ]
+    },
+    {
+     "id": "B12",
+     "sid": "S07",
+     "q": "___ I have the bill, please?",
+     "options": [
+      "Could",
+      "Would",
+      "Will",
+      "Am"
+     ]
+    },
+    {
+     "id": "B13",
+     "sid": "S07",
+     "q": "Waiter: What would you like to drink? — Customer: ___ an orange juice, please.",
+     "options": [
+      "I'd having",
+      "I'll having",
+      "I'll have",
+      "I having"
+     ]
+    },
+    {
+     "id": "B14",
+     "sid": "S08",
+     "q": "This jacket is ___ than the blue one.",
+     "options": [
+      "cheapest",
+      "more cheap",
+      "as cheap",
+      "cheaper"
+     ]
+    },
+    {
+     "id": "B15",
+     "sid": "S08",
+     "q": "These shoes are ___ small. I need a bigger size.",
+     "options": [
+      "so much",
+      "very much",
+      "enough",
+      "too"
+     ]
+    },
+    {
+     "id": "B16",
+     "sid": "S09",
+     "q": "___ you mind sending me a replacement?",
+     "options": [
+      "Can",
+      "Would",
+      "Could",
+      "Should"
+     ]
+    },
+    {
+     "id": "B17",
+     "sid": "S10",
+     "q": "I ___ a great time at the festival last month.",
+     "options": [
+      "had",
+      "have",
+      "haved",
+      "was have"
+     ]
+    },
+    {
+     "id": "B18",
+     "sid": "S10",
+     "q": "We ___ the museum because it was closed.",
+     "options": [
+      "weren't visit",
+      "didn't visited",
+      "didn't visit",
+      "don't visited"
+     ]
+    },
+    {
+     "id": "B19",
+     "sid": "S11",
+     "q": "Who ___ the window? — Tom did.",
+     "options": [
+      "did broke",
+      "was break",
+      "breaked",
+      "broke"
+     ]
+    },
+    {
+     "id": "B20",
+     "sid": "S11",
+     "q": "I ___ TV when my phone rang.",
+     "options": [
+      "was watch",
+      "were watching",
+      "am watching",
+      "was watching"
+     ]
+    }
+   ]
+  }
+ ],
+ "k": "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"
+}

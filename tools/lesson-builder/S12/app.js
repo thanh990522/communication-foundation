@@ -71,6 +71,20 @@ function repairInit(){
     const ans=DATA.REPAIR_Q[i][2]; box.querySelectorAll('.opt').forEach(x=>{ if(x.dataset.o===ans) x.classList.add('ok'); }); if(b.dataset.o!==ans) b.classList.add('no'); else n++; sc(); });
   document.getElementById('rqReset').onclick=()=>{ n=0; sc(); document.querySelectorAll('.rq .co').forEach(c=>{ delete c.dataset.done; c.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','no')); }); };
 }
+/* ---------- test practice (online-test format: one question per screen + palette) */
+function tpInit(){
+  const T=DATA.TEST_PRACTICE, $=id=>document.getElementById(id); let cur=0, n=0;
+  const qs=[...document.querySelectorAll('.tpq')], dots=[...document.querySelectorAll('[data-tpgo]')];
+  const show=i=>{ cur=i; qs.forEach((q,k)=>q.classList.toggle('on',k===i)); dots.forEach(d=>d.classList.toggle('cur',+d.dataset.tpgo===i)); $('tpPrev').disabled=i===0; $('tpNext').disabled=i===T.length-1; };
+  const sc=()=>$('tpScore').textContent=`✓ ${n} / ${T.length}`;
+  dots.forEach(d=>d.onclick=()=>show(+d.dataset.tpgo));
+  $('tpPrev').onclick=()=>cur>0&&show(cur-1); $('tpNext').onclick=()=>cur<T.length-1&&show(cur+1);
+  document.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.tp, q=b.closest('.tpq'); if(q.dataset.done) return; q.dataset.done=1;
+    const a=T[i][4], ok=+b.dataset.o===a; q.querySelectorAll('.opt').forEach(x=>{ if(+x.dataset.o===a) x.classList.add('ok'); }); if(!ok) b.classList.add('no'); else n++;
+    q.classList.add('shown'); dots.find(d=>+d.dataset.tpgo===i).classList.add(ok?'ok':'no'); sc(); });
+  $('tpReset').onclick=()=>{ n=0; sc(); qs.forEach(q=>{ delete q.dataset.done; q.classList.remove('shown'); q.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','no')); }); dots.forEach(d=>d.classList.remove('ok','no')); show(0); };
+  show(0);
+}
 /* ---------- simulation 1: student card */
 function sim1Init(){
   let cur=-1; const $=id=>document.getElementById(id);
@@ -111,7 +125,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   toBlobUrls();
   buildCloud('cloud',[['🏆','challenge'],['✅','complete'],['🔎','clarify'],['🗣','explain'],['💡','solution'],['😎','confident'],['🤝','interaction'],['📝','feedback']]);
   buildCloud('cloud2',[['🎯','goal'],['📚','course'],['💰','save up'],['📈','improve'],['💼','apply'],['🚚','move'],['🤝','volunteer'],['💡','intention']]);
-  warmInit(); fixInit(); repairInit(); buildDialogue(); setupCard(); sim1Init(); sim2Init(); sim3Init(); candoInit();
+  warmInit(); fixInit(); repairInit(); tpInit(); buildDialogue(); setupCard(); sim1Init(); sim2Init(); sim3Init(); candoInit();
   document.querySelectorAll('button[data-a]').forEach(b=>{ const id=b.dataset.a; if(!AUDIO[id]) return; if(b.closest('.fgrid,.bkgrid,.wqgrid,.fxgrid,.lkbox')) return; if(b.nextElementSibling&&b.nextElementSibling.classList.contains('dl')) return; b.insertAdjacentHTML('afterend',dl(id)); });
   const $=id=>document.getElementById(id);
   document.querySelectorAll('[data-flipall]').forEach(b=>b.onclick=()=>flipAll(b,true));

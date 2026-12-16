@@ -247,16 +247,41 @@ STORY_CARDS = ['🚌 You missed the bus.', '🔑 You lost your keys.', '☔ It r
 FOLLOW = ['Did you…?', 'Were you…?', 'Where / What / How…?', 'What happened next?']
 
 # ---------------------------------------------------------------- speaking checkpoint: how you are scored
-RUBRIC = [  # criterion, vi, what the teacher listens for
-    ('Fluency', 'Độ trôi chảy', 'Keep talking · use linkers: first, then, because, so, however'),
-    ('Vocabulary', 'Từ vựng', 'Use the collocations from S01–S11'),
-    ('Grammar', 'Ngữ pháp', 'Questions, present simple, past simple, Could / Would…'),
-    ('Interaction', 'Tương tác', 'Ask questions back · repair: “Sorry, could you…?”'),
+RUBRIC = [  # criterion, vi, what a 5 looks like (same rubric as the examiner pack)
+    ('Fluency', 'Độ trôi chảy', '5 = natural speed, very few pauses · linkers: first, then, because, however, in the end'),
+    ('Vocabulary', 'Từ vựng', '5 = many S01–S11 phrases used correctly: within walking distance, split the bill, worth it…'),
+    ('Grammar', 'Ngữ pháp', '5 = accurate questions, present & past tenses, Could / Would… — very few mistakes'),
+    ('Interaction', 'Tương tác', '5 = start, answer & end naturally · ask questions back · handle the interruption: “Sorry, could you…?” / “I mean…”'),
 ]
-TEST_PARTS = [  # icon, part, time, what
-    ('🙋', 'Part 1 · About you', '2 minutes', 'Personal questions about your life (S01–S04, S10)'),
-    ('🎭', 'Part 2 · Role-play', '3 minutes', 'A real situation card: shop, restaurant, call… (S05–S09)'),
-    ('📖', 'Part 3 · Tell a story', '1.5 minutes', 'Tell what happened + answer 2 follow-up questions (S10–S11)'),
+TEST_PARTS = [  # icon, part, time, what  (speaking test — same format as the examiner pack)
+    ('🙋', 'Part 1 · About you', '≈ 2 minutes', '4–5 questions about you: name & spelling, routine, home, plans, last weekend (S01–S04, S10)'),
+    ('🎭', 'Part 2 · Role-play', '≈ 3 minutes', 'Pick a situation card · 30 s to prepare · the teacher plays the other person and interrupts once → repair! (S01–S09)'),
+    ('📖', 'Part 3 · Tell a story', '≈ 1.5 minutes', '4 picture prompts · 30 s to prepare · tell the story (≈ 1 min) · answer 2 follow-up questions (S10–S11)'),
+]
+# written test parts: counts and minutes are read from tools/test-builder/S12/test_content.py in build.py
+WRITTEN_PARTS = [  # key, icon, title, what
+    ('A', '💬', 'Part A · Communication situations', 'Read a situation → choose the best thing to say'),
+    ('B', '📘', 'Part B · Grammar', 'Choose the correct word(s) to complete the sentence'),
+]
+
+# test practice — same format as the online test (4 options · 1 correct · explanation). NOT taken from the test.
+TEST_PRACTICE = [  # part, sid, question, options (display order), answer index, explanation
+    ('A', 'S05', 'A tourist asks: “How long does it take to get to the museum?” It is a ten-minute walk. What do you say?',
+     ["It's about ten minutes far.", 'It takes about ten minutes on foot.', 'It takes about ten kilometres.', "It's ten minutes take on foot."], 1,
+     '“It takes about + time + on foot.” “Ten kilometres” is distance, not time; the other two are not correct English.'),
+    ('A', 'S08', 'You try on a jacket, but it is too big. What do you ask the shop assistant?',
+     ['Do you have this on a smaller size?', 'Do you have this in a bigger size?', 'Have you this in a small size more?', 'Do you have this in a smaller size?'], 3,
+     '“Do you have this in + size?” The jacket is too big, so you need a smaller size, not a bigger one.'),
+    ('A', 'S03', 'Your friend asks: “Is your flat big?” It has three bedrooms and a big living room. What do you answer?',
+     ["Yes, it's quite spacious. There are three bedrooms.", "Yes, it's quite crowded. There are three bedrooms.",
+      "Yes, it's quite spacious. There is three bedrooms.", "No, it's very small. There are three bedrooms."], 0,
+     '“Spacious” = big, with a lot of space. “Crowded” means too many people; “there is three” is wrong; “very small” is not true.'),
+    ('B', 'S06', 'There isn\'t ___ milk in the fridge. Let\'s buy a carton.', ['many', 'a few', 'much', 'several'], 2,
+     '“Milk” is uncountable, so we use “much” in a negative sentence. “Many”, “a few” and “several” are for countable nouns.'),
+    ('B', 'S10', 'Where ___ you go last summer?', ['were', 'did', 'do', 'was'], 1,
+     'A past simple question with a main verb (go): Where did you go…?'),
+    ('B', 'S08', 'The red dress is ___ expensive than the blue one.', ['more', 'most', 'much', 'as'], 0,
+     'Long adjectives make the comparative with “more … than”: more expensive than.'),
 ]
 
 # ---------------------------------------------------------------- self-check (one can-do per lesson)

@@ -1,8 +1,9 @@
-"""S12 · Checkpoint 1: Everyday Life Simulation — written/listening TEST (homework format, no speaking part).
-Reviews S01–S11 language; speaking is assessed live by the teacher."""
+"""S12 · Checkpoint 1: Everyday Life Simulation — REVIEW homework (5 parts, homework format, 80% per part).
+Reviews S01–S11 language before the checkpoint. The checkpoint test itself is test/?s=S12
+(tools/test-builder/S12/test_content.py); speaking is assessed live by the teacher."""
 from hw5 import mcq, gap, TF, SONIA, RYAN, LIBBY
 
-KIND = 'test'
+KIND = 'review'
 TITLE = 'Checkpoint 1: Everyday Life Simulation'
 
 VOCAB = [

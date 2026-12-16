@@ -15,6 +15,12 @@ OUT = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'lessons', SID))
 SITE = 'https://thanh990522.github.io/communication-foundation/'
 LESSON_URL = SITE + f'lessons/{SID}/'
 HW_URL = SITE + f'homework/?s={SID}'
+TEST_URL = SITE + f'test/?s={SID}'
+# written checkpoint test: question counts + minutes come from the real test content
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('tc', os.path.join(HERE, '..', '..', 'test-builder', SID, 'test_content.py'))
+_tc = _iu.module_from_spec(_sp); _sp.loader.exec_module(_tc)
+WT = {'A': (len(_tc.PART_A), _tc.MINUTES['A']), 'B': (len(_tc.PART_B), _tc.MINUTES['B'])}
 P = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>'
 FOOT = f'  <div class="s-foot"><span>A1 → A2 Communication Accelerator · <b>{SID}</b></span><span><b>00</b></span></div>\n'
 e = html.escape
@@ -76,7 +82,7 @@ def build():
     core = open(os.path.join(HERE, 'core.js'), encoding='utf-8').read()
     app = open(os.path.join(HERE, 'app.js'), encoding='utf-8').read()
     man = json.load(open(os.path.join(HERE, 'manifest.json')))
-    data = {k: getattr(C, k) for k in ['DIALOGUE', 'DLG_NAMES', 'DLG_Q', 'CARD', 'REPAIR_Q', 'SIM1_CARDS', 'STOPS', 'CALL_CARDS', 'STORY_CARDS']}
+    data = {k: getattr(C, k) for k in ['DIALOGUE', 'DLG_NAMES', 'DLG_Q', 'CARD', 'REPAIR_Q', 'SIM1_CARDS', 'STOPS', 'CALL_CARDS', 'STORY_CARDS', 'TEST_PRACTICE']}
     app = app.replace('/*DATA_JSON*/', json.dumps(data, ensure_ascii=False))
 
     def page(audio, base, with_home):

@@ -8,19 +8,20 @@ S.append(slide('Cover', '''  <span class="chip c-input">Week 04 · Session 12 ·
   <div class="cloud" id="cloud"></div>
 ''', 'slide cover'))
 
-AG = [('warm', '⚡', 'Warm-up · 11 quick questions', 'one question from each lesson'),
+AG = [('wrap', '🧭', 'Checkpoint format', 'online test A + B · speaking 3 parts'),
+      ('warm', '⚡', 'Warm-up · Speaking Part 1', '11 questions about you'),
       ('input', '🗂', 'Language bank', 'S01–S11 · what do you say?'),
       ('input', '📘', 'Grammar at a glance', '11 points · 11 traps'),
       ('prac', '🩺', 'Grammar clinic', 'find & fix the mistake'),
       ('input', '🃏', 'Words → collocations', 'clarify the details · give feedback…'),
-      ('input', '🛟', 'Repair toolkit', 'Sorry, could you…? · I mean…'),
-      ('prac', '🎯', 'Repair practice', 'choose the best reply'),
+      ('input', '🛟', 'Repair toolkit + practice', 'Sorry, could you…? · I mean…'),
       ('listen', '🎧', 'Model dialogue', "Mai's Saturday"),
-      ('speak', '🪪', 'Simulation 1', 'New at the language centre'),
-      ('speak', '🗺', 'Simulation 2', 'Out & about · 4 stops'),
-      ('speak', '☎️', 'Simulation 3', 'A problem call + a story'),
-      ('wrap', '🏁', 'Speaking checkpoint', 'how you are scored')]
-S.append(slide('Lesson map', head('Lesson map', 'c-wrap', "Today's <em>journey</em>") + '  <div class="agenda ag2">\n' +
+      ('prac', '📝', 'Test practice', 'Part A + Part B · like the online test'),
+      ('speak', '🪪', 'Role-play 1 · Part 2', 'New at the language centre'),
+      ('speak', '🗺', 'Role-play 2 · Part 2', 'Out & about · 4 stops'),
+      ('speak', '☎️', 'Role-play 3 + story', 'Part 2 call + Part 3 story'),
+      ('wrap', '🏁', 'Speaking test', 'format + how you are scored')]
+S.append(slide('Lesson map', head('Lesson map', 'c-wrap', "Today's <em>journey</em>") + '  <div class="agenda ag2 ag12">\n' +
                ''.join(f'    <div class="ag {c}"><div class="m">{i + 1}</div><span class="agi">{ic}</span><div><b>{t}</b><small>{s}</small></div></div>\n'
                        for i, (c, ic, t, s) in enumerate(AG)) + '  </div>\n'))
 
@@ -28,17 +29,30 @@ OBJ = [('🗂', 'Remember S01–S11', 'the key sentence for each situation'),
        ('📘', 'Fix 11 grammar traps', "✅ didn't go · ❌ didn't went"),
        ('🛟', 'Repair a conversation', 'Sorry, could you say that again? · Sorry, I mean…'),
        ('🎭', 'Do 3 real-life simulations', 'language centre · town · a problem call'),
-       ('😎', 'Feel confident', 'for the speaking checkpoint')]
+       ('😎', 'Know the checkpoint', 'online test Part A + B · speaking test 3 parts')]
 S.append(slide('Objectives', head('Can-do goals', 'c-wrap', 'By the end of today, <em>you can…</em>') + '  <div class="obj obj2">\n' +
                ''.join(f'    <div class="card"><div class="ic">{ic}</div><b>{t}</b><p>{p}</p></div>\n' for ic, t, p in OBJ) + '  </div>\n'))
+
+# checkpoint format (same as the test pack + the online test)
+WP = ''.join(f'<div class="wp"><span class="wpi">{ic}</span><div class="grow"><b>{e(t)}</b><p>{e(w)}</p></div>'
+             f'<div class="wpn"><span>{WT[k][0]}</span><small>questions</small></div><div class="wpn t"><span>{WT[k][1]}</span><small>minutes</small></div></div>'
+             for k, ic, t, w in C.WRITTEN_PARTS)
+SPK = ''.join(f'<div class="wp sp"><span class="wpi">{ic}</span><div class="grow"><b>{e(pt)} <small>{e(tm)}</small></b><p>{e(w)}</p></div></div>' for ic, pt, tm, w in C.TEST_PARTS)
+S.append(slide('Checkpoint format', head('Checkpoint 1 · Format', 'c-wrap', 'Your checkpoint — <em>2 tests</em>') + f'''  <div class="fmt">
+    <div class="card fmtc"><div class="fmth">📝 Written test · <b>online</b><span>{sum(v[0] for v in WT.values())} questions · {sum(v[1] for v in WT.values())} min</span></div>{WP}
+      <div class="fmtl"><span>✅ 4 options · <b>only 1</b> is correct</span><span>⏱ countdown · auto-submit when time is up</span><span>💡 your score + an explanation for every question</span></div></div>
+    <div class="card fmtc"><div class="fmth">🎤 Speaking test · <b>with your teacher</b><span>≈ 7 minutes · 20 points</span></div>{SPK}</div>
+  </div>
+  <div class="tip" style="font-size:16px">🎯 Today we practise <b>every part</b>: Part 1 → warm-up · Part A → language bank &amp; repair · Part B → grammar · Part 2 → role-plays · Part 3 → story</div>
+'''))
 
 # warm-up: one question from each lesson
 UN = {s: (em, t) for s, em, t in C.UNITS}
 WQ = ''.join(f'<div class="wq" data-wq="{i}"><div class="wqh"><span class="sid">{s}</span><span class="wqe">{UN[s][0]}</span><small>{e(UN[s][1])}</small></div>'
              f'<div class="wqt">{pb(f"WQ_{i}")}<span>{e(q)}</span></div></div>' for i, (s, q) in enumerate(C.WARM))
-S.append(slide('Warm-up: 11 quick questions', head('Warm-up', 'c-warm', '11 lessons · <em>11 quick questions</em>') +
-               f'  <div class="wqgrid">{WQ}<div class="wq wqgo"><button class="btn y" id="wqPick">🎲 Random question</button><span class="muted">Answer in one full sentence!</span></div></div>\n'
-               '  <div class="ftools"><span>Teacher picks a question · student answers · partner asks one more question</span><button class="btn sm ghost" id="wqReset">↺ Reset</button></div>\n'))
+S.append(slide('Warm-up: Speaking Part 1', head('Warm-up · Speaking Part 1', 'c-warm', '11 lessons · <em>11 questions about you</em>') +
+               f'  <div class="wqgrid">{WQ}<div class="wq wqgo"><button class="btn y" id="wqPick">🎲 Random question</button><span class="muted">Answer in 2–3 sentences!</span></div></div>\n'
+               '  <div class="ftools"><span>Like Speaking Part 1: answer in 2–3 sentences · partner asks one follow-up: Why? / Can you tell me more?</span><button class="btn sm ghost" id="wqReset">↺ Reset</button></div>\n'))
 
 # language bank: situation → what do you say?  (3 slides)
 BTOOLS = '  <div class="ftools"><span>↻ Read the situation · say it · then click to check</span><button class="btn sm ghost" data-flipall>🔄 Flip all</button><button class="btn sm ghost" data-flipreset>↺ Reset</button></div>\n'
@@ -137,14 +151,40 @@ S.append(slide("Model dialogue: Mai's Saturday", head('Model dialogue', 'c-liste
   </div>
 '''))
 
+# test practice: one question per screen + a question palette, like the online test
+PNAME = {'A': 'Part A · Communication situations', 'B': 'Part B · Grammar'}
+def tp_item(i, it):
+    part, sid, q, opts, a, why = it
+    qh = e(q).replace('___', '<span class="gap"></span>')
+    return (f'<div class="tpq{" on" if i == 0 else ""}" data-tpq="{i}"><div class="tph"><span class="tpp">{PNAME[part]}</span><span class="sid">{sid}</span>'
+            f'<span class="tpc">Question {i + 1} / {len(C.TEST_PRACTICE)}</span></div><div class="tqt">{qh}</div>'
+            f'<div class="tpo">' + ''.join(f'<button class="opt" data-tp="{i}" data-o="{k}"><i>{"ABCD"[k]}</i><span>{e(o)}</span></button>' for k, o in enumerate(opts)) +
+            f'</div><div class="tpw">💡 <span>{e(why)}</span></div></div>')
+TPQ = ''.join(tp_item(i, it) for i, it in enumerate(C.TEST_PRACTICE))
+def tp_dots(part):
+    return ''.join(f'<button class="tpd{" cur" if i == 0 else ""}" data-tpgo="{i}">{i + 1}</button>' for i, it in enumerate(C.TEST_PRACTICE) if it[0] == part)
+S.append(slide('Test practice: Part A & B', head('Test practice', 'c-prac', 'Like the online test — <em>Part A + Part B</em>') + f'''  <div class="tpwrap">
+    <div class="card tpnav">
+      <div class="rh2">💬 Part A · situations</div><div class="tpdots">{tp_dots('A')}</div>
+      <div class="rh2">📘 Part B · grammar</div><div class="tpdots">{tp_dots('B')}</div>
+      <div class="tpnote">✅ 4 options · <b>only 1</b> is correct<br>💡 read the explanation after you choose</div>
+      <span class="score" id="tpScore">✓ 0 / {len(C.TEST_PRACTICE)}</span>
+      <button class="btn sm ghost" id="tpReset">↺ Reset</button>
+    </div>
+    <div class="card tpmain">{TPQ}
+      <div class="tpbar"><button class="btn sm ghost" id="tpPrev">← Back</button><button class="btn sm" id="tpNext">Next →</button></div>
+    </div>
+  </div>
+'''))
+
 # simulation helpers
 TIMER = lambda secs, lab: (f'<div class="card tkc"><div id="tkTime{lab}" class="tkt">{secs // 60}:{secs % 60:02d}</div><div class="tbar"><i id="tkBar{lab}"></i></div></div>'
                            f'<button class="btn ghost" data-tk="{lab}" data-secs="{secs}">⏱ Start {secs // 60 if secs % 60 == 0 else secs / 60:g} min</button>')
-REPAIR_CARD = ('<div class="card irc"><div class="rh">🛟 Interruption card</div><p>Listener: interrupt <b>once</b> — <i>“Sorry, could you say that again?”</i> '
+REPAIR_CARD = ('<div class="card irc"><div class="rh">🛟 Interruption · like the test</div><p>Listener: interrupt <b>once</b> — <i>“Sorry, could you say that again?”</i> '
                'Speaker: repair and continue.</p></div>')
 
 # simulation 1
-S.append(slide('Simulation 1: Language centre', head('Simulation 1 · S01–S04', 'c-speak', 'New at the <em>language centre</em>') + f'''  <div class="row" style="gap:14px;flex:1;min-height:0">
+S.append(slide('Role-play 1: Language centre', head('Speaking Part 2 · Role-play 1 · S01–S04', 'c-speak', 'New at the <em>language centre</em>') + f'''  <div class="row" style="gap:14px;flex:1;min-height:0">
     <div class="col" style="width:330px;flex:none;gap:10px">
       <div class="card simc" id="s1Card"><div class="rh">🪪 Student card</div><p class="muted">Click “New student”.</p></div>
       <div class="card simroles"><p><b class="rb a">A</b> Receptionist — ask every question in the template.</p><p><b class="rb b">B</b> New student — use the card (or your real information).</p></div>
@@ -154,7 +194,7 @@ S.append(slide('Simulation 1: Language centre', head('Simulation 1 · S01–S04'
     <div class="col" style="width:200px;flex:none;gap:10px">
       <button class="btn y" id="s1New">🎲 New student</button>
       {TIMER(180, '1')}
-      <div class="tip" style="font-size:14px">👥 Then swap roles.</div>
+      <div class="tip" style="font-size:14px">⏳ 30 s to prepare (like the test) · then swap roles.</div>
     </div>
   </div>
 '''))
@@ -162,7 +202,7 @@ S.append(slide('Simulation 1: Language centre', head('Simulation 1 · S01–S04'
 # simulation 2: four stops
 TABS = ''.join(f'<button class="stop{" on" if i == 0 else ""}" data-stop="{i}"><span>{s["em"]}</span><b>{e(s["name"])}</b><small>{s["sid"]}</small></button>' for i, s in enumerate(C.STOPS))
 PANES = ''.join(f'<div class="stpane{" on" if i == 0 else ""}" data-pane="{i}">{frame(s["frame"], "🗣 Template — change only the blue words", C.ROLES, "A = local / staff · B = you", cls="simfr s2fr")}</div>' for i, s in enumerate(C.STOPS))
-S.append(slide('Simulation 2: Out & about', head('Simulation 2 · S05–S08', 'c-speak', 'Out &amp; about — <em>4 stops in town</em>') + f'''  <div class="row" style="gap:14px;flex:1;min-height:0">
+S.append(slide('Role-play 2: Out & about', head('Speaking Part 2 · Role-play 2 · S05–S08', 'c-speak', 'Out &amp; about — <em>4 stops in town</em>') + f'''  <div class="row" style="gap:14px;flex:1;min-height:0">
     <div class="col" style="width:250px;flex:none;gap:8px">{TABS}</div>
     <div class="col grow" style="gap:10px;min-width:0">
       <div class="card simc wide" id="s2Card"><div class="rh">🎴 Situation card</div><p class="muted">Choose a stop · click “New card”.</p></div>
@@ -178,12 +218,12 @@ S.append(slide('Simulation 2: Out & about', head('Simulation 2 · S05–S08', 'c
 
 # simulation 3: a problem call + a story
 FQ = ''.join(f'<label class="stg"><input type="checkbox"><span>❓</span>{e(t)}</label>' for t in C.FOLLOW)
-S.append(slide('Simulation 3: Call & story', head('Simulation 3 · S09–S11', 'c-speak', 'A problem call <em>+ a story</em>') + f'''  <div class="row" style="gap:14px;flex:1;min-height:0">
+S.append(slide('Role-play 3: Call & story', head('Speaking Part 2 + 3 · S09–S11', 'c-speak', 'A problem call <em>+ a story</em>') + f'''  <div class="row" style="gap:14px;flex:1;min-height:0">
     <div class="col grow" style="gap:8px;min-width:0">
       <div class="simtop"><div class="card simc mini" id="s3Call"><b>☎️ Call card</b><span class="muted">Click “New cards”.</span></div><div class="card simc mini" id="s3Story"><b>📖 Story card</b><span class="muted">Click “New cards”.</span></div></div>
       <div class="row" style="gap:10px;flex:1;min-height:0">
-        {frame(C.CALL_FRAME, '☎️ Part A · the call', {'C': 'C', 'A': 'A'}, 'C = caller · A = agent', cls='simfr s3fr')}
-        {frame(C.STORY_FRAME, '📖 Part B · tell your friend', None, 'past simple!', cls='simfr s3fr')}
+        {frame(C.CALL_FRAME, '☎️ Part 2 · role-play: the call', {'C': 'C', 'A': 'A'}, 'C = caller · A = agent', cls='simfr s3fr')}
+        {frame(C.STORY_FRAME, '📖 Part 3 · tell a story', None, 'past simple!', cls='simfr s3fr')}
       </div>
     </div>
     <div class="col" style="width:220px;flex:none;gap:8px">
@@ -197,7 +237,7 @@ S.append(slide('Simulation 3: Call & story', head('Simulation 3 · S09–S11', '
 # speaking checkpoint: format + rubric
 TP = ''.join(f'<div class="tp"><span class="tpi">{ic}</span><div><b>{e(p)}</b><small>⏱ {e(t)}</small><p>{e(w)}</p></div></div>' for ic, p, t, w in C.TEST_PARTS)
 RU = ''.join(f'<div class="ru"><b>{e(c)}</b><small>{e(vi)}</small><p>{e(w)}</p><div class="rus">1 · 2 · 3 · 4 · 5</div></div>' for c, vi, w in C.RUBRIC)
-S.append(slide('Speaking checkpoint', head('Checkpoint', 'c-wrap', 'Your speaking checkpoint — <em>what to expect</em>') + f'''  <div class="row" style="gap:16px;flex:1;min-height:0">
+S.append(slide('Speaking test', head('Checkpoint · Speaking test', 'c-wrap', 'Your speaking test — <em>what to expect</em>') + f'''  <div class="row" style="gap:16px;flex:1;min-height:0">
     <div class="col" style="width:470px;flex:none;gap:10px"><div class="rh2">📋 3 parts · about 7 minutes</div>{TP}</div>
     <div class="col grow" style="gap:10px;min-width:0"><div class="rh2">⭐ 4 criteria · 5 points each = 20</div><div class="rugrid">{RU}</div>
       <div class="tip" style="font-size:15px">💡 Mistakes are OK — <b>repair them</b>. Long silence is not OK — say <i>“Let me think…”</i></div></div>
@@ -211,18 +251,18 @@ S.append(slide('Wrap-up', head('Wrap-up', 'c-wrap', 'Self-check — <em>what can
                '</div>\n    <div class="card keys kk12"><div class="rh">🔑 Key language today</div><div class="kchips">' + ''.join(f'<span>{e(k)}</span>' for k in KEY) + '</div></div>\n  </div>\n'
                '  <div class="ftools"><span>Tick ✓ what you can do · not sure? Review that lesson before the checkpoint</span><span class="score" id="cdScore">0 / 11</span></div>\n'))
 
-S.append(slide('Homework', head('Homework', 'c-listen', 'After class — <em>Checkpoint test</em>') + f'''  <div class="hw hw2">
-    <div class="card"><h3>📝 Checkpoint test · 5 parts</h3>
+S.append(slide('Checkpoint test (online)', head('After class', 'c-listen', 'Your <em>Checkpoint test</em> — online') + f'''  <div class="hw hw2">
+    <div class="card"><h3>🧪 Checkpoint test · Part A + Part B</h3>
       <div class="steps">
-        <div class="step"><span class="n">1</span><div><b>Vocabulary</b> — words &amp; collocations from S01–S11</div></div>
-        <div class="step"><span class="n">2</span><div><b>Grammar</b> — the 11 grammar points</div></div>
-        <div class="step"><span class="n">3</span><div><b>Reading</b> — Anna's busy Saturday</div></div>
-        <div class="step"><span class="n">4</span><div><b>Listening</b> — a phone call · a weekend story</div></div>
-        <div class="step"><span class="n">5</span><div><b>Translation</b> — Vietnamese → English with the key structures</div></div>
+        <div class="step"><span class="n">A</span><div><b>Part A · Communication situations</b> — {WT['A'][0]} questions · <u>{WT['A'][1]} min</u></div></div>
+        <div class="step"><span class="n">B</span><div><b>Part B · Grammar</b> — {WT['B'][0]} questions · <u>{WT['B'][1]} min</u></div></div>
+        <div class="step"><span class="n">⏱</span><div>The countdown starts when you press <b>Start</b> · auto-submit when time is up</div></div>
+        <div class="step"><span class="n">💡</span><div>See your score + an explanation for every question · your answers go to the teacher</div></div>
+        <div class="step"><span class="n">📝</span><div>Before the test (optional): <b>review homework</b> — vocabulary, grammar, reading, listening, translation</div></div>
       </div>
     </div>
-    <div class="card qrcard"><h3>📝 Open the test</h3>{qr_svg(HW_URL)}
-      <p><b>thanh990522.github.io/communication-foundation</b><br>→ S12 → 📝 Homework</p><span class="pass">Pass: 80%</span></div>
+    <div class="card qrcard"><h3>🧪 Open the test</h3>{qr_svg(TEST_URL)}
+      <p><b>thanh990522.github.io/communication-foundation</b><br>→ S12 → 🧪 Làm bài test</p><span class="pass">Part A {WT['A'][1]}' · Part B {WT['B'][1]}'</span></div>
   </div>
 '''))
 

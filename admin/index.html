@@ -65,6 +65,21 @@ td.nm,th.nm{text-align:left}td.nm b{color:var(--navy)}td.nm small{display:block;
 pre{background:#0F172A;color:#E2E8F0;border-radius:14px;padding:14px;font-size:12.5px;overflow:auto;max-height:300px}
 code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:13.5px}
 .lbl{font-weight:800;font-size:13px;color:var(--navy);margin:10px 0 4px}
+.tcell{border:none;background:var(--sky);border-radius:10px;padding:4px 10px;font-weight:900;color:var(--navy);cursor:pointer;font-size:14px;line-height:1.25}
+.tcell small{display:block;font-weight:700;color:var(--muted);font-size:11.5px}
+.tcell.hi{background:var(--green-soft);color:#14532D}.tcell.mid{background:var(--amber-soft);color:#7A4D00}.tcell.lo{background:var(--red-soft);color:#991B1B}
+#dlg{position:fixed;inset:0;background:rgba(11,31,92,.55);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto}
+#dlg .dbox{background:#fff;border-radius:20px;max-width:980px;width:100%;padding:20px;margin:auto}
+#dHead h3{font-size:20px;color:var(--navy);font-weight:900}#dHead p{color:var(--muted);font-weight:700;font-size:14px}
+.dq{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:14.5px}
+.dq.ok{border-color:#86EFAC}.dq.no{border-color:#FCA5A5;background:#FFFBFB}
+.dq b.n{display:inline-block;min-width:30px;border-radius:8px;text-align:center;color:#fff;background:var(--green);margin-right:6px}
+.dq.no b.n{background:var(--red)}
+.dq .a{margin-top:4px;color:var(--ink)}.dq .a span{font-weight:800}
+.dq .a .y{color:#B91C1C}.dq .a .c{color:#15803D}
+.hard{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;margin-top:8px}
+.hard div{border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px}
+.hard b{color:var(--red)}
 @media (max-width:700px){.kpis{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -73,7 +88,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:13.5px}
   <a href="../">← Trang học viên</a>
   <h1>Quản lý lớp · <em>Giao Tiếp 246</em></h1>
   <div class="dev" id="dev"></div>
-  <div class="tabs"><button class="tab on" data-t="prog">📊 Tiến độ học viên</button><button class="tab" data-t="open">🔓 Đóng / mở bài</button><button class="tab" data-t="set">⚙️ Cài đặt</button></div>
+  <div class="tabs"><button class="tab on" data-t="prog">📊 Tiến độ học viên</button><button class="tab" data-t="test">🧪 Kết quả test</button><button class="tab" data-t="open">🔓 Đóng / mở bài</button><button class="tab" data-t="set">⚙️ Cài đặt</button></div>
 </div></header>
 
 <main class="wrap">
@@ -85,6 +100,17 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:13.5px}
     </div><div id="pMsg"></div></div>
     <div class="kpis" id="kpis" hidden></div>
     <div class="tbl" id="tbl" hidden></div>
+  </section>
+
+  <!-- ============ TEST RESULTS ============ -->
+  <section id="t-test" hidden>
+    <div class="card"><div class="row" style="justify-content:space-between">
+      <div><h2>Kết quả Checkpoint test</h2><p class="sub" style="margin:0">Bài trắc nghiệm online (Part A · Part B). Bấm vào điểm để xem từng câu học viên đã chọn. Mỗi part tính <b>lần nộp đầu tiên</b>; “×2” = học viên đã nộp nhiều lần.</p></div>
+      <div class="row"><select class="f" id="tSid"></select><select class="f" id="tCls"><option value="">Tất cả lớp</option></select><input class="f" id="tQ" placeholder="🔍 Tìm tên…" style="width:160px"><button class="btn" id="tLoad">↻ Tải dữ liệu</button><button class="btn ghost" id="tCsv">⬇ CSV</button></div>
+    </div><div id="tMsg"></div></div>
+    <div class="kpis" id="tKpis" hidden></div>
+    <div class="tbl" id="tTbl" hidden></div>
+    <div class="card" id="tHard" hidden style="margin-top:16px"></div>
   </section>
 
   <!-- ============ OPEN / CLOSE ============ -->
@@ -118,6 +144,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:13.5px}
         <li><span><b>Deploy → New deployment</b> → chọn loại <b>Web app</b> · Execute as: <b>Me</b> · Who has access: <b>Anyone</b> → Deploy → cho phép quyền truy cập.</span></li>
         <li><span>Copy <b>Web app URL</b> (dạng <code>https://script.google.com/macros/s/…/exec</code>) → dán vào ô dưới → Lưu.</span></li>
       </ol>
+      <div class="msg info" style="margin:0 0 10px">🆕 <b>Cập nhật 12/2026 — để nhận đáp án chi tiết của Checkpoint test:</b> mở Apps Script của bạn → xoá code cũ, dán code mới bên dưới (nhớ giữ <code>ADMIN_KEY</code> của bạn) → 💾 Save → <b>Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy</b>. Làm cách này URL giữ nguyên, không cần lưu lại URL.</div>
       <div class="row" style="margin-bottom:8px"><button class="btn ghost" id="copyGs">📋 Copy code Apps Script</button></div>
       <pre id="gs">Đang tải…</pre>
       <div class="lbl">Web app URL (lưu lên website để học viên gửi tiến độ)</div>
@@ -134,6 +161,7 @@ code{background:var(--sky);border-radius:6px;padding:1px 6px;font-size:13.5px}
   </section>
 </main>
 
+<div id="dlg"><div class="dbox"><div class="row" style="justify-content:space-between;align-items:flex-start"><div id="dHead"></div><button class="btn ghost" id="dClose" type="button">✕ Đóng</button></div><div id="dBody"></div></div></div>
 <script src="../assets/config.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -143,7 +171,7 @@ const LS={get:k=>{ try{ return localStorage.getItem(k)||''; }catch(e){ return ''
 const msg=(el,cls,t)=>{ $(el).innerHTML=t?`<div class="msg ${cls}">${t}</div>`:''; };
 function devInfo(){ $('#dev').textContent=(LS.get('gt_teacher')?'✅ Thiết bị này là của giáo viên — bài đã đóng vẫn xem được.':'Thiết bị chưa xác nhận giáo viên')+(LS.get('gt_gh')?' · 🔑 Đã có GitHub key':' · ⚠ Chưa có GitHub key')+(window.GT_CONFIG&&GT_CONFIG.progressUrl?' · 📊 Đã nối Google Sheet':' · ⚠ Chưa nối Google Sheet'); }
 devInfo();
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t)); ['prog','open','set'].forEach(k=>$('#t-'+k).hidden=k!==t.dataset.t); if(t.dataset.t==='open'&&!SS) loadSessions(); });
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t)); ['prog','test','open','set'].forEach(k=>$('#t-'+k).hidden=k!==t.dataset.t); if(t.dataset.t==='open'&&!SS) loadSessions(); if(t.dataset.t==='test'){ if(ROWS.length) renderTests(); else loadProgress(); } });
 
 /* ---------------- GitHub API ---------------- */
 const b64dec=c=>new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\n/g,'')),ch=>ch.charCodeAt(0)));
@@ -195,8 +223,8 @@ async function loadProgress(){
   msg('#pMsg','info','Đang tải dữ liệu…');
   try{ const r=await fetch(url+'?key='+encodeURIComponent(key)+'&t='+Date.now()); const j=await r.json();
     if(!j.ok) throw new Error(j.error==='wrong key'?'Sai mật khẩu ADMIN_KEY.':j.error||'Lỗi');
-    ROWS=j.rows; LS.set('gt_teacher','1'); devInfo(); msg('#pMsg','',''); renderProgress(); }
-  catch(e){ msg('#pMsg','err','⚠ Không tải được: '+esc(e.message)); }
+    ROWS=j.rows; LS.set('gt_teacher','1'); devInfo(); msg('#pMsg','',''); msg('#tMsg','',''); renderProgress(); renderTests(); }
+  catch(e){ msg('#pMsg','err','⚠ Không tải được: '+esc(e.message)); msg('#tMsg','err','⚠ Không tải được: '+esc(e.message)); }
 }
 function aggregate(){
   const st={};
@@ -230,6 +258,88 @@ $('#csv').onclick=()=>{ if(!ROWS.length) return; const sids=sessionsShown(), all
   const lines=[['Name','Class','Last active',...sids.flatMap(s=>[s+' lesson',s+' homework best %',s+' tries'])]].concat(all.map(s=>[s.name,s.cls||'',s.last?new Date(s.last).toISOString():'',...sids.flatMap(id=>{ const x=s.ses[id]||{}; return [x.open?'yes':'',x.best==null?'':x.best,x.tries||'']; })]));
   const csv='﻿'+lines.map(l=>l.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='GT246_progress.csv'; a.click(); };
+
+/* ---------------- checkpoint test results ---------------- */
+const TDATA={};
+const TL='ABCD';
+async function testData(sid){
+  if(TDATA[sid]) return TDATA[sid];
+  const r=await fetch('../test/data/'+sid+'.json',{cache:'no-cache'}); if(!r.ok) throw new Error('Không tải được đề '+sid);
+  const d=await r.json(), bin=atob(d.k), k=new TextEncoder().encode('gt246-'+sid), u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i)^k[i%k.length];
+  d.key=JSON.parse(new TextDecoder().decode(u)); return TDATA[sid]=d;
+}
+const tRows=()=>ROWS.filter(r=>/^test_[A-Z]$/.test(r.kind));
+const ansOf=r=>String(r.ans||'').replace(/^'/,'');
+const fmtS=s=>s===''||s==null?'':Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+function tGroups(sid){
+  const g={};
+  tRows().filter(r=>r.sid===sid).sort((a,b)=>new Date(a.t)-new Date(b.t)).forEach(r=>{
+    const k=r.id||r.name, s=g[k]||(g[k]={name:r.name,cls:r.cls,parts:{}}); s.name=r.name; if(r.cls) s.cls=r.cls;
+    const p=r.kind.slice(5); (s.parts[p]||(s.parts[p]=[])).push(r); });
+  return Object.values(g);
+}
+function scoreOf(r){ const m=String(r.score||'').replace(/^'/,'').match(/(\d+)\s*\/\s*(\d+)/); return m?{c:+m[1],n:+m[2]}:null; }
+async function renderTests(){
+  const sids=[...new Set(tRows().map(r=>r.sid))].sort(), sel=$('#tSid'), cur=sel.value||sids[sids.length-1]||'';
+  sel.innerHTML=sids.length?sids.map(s=>`<option ${s===cur?'selected':''}>${esc(s)}</option>`).join(''):'<option value="">—</option>';
+  if(!sids.length){ $('#tKpis').hidden=$('#tTbl').hidden=$('#tHard').hidden=true; msg('#tMsg','info',ROWS.length?'Chưa có học viên nào nộp Checkpoint test.':'Bấm ↻ Tải dữ liệu.'); return; }
+  const sid=sel.value; let D=null; try{ D=await testData(sid); }catch(e){ msg('#tMsg','err','⚠ '+esc(e.message)); }
+  const parts=D?D.parts.map(p=>p.key):[...new Set(tRows().filter(r=>r.sid===sid).map(r=>r.kind.slice(5)))].sort();
+  const all=tGroups(sid), cls=[...new Set(all.map(s=>s.cls).filter(Boolean))].sort(), fc=$('#tCls'), cc=fc.value;
+  fc.innerHTML='<option value="">Tất cả lớp</option>'+cls.map(c=>`<option ${c===cc?'selected':''}>${esc(c)}</option>`).join('');
+  const q=$('#tQ').value.trim().toLowerCase();
+  const list=all.filter(s=>(!fc.value||s.cls===fc.value)&&(!q||s.name.toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'vi'));
+  const noDetail=tRows().some(r=>r.sid===sid&&!r.score);
+  msg('#tMsg',noDetail?'info':'',noDetail?'ℹ Một số lượt nộp chỉ có % (chưa có đáp án chi tiết) — Apps Script chưa được cập nhật lúc đó. Xem hướng dẫn ở tab ⚙️ Cài đặt.':'');
+  const cell=(s,p)=>{ const a=s.parts[p]; if(!a) return '<td><span class="pill none">—</span></td>';
+    const r=a[0], sc=scoreOf(r), pct=Number(r.pct), lv=pct>=80?'hi':pct>=50?'mid':'lo';
+    return `<td><button class="tcell ${lv}" data-st="${esc(r.id||r.name)}" data-p="${p}">${sc?sc.c+'/'+sc.n:pct+'%'}${a.length>1?' ×'+a.length:''}<small>${sc?pct+'% · ':''}${fmtS(r.secs)}${/auto/.test(r.note)?' · ⏰':''}${/left/.test(r.note)?' · ⚠':''}</small></button></td>`; };
+  const tot=s=>{ if(!parts.every(p=>s.parts[p])) return '<td>—</td>'; const sc=parts.map(p=>scoreOf(s.parts[p][0])); if(sc.some(x=>!x)) return '<td>—</td>';
+    const c=sc.reduce((a,x)=>a+x.c,0), n=sc.reduce((a,x)=>a+x.n,0); return `<td><b>${c}/${n}</b> <small style="color:var(--muted)">${Math.round(c/n*100)}%</small></td>`; };
+  $('#tTbl').hidden=false;
+  $('#tTbl').innerHTML=`<table><tr><th class="nm">Học viên</th>${parts.map(p=>`<th>Part ${p}${D?'<br><small style="font-weight:600">'+D.parts.find(x=>x.key===p).items.length+' câu · '+D.parts.find(x=>x.key===p).minutes+' phút</small>':''}</th>`).join('')}<th>Tổng</th><th>Nộp lúc</th></tr>`+
+    list.map(s=>{ const last=Math.max(...Object.values(s.parts).flat().map(r=>new Date(r.t).getTime()));
+      return `<tr><td class="nm"><b>${esc(s.name)}</b>${s.cls?`<small>${esc(s.cls)}</small>`:''}</td>${parts.map(p=>cell(s,p)).join('')}${tot(s)}<td>${new Date(last).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'})}</td></tr>`; }).join('')+'</table>'+
+    (list.length?'':'<p style="padding:16px;color:var(--muted)">Không có học viên phù hợp.</p>')+'<p style="padding:8px 12px;color:var(--muted);font-size:13px;white-space:normal">⏰ = tự động nộp khi hết giờ · ⚠ = học viên rời khỏi trang (chuyển tab/ứng dụng) trong lúc làm bài.</p>';
+  $('#tTbl').querySelectorAll('.tcell').forEach(b=>b.onclick=()=>showAttempts(sid,b.dataset.st,b.dataset.p));
+  // KPIs + hardest questions (first attempts only)
+  const firsts=p=>list.map(s=>s.parts[p]&&s.parts[p][0]).filter(Boolean);
+  $('#tKpis').hidden=false;
+  $('#tKpis').innerHTML=`<div class="kpi"><b>${list.length}</b><span>học viên đã nộp</span></div>`+parts.slice(0,3).map(p=>{ const f=firsts(p).map(scoreOf).filter(Boolean); const avg=f.length?Math.round(f.reduce((a,x)=>a+x.c/x.n,0)/f.length*100):null;
+    return `<div class="kpi"><b>${avg==null?'—':avg+'%'}</b><span>điểm TB Part ${p} (${firsts(p).length} bài)</span></div>`; }).join('');
+  if(D){
+    const hard=parts.map(p=>{ const P=D.parts.find(x=>x.key===p), fs=firsts(p).filter(r=>ansOf(r)); if(!fs.length) return '';
+      const st=P.items.map((it,i)=>{ const ok=fs.filter(r=>ansOf(r)[i]===TL[D.key[it.id][0]]).length; return {i,it,ok,pct:Math.round(ok/fs.length*100)}; }).sort((a,b)=>a.pct-b.pct).slice(0,6);
+      return `<h3 style="color:var(--navy);margin-top:10px">Part ${p} · 6 câu nhiều người sai nhất (${fs.length} bài)</h3><div class="hard">${st.map(x=>`<div><b>${x.pct}%</b> đúng · Câu ${x.i+1}: ${esc(x.it.q)}<br><small style="color:var(--green)">✓ ${esc(x.it.options[D.key[x.it.id][0]])}</small></div>`).join('')}</div>`; }).join('');
+    $('#tHard').hidden=!hard; $('#tHard').innerHTML='<h2>Câu khó nhất</h2>'+hard;
+  } else $('#tHard').hidden=true;
+}
+async function showAttempts(sid,stu,p){
+  const s=tGroups(sid).find(x=>(x.parts[p]||[]).some(r=>(r.id||r.name)===stu)); if(!s) return;
+  let D=null; try{ D=await testData(sid); }catch(e){}
+  const P=D&&D.parts.find(x=>x.key===p);
+  $('#dHead').innerHTML=`<h3>${esc(s.name)}${s.cls?' · '+esc(s.cls):''}</h3><p>${esc(sid)} · ${P?esc(P.title):'Part '+esc(p)}</p>`;
+  $('#dBody').innerHTML=s.parts[p].map((r,ai)=>{ const sc=scoreOf(r), a=ansOf(r);
+    let h=`<div class="card" style="margin:12px 0 0;box-shadow:none"><div class="row" style="justify-content:space-between"><b style="color:var(--navy);font-size:16px">${s.parts[p].length>1?'Lần '+(ai+1)+(ai===0?' (tính điểm)':'')+' · ':''}${sc?sc.c+' / '+sc.n+' câu đúng':''} · ${esc(r.pct)}%</b><span style="color:var(--muted);font-weight:700;font-size:13.5px">${new Date(r.t).toLocaleString('vi-VN')} · ${r.secs!==''?'⏱ '+fmtS(r.secs):''}${r.note?' · '+esc(r.note):''}</span></div>`;
+    if(!a||!P) return h+`<p style="color:var(--muted);margin-top:6px">${a?'Không tải được đề.':'Lượt nộp này không có đáp án chi tiết (Apps Script cũ).'}</p></div>`;
+    const wrong=P.items.map((it,i)=>a[i]!==TL[D.key[it.id][0]]?i+1:0).filter(Boolean);
+    h+=`<p style="margin-top:6px;font-weight:700">${wrong.length?'Câu sai / bỏ trống: '+wrong.join(', '):'Đúng tất cả các câu 🎉'}</p>`;
+    h+=P.items.map((it,i)=>{ const c=D.key[it.id][0], m=a[i], ok=m===TL[c], mi=TL.indexOf(m);
+      return `<div class="dq ${ok?'ok':'no'}"><b class="n">${i+1}</b>${esc(it.q)}<div class="a">${ok?`<span class="c">✓ ${esc(it.options[c])}</span>`:`<span class="y">✗ ${mi<0?'(bỏ trống)':esc(it.options[mi])}</span> → <span class="c">✓ ${esc(it.options[c])}</span>`}</div></div>`; }).join('');
+    return h+'</div>'; }).join('');
+  $('#dlg').style.display='flex';
+}
+$('#dClose').onclick=()=>$('#dlg').style.display='none';
+$('#dlg').onclick=e=>{ if(e.target.id==='dlg') $('#dlg').style.display='none'; };
+$('#tLoad').onclick=loadProgress; $('#tSid').onchange=renderTests; $('#tCls').onchange=renderTests; $('#tQ').oninput=renderTests;
+$('#tCsv').onclick=async()=>{ const sid=$('#tSid').value; if(!sid) return; let D=null; try{ D=await testData(sid); }catch(e){}
+  const rows=tRows().filter(r=>r.sid===sid).sort((a,b)=>a.name.localeCompare(b.name,'vi')||new Date(a.t)-new Date(b.t));
+  const lines=[['Name','Class','Session','Part','Correct','Total','Score %','Time (s)','Note','Submitted','Answers','Wrong questions']].concat(rows.map(r=>{ const p=r.kind.slice(5), sc=scoreOf(r), a=ansOf(r), P=D&&D.parts.find(x=>x.key===p);
+    const wrong=P&&a?P.items.map((it,i)=>a[i]!==TL[D.key[it.id][0]]?i+1:0).filter(Boolean).join(' '):'';
+    return [r.name,r.cls||'',sid,p,sc?sc.c:'',sc?sc.n:'',r.pct,r.secs,r.note||'',new Date(r.t).toISOString(),a,wrong]; }));
+  const csv='\ufeff'+lines.map(l=>l.map(v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const el=document.createElement('a'); el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); el.download=`GT246_${sid}_test.csv`; el.click(); };
 
 /* ---------------- settings ---------------- */
 $('#ghTok').value=LS.get('gt_gh')?'••••••••••••':'';

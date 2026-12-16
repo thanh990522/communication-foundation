@@ -713,6 +713,8 @@ async function boot(){
   const TEST=HW.kind==='test';
   if(TEST){ document.title=`Test ${SESSION} · ${HW.title}`; $('#kick').textContent='Checkpoint test · '+SESSION; $('#title').innerHTML=`${esc(HW.title)} — <em>test</em>`;
     $('#intro').textContent='5 part: Từ vựng · Ngữ pháp · Đọc · Nghe · Dịch Việt → Anh (phần Speaking làm trực tiếp với giáo viên). Mỗi part chấm riêng và cần đạt 80%.'; }
+  else if(HW.kind==='review'){ $('#kick').textContent='Homework ôn tập · '+SESSION; $('#title').innerHTML=`${esc(HW.title)} — <em>review homework</em>`;
+    $('#intro').innerHTML='5 part ôn tập Buổi 1–11: Từ vựng · Ngữ pháp · Đọc · Nghe · Dịch Việt → Anh. Mỗi part chấm riêng và cần đạt 80%. Bài <b>Checkpoint test</b> (Part A · Part B) làm ở <a href="../test/?s='+SESSION+'">trang bài test</a>.'; }
   else { $('#kick').textContent='Homework · '+SESSION; $('#title').innerHTML=`${esc(HW.title)} — <em>${esc(HW.kind||'Homework')} homework</em>`; $('#intro').textContent=HW.kind==='5-part'?'5 part: Từ vựng · Đọc · Nghe · Shadowing (máy chấm /10) · Dịch Việt → Anh. Mỗi part chấm riêng và cần đạt 80% — part nào dưới 80% thì chỉ làm lại part đó.':''; }
   ITEMS=HW.sections.flatMap(s=>s.items); buildParts();
   loadDraft(); render();

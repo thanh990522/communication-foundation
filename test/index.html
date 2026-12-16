@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Checkpoint test · Tiếng Anh Giao Tiếp Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1D4ED8; --navy:#0B1F5C; --sky:#EAF1FF; --sky-2:#D6E4FF;
+  --yellow:#FFC72C; --yellow-soft:#FFF6D6; --ink:#0F172A; --muted:#5B6B8C; --line:#E3E8F4; --bg:#F6F8FD;
+  --green:#16A34A; --green-soft:#DCFCE7; --red:#DC2626; --red-soft:#FEE2E2;
+  --shadow-s:0 4px 14px rgba(11,31,92,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+button{font:inherit;cursor:pointer}
+a{color:var(--blue)}
+#app{min-height:100%;min-height:100dvh;display:flex;flex-direction:column}
+body.examing #app{height:100vh;height:100dvh;overflow:hidden}
+.top .brand small{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:14px;padding:12px 20px;font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap}
+.btn.blue{background:var(--blue);color:#fff;box-shadow:0 4px 0 #163a9e}
+.btn.yel{background:var(--yellow);color:var(--navy);box-shadow:0 4px 0 #c99400}
+.btn.light{background:var(--sky);color:var(--blue)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* ---------- shared top bar */
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:10px clamp(12px,2vw,28px);flex:none;flex-wrap:wrap;position:relative;z-index:5}
+.top .brand{display:flex;flex-direction:column;min-width:0;flex:1}
+.top .brand small{color:var(--yellow);font-weight:800;font-size:12px;letter-spacing:1.1px;text-transform:uppercase}
+.top .brand b{font-size:clamp(16px,1.6vw,21px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top a.home{color:#C9D6FF;font-weight:800;text-decoration:none;font-size:14px}
+.me{font-size:14px;font-weight:700;color:#C9D6FF;white-space:nowrap}
+.me b{color:#fff}
+.timer{display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border-radius:999px;padding:6px 16px;font-weight:900;font-size:clamp(20px,2vw,28px);font-variant-numeric:tabular-nums;line-height:1.2}
+.timer small{font-size:12px;font-weight:800;color:var(--muted)}
+.timer.warn{background:var(--yellow)}
+.timer.crit{background:var(--red);color:#fff;animation:pulse 1s infinite}.timer.crit small{color:#FFE4E4}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.ic{background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px}
+.ic:hover{background:rgba(255,255,255,.22)}
+.top .btn.yel{padding:10px 18px}
+
+/* ---------- hub / intro */
+.page{flex:1;overflow:auto;padding:clamp(18px,3vw,40px) clamp(14px,3vw,40px) 60px}
+.inner{max-width:1180px;margin:0 auto}
+.inner.wide{max-width:1500px}
+.hero h1{font-size:clamp(28px,3.4vw,46px);font-weight:900;color:var(--navy);line-height:1.1;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{color:var(--muted);font-size:clamp(15px,1.3vw,18px);margin-top:8px;max-width:820px}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,26px);margin-top:26px}
+.pcard{background:#fff;border:2px solid var(--line);border-radius:24px;padding:clamp(18px,2vw,28px);box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.pcard::after{content:"";position:absolute;right:-50px;top:-50px;width:130px;height:130px;border-radius:50%;background:var(--sky)}
+.pcard .pl{position:relative;z-index:1;display:inline-flex;align-self:flex-start;background:var(--navy);color:var(--yellow);font-weight:900;font-size:13px;letter-spacing:1px;padding:5px 12px;border-radius:999px;text-transform:uppercase}
+.pcard h2{position:relative;z-index:1;font-size:clamp(22px,2.2vw,30px);font-weight:900;color:var(--navy);line-height:1.15}
+.pcard .meta{display:flex;gap:8px;flex-wrap:wrap}
+.pcard .meta span{background:var(--sky);color:var(--navy);font-weight:800;font-size:14px;border-radius:10px;padding:5px 11px}
+.pcard p{color:var(--muted);font-size:15.5px}
+.pcard .st{font-weight:800;font-size:15px;border-radius:12px;padding:9px 12px}
+.st.todo{background:#F1F5F9;color:var(--muted)}
+.st.doing{background:var(--yellow-soft);color:#8A5300}
+.st.done{background:var(--green-soft);color:#14532D}
+.pcard .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.rules{margin-top:24px;background:#fff;border:2px dashed var(--sky-2);border-radius:20px;padding:18px 22px}
+.rules h3{color:var(--navy);font-size:18px;margin-bottom:6px}
+.rules ul{padding-left:20px;color:var(--ink);font-size:15.5px}
+.rules li{margin:4px 0}
+.total{margin-top:22px;background:linear-gradient(90deg,var(--green-soft),#fff);border:2px solid #86EFAC;border-radius:20px;padding:16px 22px;font-weight:800;color:#14532D;font-size:18px}
+.total b{font-size:28px}
+
+/* ---------- exam */
+.exam{flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,22vw,330px);min-height:0}
+.qarea{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:clamp(14px,2.4vw,38px) clamp(14px,3vw,48px)}
+.qcard{background:#fff;border:2px solid var(--line);border-radius:26px;box-shadow:var(--shadow-s);padding:clamp(18px,2.6vw,40px);width:100%;max-width:1200px;margin:auto;display:flex;flex-direction:column;gap:clamp(14px,1.8vw,24px)}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qno{background:var(--navy);color:var(--yellow);font-weight:900;border-radius:14px;padding:6px 14px;font-size:clamp(15px,1.3vw,18px)}
+.qtag{background:var(--sky);color:var(--blue);font-weight:800;border-radius:10px;padding:4px 10px;font-size:13px}
+.qflag{margin-left:auto;border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;font-weight:800;color:var(--navy);font-size:14px}
+.qflag.on{background:var(--yellow-soft);border-color:var(--yellow);color:#8A5300}
+.qtext{font-size:clamp(21px,2.1vw,32px);font-weight:800;color:var(--navy);line-height:1.35}
+.qtext .gap{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--blue);margin:0 .15em;transform:translateY(-.15em)}
+.opts{display:grid;grid-template-columns:1fr;gap:clamp(10px,1.2vw,16px)}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;background:#F8FAFF;border:2.5px solid var(--line);border-radius:18px;padding:clamp(12px,1.3vw,18px) clamp(14px,1.5vw,22px);font-size:clamp(17px,1.55vw,23px);font-weight:700;color:var(--ink);line-height:1.35;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--blue);background:#fff}
+.opt .lt{flex:none;width:clamp(34px,2.6vw,42px);height:clamp(34px,2.6vw,42px);border-radius:50%;background:#fff;border:2.5px solid var(--sky-2);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--navy);font-size:clamp(15px,1.3vw,18px)}
+.opt.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.opt.sel .lt{background:var(--yellow);border-color:var(--yellow)}
+.qnav{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;padding-top:4px}
+.qnav .mid{color:var(--muted);font-weight:700;font-size:14px}
+.side{background:#fff;border-left:2px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.side .sh{padding:16px 18px 8px;font-weight:900;color:var(--navy);font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.side .sh button{border:none;background:var(--sky);color:var(--blue);border-radius:10px;padding:4px 10px;font-weight:800;display:none}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:6px 18px 12px;overflow:auto}
+.pal button{height:42px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:900;color:var(--navy);font-size:15px;position:relative}
+.pal button.ans{background:var(--navy);border-color:var(--navy);color:#fff}
+.pal button.cur{outline:3px solid var(--blue);outline-offset:2px}
+.pal button.flag::after{content:"";position:absolute;right:3px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--yellow);border:1.5px solid #fff}
+.legend{padding:4px 18px 14px;font-size:12.5px;color:var(--muted);font-weight:700;display:flex;flex-direction:column;gap:5px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--line);background:#fff}
+.legend i.a{background:var(--navy);border-color:var(--navy)}.legend i.f{background:var(--yellow);border-color:var(--yellow);border-radius:50%}
+.side .foot{margin-top:auto;padding:14px 18px;border-top:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.prog{height:10px;border-radius:999px;background:var(--sky);overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--yellow));transition:width .25s}
+.side .foot small{font-weight:800;color:var(--navy);font-size:14px}
+
+/* ---------- result */
+.score{background:#fff;border:2px solid var(--line);border-radius:26px;box-shadow:var(--shadow-s);padding:clamp(18px,2.5vw,32px);display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,40px);align-items:center}
+.ring{width:clamp(150px,14vw,190px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(var(--green) calc(var(--p)*1%),var(--red-soft) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff}
+.ring b,.ring small{position:relative}
+.ring b{font-size:clamp(38px,3.6vw,52px);font-weight:900;color:var(--navy);line-height:1}
+.ring small{font-weight:800;color:var(--muted);font-size:14px}
+.score h2{font-size:clamp(22px,2.2vw,32px);color:var(--navy);font-weight:900;line-height:1.2}
+.score .facts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.score .facts span{background:var(--sky);color:var(--navy);font-weight:800;border-radius:12px;padding:6px 12px;font-size:14.5px}
+.score .facts span.g{background:var(--green-soft);color:#14532D}.score .facts span.r{background:var(--red-soft);color:#7F1D1D}
+.score .acts{display:flex;gap:10px;flex-wrap:wrap}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 12px}
+.filt button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;color:var(--navy);font-size:14px}
+.filt button.on{background:var(--navy);border-color:var(--navy);color:var(--yellow)}
+.rlist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ri{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-s)}
+.ri.ok{border-color:#86EFAC}.ri.no{border-color:#FCA5A5}
+.ri .qhead .qno{font-size:14px;padding:4px 11px;border-radius:10px}
+.ri.ok .qno{background:var(--green);color:#fff}.ri.no .qno{background:var(--red);color:#fff}
+.ri .verdict{margin-left:auto;font-weight:900;font-size:14px}
+.ri.ok .verdict{color:#15803D}.ri.no .verdict{color:#B91C1C}
+.ri .qt{font-weight:800;color:var(--navy);font-size:16.5px;line-height:1.4}
+.ri ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.ri li{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:7px 10px;font-size:15px;font-weight:600;background:#F8FAFF;border:1.5px solid var(--line)}
+.ri li .lt{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--sky-2);background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:var(--navy)}
+.ri li.right{background:var(--green-soft);border-color:#86EFAC;color:#14532D}
+.ri li.wrong{background:var(--red-soft);border-color:#FCA5A5;color:#7F1D1D;text-decoration:line-through}
+.ri li em{margin-left:auto;font-style:normal;font-weight:900;font-size:12.5px;white-space:nowrap;text-decoration:none}
+.ri .why{background:var(--yellow-soft);border-radius:12px;padding:9px 12px;font-size:14.5px;color:#4A3500}
+.ri .why b{color:#8A5300}
+.ri .blank{font-weight:800;color:#B91C1C;font-size:14px}
+.empty{padding:30px;text-align:center;color:var(--muted);font-weight:700;grid-column:1/-1}
+
+#modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(11,31,92,.6)}
+#modal .box{background:#fff;border-radius:22px;padding:24px;max-width:520px;width:100%}
+#modal h3{color:var(--navy);font-size:22px;margin-bottom:8px}
+#modal p,#modal li{color:var(--ink);font-size:16px}
+#modal ul{padding-left:20px;margin:8px 0}
+#modal .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;z-index:95;max-width:90vw;text-align:center;display:none;box-shadow:0 10px 30px rgba(11,31,92,.3)}
+.toast.red{background:var(--red)}
+.loading{padding:80px 0;text-align:center;color:var(--muted);font-weight:700}
+
+@media (max-width:900px){
+  .pcards,.rlist{grid-template-columns:1fr}
+  .exam{grid-template-columns:1fr}
+  .side{position:fixed;left:0;right:0;bottom:0;max-height:70vh;border-left:none;border-top:2px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(11,31,92,.2);transform:translateY(105%);transition:transform .25s;z-index:20}
+  .side.open{transform:none}
+  .side .sh button{display:inline-block}
+  .opts.two{grid-template-columns:1fr}
+  .score{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .score .facts,.score .acts{justify-content:center}
+}
+@media (max-width:900px){
+  .top{gap:8px 10px;padding:8px 12px}
+  .top .brand{flex:1 1 100%}
+  .top .me{display:none}
+  .top .timer{margin-right:auto;font-size:20px;padding:5px 12px}
+  .top .timer small{display:none}
+  .top .ic{padding:8px 10px}
+  .top .btn.yel{padding:9px 14px;font-size:15px}
+  .top a.home{margin-left:auto}
+  .qcard{border-radius:20px}
+}
+@media (min-width:901px){ .only-m{display:none!important} }
+</style>
+</head>
+<body>
+<div id="app"><div class="loading">Đang tải bài test…</div></div>
+<div id="modal"><div class="box"><h3 id="mTitle"></h3><div id="mBody"></div><div class="acts" id="mActs"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="../assets/config.js"></script>
+<script>document.write('<script src="../assets/sessions.js?t='+Date.now()+'"><\/script>')</script>
+<script src="../assets/student.js"></script>
+<script>
+(function(){
+const params=new URLSearchParams(location.search);
+const SID=(params.get('s')||'S12').toUpperCase().replace(/[^S0-9]/g,'');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const LET='ABCD';
+let DATA=null, KEY=null, P=null, ST=null, tick=null, away=0;
+
+/* ---------- helpers */
+function toast(m,red,ms){ const t=$('#toast'); t.textContent=m; t.className='toast'+(red?' red':''); t.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>t.style.display='none',ms||4000); }
+function modal(title,html,buttons){
+  return new Promise(res=>{
+    $('#mTitle').textContent=title; $('#mBody').innerHTML=html;
+    $('#mActs').innerHTML=buttons.map((b,i)=>`<button type="button" class="btn ${b.cls||'light'}" data-i="${i}">${b.label}</button>`).join('');
+    $('#modal').style.display='flex';
+    $('#mActs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ $('#modal').style.display='none'; res(buttons[+b.dataset.i].value); });
+  });
+}
+function decodeKey(){
+  if(KEY) return KEY;
+  const bin=atob(DATA.k), k=new TextEncoder().encode('gt246-'+SID), u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i)^k[i%k.length];
+  return KEY=JSON.parse(new TextDecoder().decode(u));
+}
+function hash(str){ let h=1779033703^str.length; for(let i=0;i<str.length;i++){ h=Math.imul(h^str.charCodeAt(i),3432918353); h=h<<13|h>>>19; } return ()=>{ h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); return (h^=h>>>16)>>>0; }; }
+function order(itemId){ // per-student option order (display index → canonical index)
+  const r=hash((uid()||'guest')+'|'+itemId), a=[0,1,2,3];
+  for(let i=3;i>0;i--){ const j=r()%(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a;
+}
+const uid=()=>{ const s=GT.get(); return s&&s.id; };
+const part=k=>DATA.parts.find(p=>p.key===k);
+const skey=k=>`gt_test_${SID}_${k}_${uid()||'guest'}`;
+function load(k){ try{ return JSON.parse(localStorage.getItem(skey(k))||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(skey(P),JSON.stringify(ST)); }catch(e){} }
+const total=p=>p.minutes*60;
+const left=()=>Math.max(0,Math.round(total(part(P))-(Date.now()-ST.start)/1000));
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const dur=s=>{ const m=Math.floor(s/60), x=s%60; return (m?m+' phút ':'')+(x||!m?x+' giây':''); };
+const fmtQ=q=>esc(q).replace(/_{3,}/g,'<span class="gap"></span>');
+function fsOn(){ const d=document.documentElement, f=d.requestFullscreen||d.webkitRequestFullscreen; if(f&&!document.fullscreenElement&&!document.webkitFullscreenElement){ try{ const r=f.call(d); if(r&&r.catch) r.catch(()=>{}); }catch(e){} } }
+function fsOff(){ const f=document.exitFullscreen||document.webkitExitFullscreen; if(f&&(document.fullscreenElement||document.webkitFullscreenElement)){ try{ const r=f.call(document); if(r&&r.catch) r.catch(()=>{}); }catch(e){} } }
+const fsCan=()=>!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function topbar(inner){ const s=GT.get(); return `<div class="top"><div class="brand"><small>${esc(SID)} · Checkpoint test</small><b>${inner}</b></div>${s?`<span class="me">👤 <b>${esc(s.name)}</b>${s.cls?' · '+esc(s.cls):''}</span>`:''}`; }
+
+/* ---------- hub: both parts */
+function hub(){
+  stopTick(); P=null; view(false); history.replaceState(null,'',`?s=${SID}`);
+  const cards=DATA.parts.map(p=>{
+    const s=load(p.key), n=p.items.length;
+    let st=`<div class="st todo">Chưa làm</div>`, act=`<a class="btn blue" href="?s=${SID}&p=${p.key}">Bắt đầu ${esc(p.key==='A'?'Part A':'Part B')} →</a>`;
+    if(s&&s.result){ st=`<div class="st done">✓ Đã nộp · <b>${s.result.correct}/${n}</b> câu đúng · ${dur(s.result.secs)}</div>`; act=`<a class="btn light" href="?s=${SID}&p=${p.key}">Xem kết quả & giải thích</a>`; }
+    else if(s&&s.start){ st=`<div class="st doing">⏳ Đang làm · còn ${mmss(Math.max(0,Math.round(total(p)-(Date.now()-s.start)/1000)))}</div>`; act=`<a class="btn yel" href="?s=${SID}&p=${p.key}">Tiếp tục làm →</a>`; }
+    return `<div class="pcard"><span class="pl">${esc(p.key==='A'?'Part A':'Part B')}</span><h2>${esc(p.title.replace(/^Part [AB] · /,''))}</h2>
+      <div class="meta"><span>📝 ${n} câu</span><span>⏱ ${p.minutes} phút</span><span>✅ 1 đáp án đúng / câu</span></div>
+      <p>${esc(p.sub)}</p>${st}<div class="acts">${act}</div></div>`;
+  }).join('');
+  const done=DATA.parts.map(p=>load(p.key)).filter(s=>s&&s.result);
+  const tot=done.length===DATA.parts.length?`<div class="total">🎉 Hoàn thành bài test: <b>${done.reduce((a,s)=>a+s.result.correct,0)} / ${DATA.parts.reduce((a,p)=>a+p.items.length,0)}</b> câu đúng (Part A + Part B). Kết quả đã được gửi cho giáo viên.</div>`:'';
+  $('#app').innerHTML=topbar(esc(DATA.title))+`<a class="home" href="../">← Tất cả bài học</a></div>
+  <div class="page"><div class="inner">
+    <div class="hero"><h1>${esc(DATA.title.split(':')[0])} · <em>Online test</em></h1>
+    <p><b>${esc((DATA.title.split(':')[1]||'').trim())}</b> — bài test trắc nghiệm ôn tập Buổi 1–11, gồm 2 part làm riêng: <b>Part A</b> – tình huống giao tiếp và <b>Part B</b> – ngữ pháp. Phần <b>Speaking</b> thi trực tiếp với giáo viên.</p></div>
+    <div class="pcards">${cards}</div>${tot}
+    <div class="rules"><h3>📌 Lưu ý trước khi làm</h3><ul>
+      <li>Mỗi câu chỉ có <b>một</b> đáp án đúng. Bạn có thể đổi đáp án và quay lại câu trước bất cứ lúc nào trước khi nộp.</li>
+      <li>Đồng hồ đếm ngược chạy ngay khi bấm <b>Bắt đầu</b> và <b>không dừng</b> khi tải lại trang hay thoát ra. <b>Hết giờ, bài tự động nộp.</b></li>
+      <li>Bài làm hiển thị <b>toàn màn hình</b>. Mỗi part chỉ làm <b>1 lần</b>.</li>
+      <li>Nộp xong sẽ thấy ngay <b>số câu đúng</b> và <b>giải thích từng câu</b>. Bài làm được gửi cho giáo viên.</li></ul></div>
+  </div></div>`;
+}
+
+/* ---------- part: intro → exam → result */
+async function openPart(k){
+  P=k; ST=load(k);
+  if(ST&&ST.result) return result();
+  if(ST&&ST.start){ if(left()<=0) return submit(true); return exam(); }
+  const p=part(k); view(false);
+  $('#app').innerHTML=topbar(esc(p.title))+`<a class="home" href="?s=${SID}">← Bài test ${esc(SID)}</a></div>
+  <div class="page"><div class="inner" style="max-width:860px">
+    <div class="pcard" style="margin-top:10px"><span class="pl">${esc(p.key==='A'?'Part A':'Part B')}</span><h2>${esc(p.title.replace(/^Part [AB] · /,''))}</h2>
+    <div class="meta"><span>📝 ${p.items.length} câu</span><span>⏱ ${p.minutes} phút</span><span>✅ 1 đáp án đúng / câu</span></div>
+    <p>${esc(p.sub)}</p>
+    <div class="rules" style="margin-top:4px"><ul>
+      <li>Đồng hồ <b>${p.minutes}:00</b> bắt đầu chạy ngay khi bấm nút bên dưới và không dừng lại. Hết giờ bài tự động nộp.</li>
+      <li>Chọn đáp án bằng cách bấm (hoặc phím <b>1–4</b> / <b>A–D</b>); chuyển câu bằng nút hoặc phím <b>← →</b>. Dùng 🚩 để đánh dấu câu muốn xem lại.</li>
+      <li>Bài làm hiển thị toàn màn hình. Không mở tab khác trong lúc làm bài.</li></ul></div>
+    <div class="acts"><button class="btn blue" id="go" type="button">▶ Bắt đầu làm bài (${p.minutes} phút)</button><a class="btn ghost" href="?s=${SID}">Để sau</a></div></div>
+  </div></div>`;
+  $('#go').onclick=start;
+}
+async function start(){
+  if(!GT.get()){ const st=await GT.requireName('Nhập họ tên để giáo viên nhận được bài làm của bạn.'); if(!st) return; }
+  const again=load(P); if(again){ ST=again; return openPart(P); }      // name changed to a student who already started
+  fsOn();
+  ST={start:Date.now(),answers:{},flags:[],cur:0,away:0};
+  save(); exam();
+}
+function view(isExam){ document.body.classList.toggle('examing',!!isExam); window.scrollTo(0,0); }
+function exam(){
+  const p=part(P); view(true);
+  $('#app').innerHTML=topbar(esc(p.title))+`<div class="timer" id="tm"><small>CÒN</small><span>--:--</span></div>
+      ${fsCan()?'<button class="ic" id="fsb" type="button" title="Toàn màn hình">⛶</button>':''}<button class="ic only-m" id="palb" type="button">☰ Câu hỏi</button><button class="btn yel" id="sub" type="button">Nộp bài</button></div>
+    <div class="exam"><div class="qarea" id="qa"></div>
+      <aside class="side" id="side"><div class="sh">Danh sách câu hỏi <button type="button" id="palx">Đóng</button></div><div class="pal" id="pal"></div>
+        <div class="legend"><span><i class="a"></i>Đã trả lời</span><span><i></i>Chưa trả lời</span><span><i class="f"></i>Đánh dấu xem lại</span></div>
+        <div class="foot"><small id="cnt"></small><div class="prog"><i id="pg"></i></div><button class="btn blue" type="button" id="sub2">Nộp bài</button></div></aside></div>`;
+  $('#sub').onclick=$('#sub2').onclick=()=>submit(false);
+  const fb=$('#fsb'); if(fb) fb.onclick=()=>isFs()?fsOff():fsOn();
+  $('#palb').onclick=()=>$('#side').classList.toggle('open'); $('#palx').onclick=()=>$('#side').classList.remove('open');
+  drawQ(); drawPal(); startTick();
+}
+function drawQ(){
+  const p=part(P), i=Math.min(Math.max(0,ST.cur||0),p.items.length-1), it=p.items[i], ord=order(it.id), sel=ST.answers[it.id];
+  const long=it.options.some(o=>o.length>34), fl=ST.flags.includes(it.id);
+  $('#qa').innerHTML=`<div class="qcard"><div class="qhead"><span class="qno">Câu ${i+1} / ${p.items.length}</span><span class="qtag">${esc(it.sid)}</span>
+      <button type="button" class="qflag${fl?' on':''}" id="flg">🚩 ${fl?'Đã đánh dấu':'Đánh dấu xem lại'}</button></div>
+    <div class="qtext">${fmtQ(it.q)}</div>
+    <div class="opts${long?'':' two'}">${ord.map((c,d)=>`<button type="button" class="opt${sel===c?' sel':''}" data-c="${c}"><span class="lt">${LET[d]}</span><span>${esc(it.options[c])}</span></button>`).join('')}</div>
+    <div class="qnav"><button type="button" class="btn ghost" id="prv" ${i?'':'disabled'}>← Câu trước</button><span class="mid">${Object.keys(ST.answers).length} / ${p.items.length} câu đã trả lời</span>
+      ${i<p.items.length-1?'<button type="button" class="btn blue" id="nxt">Câu sau →</button>':'<button type="button" class="btn yel" id="fin">Nộp bài ✓</button>'}</div></div>`;
+  $('#qa').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.c));
+  $('#flg').onclick=()=>{ const k=ST.flags.indexOf(it.id); if(k<0) ST.flags.push(it.id); else ST.flags.splice(k,1); save(); drawQ(); drawPal(); };
+  const pv=$('#prv'); if(pv) pv.onclick=()=>go(i-1);
+  const nx=$('#nxt'); if(nx) nx.onclick=()=>go(i+1);
+  const fn=$('#fin'); if(fn) fn.onclick=()=>submit(false);
+  $('#qa').scrollTop=0;
+}
+function choose(c){
+  const it=part(P).items[ST.cur]; ST.answers[it.id]=c; save(); drawQ(); drawPal();
+}
+function go(i){ const n=part(P).items.length; if(i<0||i>=n) return; ST.cur=i; save(); drawQ(); drawPal(); $('#side').classList.remove('open'); }
+function drawPal(){
+  const p=part(P), n=Object.keys(ST.answers).length;
+  $('#pal').innerHTML=p.items.map((it,i)=>`<button type="button" class="${ST.answers[it.id]!=null?'ans':''}${i===ST.cur?' cur':''}${ST.flags.includes(it.id)?' flag':''}" data-i="${i}">${i+1}</button>`).join('');
+  $('#pal').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  $('#cnt').textContent=`Đã trả lời ${n} / ${p.items.length} câu`; $('#pg').style.width=(n/p.items.length*100)+'%';
+}
+function startTick(){
+  stopTick(); let warned5=left()<=300, warned1=left()<=60;
+  const draw=()=>{
+    const s=left(), el=$('#tm'); if(!el) return;
+    el.querySelector('span').textContent=mmss(s);
+    el.className='timer'+(s<=60?' crit':s<=300?' warn':'');
+    if(!warned5&&s<=300){ warned5=true; toast('⏰ Còn 5 phút — hãy kiểm tra các câu chưa làm.'); }
+    if(!warned1&&s<=60){ warned1=true; toast('⏰ Còn 1 phút! Hết giờ bài sẽ tự động nộp.',true); }
+    if(s<=0){ stopTick(); submit(true); }
+  };
+  draw(); tick=setInterval(draw,500);
+}
+function stopTick(){ clearInterval(tick); tick=null; }
+async function submit(auto){
+  const p=part(P);
+  if(!ST||ST.result) return;
+  if(!auto){
+    const miss=p.items.filter(it=>ST.answers[it.id]==null).length, fl=ST.flags.length;
+    const ok=await modal('Nộp bài?',`<p>Bạn đã trả lời <b>${p.items.length-miss} / ${p.items.length}</b> câu.</p>${miss?`<p style="color:#B91C1C;font-weight:700;margin-top:6px">Còn ${miss} câu chưa trả lời — câu bỏ trống được tính là sai.</p>`:''}${fl?`<p style="margin-top:6px">Có ${fl} câu đang đánh dấu 🚩 xem lại.</p>`:''}<p style="margin-top:6px">Sau khi nộp sẽ <b>không sửa được</b> bài làm.</p>`,
+      [{label:'Làm tiếp',value:false},{label:'Nộp bài',value:true,cls:'blue'}]);
+    if(!ok||ST.result) return;
+    if(left()<=0) auto=true;
+  }
+  stopTick();
+  const K=decodeKey(); let correct=0, ans='';
+  p.items.forEach(it=>{ const c=ST.answers[it.id]; ans+=c==null?'-':LET[c]; if(c!=null&&c===K[it.id][0]) correct++; });
+  const secs=Math.min(total(p),Math.max(1,Math.round((Date.now()-ST.start)/1000)));
+  ST.result={correct,n:p.items.length,secs,auto:!!auto,ans,at:Date.now()};
+  save();
+  const notes=[auto?'auto-submit (time up)':'', ST.away?`left the page ${ST.away}x`:''].filter(Boolean).join(' · ');
+  GT.log({kind:'test_'+P,sid:SID,part:P,pct:Math.round(correct/p.items.length*100),score:`${correct}/${p.items.length}`,answers:ans,secs,note:notes});
+  if(auto) toast('⏰ Hết giờ — bài đã được nộp tự động.',true,5000);
+  result();
+}
+function result(filter){
+  stopTick(); if(!filter) view(false);
+  const p=part(P), r=ST.result, K=decodeKey(), n=p.items.length, pct=Math.round(r.correct/n*100);
+  const blank=p.items.filter(it=>ST.answers[it.id]==null).length, wrong=n-r.correct-blank;
+  const other=DATA.parts.find(x=>x.key!==P), os=other&&load(other.key);
+  filter=filter||'all';
+  const rows=p.items.map((it,i)=>{
+    const c=ST.answers[it.id], k=K[it.id][0], ok=c===k, ord=order(it.id);
+    if(filter==='wrong'&&ok||filter==='right'&&!ok) return '';
+    return `<div class="ri ${ok?'ok':'no'}"><div class="qhead"><span class="qno">${i+1}</span><span class="qtag">${esc(it.sid)}</span><span class="verdict">${ok?'✓ Đúng':c==null?'✗ Bỏ trống':'✗ Sai'}</span></div>
+      <div class="qt">${fmtQ(it.q)}</div>
+      <ul>${ord.map((o,d)=>{ const cls=o===k?'right':o===c?'wrong':''; return `<li class="${cls}"><span class="lt">${LET[d]}</span><span>${esc(it.options[o])}</span>${o===k?'<em>✓ Đáp án đúng</em>':o===c?'<em>Bạn chọn</em>':''}</li>`; }).join('')}</ul>
+      ${c==null?'<div class="blank">Bạn chưa chọn đáp án cho câu này.</div>':''}
+      <div class="why"><b>💡 Explanation:</b> ${esc(K[it.id][1])}</div></div>`;
+  }).join('');
+  const s=GT.get();
+  $('#app').innerHTML=topbar(esc(p.title)+' · Kết quả')+`<a class="home" href="?s=${SID}">← Bài test ${esc(SID)}</a></div>
+  <div class="page"><div class="inner wide">
+    <div class="score"><div class="ring" style="--p:${pct}"><b>${r.correct}/${n}</b><small>câu đúng</small></div>
+      <div><h2>${esc(p.title)}</h2>
+        <div class="facts"><span class="g">✓ ${r.correct} câu đúng</span><span class="r">✗ ${wrong} câu sai</span>${blank?`<span class="r">○ ${blank} câu bỏ trống</span>`:''}<span>${pct}%</span><span>⏱ ${dur(r.secs)}${r.auto?' · tự động nộp khi hết giờ':''}</span></div>
+        <p style="color:var(--muted);font-weight:600;margin-bottom:14px">Bài làm của ${s?'<b>'+esc(s.name)+'</b>':'bạn'} đã được gửi cho giáo viên. Xem lại giải thích từng câu bên dưới.</p>
+        <div class="acts">${other&&!(os&&os.result)?`<a class="btn blue" href="?s=${SID}&p=${other.key}">Làm ${other.key==='A'?'Part A':'Part B'} →</a>`:''}<a class="btn light" href="?s=${SID}">Trang bài test</a><a class="btn ghost" href="../">Tất cả bài học</a>${GT.isTeacher()?'<button class="btn ghost" type="button" id="reset">↺ Xoá kết quả trên máy này (giáo viên)</button>':''}</div></div></div>
+    <div class="filt"><button type="button" data-f="all" class="${filter==='all'?'on':''}">Tất cả (${n})</button><button type="button" data-f="wrong" class="${filter==='wrong'?'on':''}">Câu sai / bỏ trống (${n-r.correct})</button><button type="button" data-f="right" class="${filter==='right'?'on':''}">Câu đúng (${r.correct})</button></div>
+    <div class="rlist">${rows||'<div class="empty">Không có câu nào trong mục này.</div>'}</div>
+  </div></div>`;
+  $('#app').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>result(b.dataset.f));
+  const rs=$('#reset'); if(rs) rs.onclick=async()=>{ if(await modal('Xoá kết quả?','<p>Xoá kết quả part này trên thiết bị này để làm lại (dùng để giáo viên thử bài). Kết quả đã gửi lên Google Sheet vẫn giữ nguyên.</p>',[{label:'Huỷ',value:false},{label:'Xoá',value:true,cls:'blue'}])){ try{ localStorage.removeItem(skey(P)); }catch(e){} openPart(P); } };
+}
+
+/* ---------- keyboard + leaving the page */
+document.addEventListener('keydown',e=>{
+  if(!ST||ST.result||!$('#qa')||$('#modal').style.display==='flex'||e.ctrlKey||e.metaKey||e.altKey) return;
+  const k=e.key.toLowerCase(), m={1:0,2:1,3:2,4:3,a:0,b:1,c:2,d:3};
+  if(k in m){ const it=part(P).items[ST.cur]; choose(order(it.id)[m[k]]); e.preventDefault(); }
+  else if(e.key==='ArrowRight'){ go(ST.cur+1); e.preventDefault(); }
+  else if(e.key==='ArrowLeft'){ go(ST.cur-1); e.preventDefault(); }
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&ST&&ST.start&&!ST.result&&$('#qa')){ ST.away=(ST.away||0)+1; save(); }
+  if(!document.hidden&&ST&&ST.start&&!ST.result&&$('#qa')&&left()<=0) submit(true);
+});
+window.addEventListener('beforeunload',e=>{ if(ST&&ST.start&&!ST.result&&$('#qa')){ e.preventDefault(); e.returnValue=''; } });
+
+/* ---------- boot */
+async function boot(){
+  if(GT.guard(SID,'../')) return;
+  try{ const r=await fetch('data/'+SID+'.json',{cache:'no-cache'}); if(!r.ok) throw 0; DATA=await r.json(); }
+  catch(e){ $('#app').innerHTML=`<div class="loading">Chưa có bài test cho buổi ${esc(SID)}. <a href="../">Về trang chủ</a></div>`; return; }
+  document.title=`Test ${SID} · ${DATA.title}`;
+  const k=(params.get('p')||'').toUpperCase();
+  if(part(k)) openPart(k); else hub();
+}
+boot();
+})();
+</script>
+</body>
+</html>
