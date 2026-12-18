@@ -138,13 +138,14 @@ def chips(name, arr):
 
 
 S.append(slide('Plan builder', head('Speaking · Plan builder', 'c-speak', 'Build your plan — <em>goal → reason → steps → time</em>') + f'''  <div class="row" style="gap:16px;flex:1;min-height:0">
-    <div class="col pbcol" style="width:540px;flex:none">
+    <div class="col pbcol" style="width:660px;flex:none">
       <div class="rh2">🎯 Goal</div><div class="pbs">{chips('goal', C.PLAN_GOALS)}</div>
       <div class="rh2">💡 Reason</div><div class="pbs">{chips('reason', C.PLAN_REASONS)}</div>
       <div class="rh2">👣 Two steps <small class="muted">(click 2, in order)</small></div><div class="pbs">{chips('step', C.PLAN_STEPS)}</div>
       <div class="rh2">📅 Time</div><div class="pbs">{chips('time', C.PLAN_TIMES)}</div>
+      <div class="rh2">🤔 Not decided yet</div><div class="pbs">{chips('und', C.PLAN_UNDECIDED)}</div>
     </div>
-    <div class="card stout">{frame(C.PLAN_FRAME, '🧩 Template — change only the blue part', cls='stfr')}<div class="rh">🗣 My plan <button class="btn sm ghost" id="pbReset">↺</button></div><div id="pbTx" class="sttx"><span class="muted">Choose a goal, a reason, two steps and a time.</span></div></div>
+    <div class="card stout">{frame(C.PLAN_FRAME, '🧩 Template — change only the blue part', cls='stfr')}<div class="rh">🗣 My plan <button class="btn sm ghost" id="pbReset">↺</button></div><div id="pbTx" class="sttx"><span class="muted">Choose a goal, a reason, two steps, a time and one thing you haven't decided.</span></div></div>
   </div>
 '''))
 

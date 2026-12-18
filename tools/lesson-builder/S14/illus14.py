@@ -52,7 +52,7 @@ PHRASE = {
     'convenient': svg(cal(30, 26, mark=(0, 3)) + clock(160, 70, 26) + badge(126, 112, '10:00 ✓', GREEN, W, 11, 60), YS),
 }
 
-SOCIAL_ART = svg(person(56, 56, B, N, .85) + person(146, 56, G, N, .85) + bubble(70, 8, 70, 30, Y) + txt(105, 28, 'Tag along?', 10.5, N) + emo(100, 108, '📚', 26), YS)
+SOCIAL_ART = svg(person(56, 56, B, N, .85) + person(146, 56, G, N, .85) + bubble(70, 8, 70, 30, Y) + txt(105, 28, 'Tag along?', 10.5, N) + emo(100, 108, '👋', 26), YS)
 ART = {'LISTEN': LISTEN_ART, 'TALK': TALK_ART}
 
 if __name__ == '__main__':

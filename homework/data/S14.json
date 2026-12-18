@@ -12,7 +12,7 @@
    "items": [
     {
      "type": "mcq",
-     "prompt": "“gửi lời mời” — send an ____",
+     "prompt": "My cousin is getting married in May. She is going to send me an ____ next week.",
      "options": [
       "arrangement",
       "option",
@@ -26,8 +26,13 @@
      "show": "invitation"
     },
     {
-     "type": "gap",
-     "prompt": "Are you ____ on Saturday evening? I want to invite you to dinner.",
+     "type": "mcq",
+     "prompt": "Sorry, the doctor is not ____ today. Can you come tomorrow?",
+     "options": [
+      "available",
+      "convenient",
+      "politely"
+     ],
      "answers": [
       "available"
      ],
@@ -37,11 +42,11 @@
     },
     {
      "type": "mcq",
-     "prompt": "Can we ____ a meeting for next Tuesday?",
+     "prompt": "Our manager is calling the new customers to find a good time. She wants to ____ a meeting with them.",
      "options": [
-      "arrange",
-      "join",
-      "accept"
+      "decline",
+      "cancel",
+      "arrange"
      ],
      "answers": [
       "arrange"
@@ -51,8 +56,13 @@
      "show": "arrange"
     },
     {
-     "type": "gap",
-     "prompt": "It is raining, so we have to ____ our picnic.",
+     "type": "mcq",
+     "prompt": "I'm sick today, so I have to ____ my plan to go swimming.",
+     "options": [
+      "join",
+      "cancel",
+      "accept"
+     ],
      "answers": [
       "cancel"
      ],
@@ -62,26 +72,26 @@
     },
     {
      "type": "mcq",
-     "prompt": "She was very happy to ____ the invitation. She said, “I'd love to!”",
+     "prompt": "When Lan invited me to her wedding, I ____ the invitation and said, “I'd love to come!”",
      "options": [
-      "decline",
-      "cancel",
-      "accept"
+      "declined",
+      "accepted",
+      "cancelled"
      ],
      "answers": [
-      "accept"
+      "accepted"
      ],
      "id": "V5",
      "points": 1,
-     "show": "accept"
+     "show": "accepted"
     },
     {
      "type": "mcq",
-     "prompt": "He can't come, so he declined ____.",
+     "prompt": "Hoa can't go to the party, but she doesn't want to be rude. She declines ____: “I'd love to, but I'm busy.”",
      "options": [
       "available",
-      "politely",
-      "convenient"
+      "convenient",
+      "politely"
      ],
      "answers": [
       "politely"
@@ -92,7 +102,7 @@
     },
     {
      "type": "gap",
-     "prompt": "Would you like to ____ the group for coffee after class?",
+     "prompt": "Our running club meets every Saturday morning. Anyone can ____ the group.",
      "answers": [
       "join"
      ],
@@ -102,10 +112,10 @@
     },
     {
      "type": "mcq",
-     "prompt": "Is 10 a.m. a ____ time for you?",
+     "prompt": "The shop opens at 7, so 7:30 is a ____ time to meet before work.",
      "options": [
-      "busy",
       "convenient",
+      "politely",
       "polite"
      ],
      "answers": [
@@ -117,26 +127,26 @@
     },
     {
      "type": "mcq",
-     "prompt": "How about ____ to the beach on Sunday?",
+     "prompt": "How about ____ the bus to the beach?",
      "options": [
-      "to go",
-      "go",
-      "going"
+      "take",
+      "taking",
+      "to take"
      ],
      "answers": [
-      "going"
+      "taking"
      ],
      "id": "V9",
      "points": 1,
-     "show": "going"
+     "show": "taking"
     },
     {
      "type": "mcq",
-     "prompt": "I'd love ____, but I'm working tonight.",
+     "prompt": "I'd love ____, but I have a lot of homework this weekend.",
      "options": [
       "to",
-      "going",
-      "for"
+      "for",
+      "going"
      ],
      "answers": [
       "to"
@@ -264,7 +274,7 @@
      "options": [
       "to a restaurant",
       "to the night market",
-      "to the cinema"
+      "to the beach"
      ],
      "answers": [
       "to the night market"
@@ -305,11 +315,11 @@
     },
     {
      "type": "mcq",
-     "prompt": "When is Anna free?",
+     "prompt": "When does Anna say she is free?",
      "options": [
       "on Sunday afternoon",
-      "on Saturday evening",
-      "on Monday"
+      "on Saturday afternoon",
+      "on Sunday evening"
      ],
      "answers": [
       "on Sunday afternoon"
@@ -476,41 +486,41 @@
      "id": "T1",
      "type": "translate",
      "points": 2,
-     "prompt": "Bạn có muốn đi xem phim vào thứ Bảy không?",
+     "prompt": "Bạn có muốn đi bơi với mình vào sáng Chủ nhật không?",
      "answers": [
-      "Would you like to go to the cinema on Saturday?",
-      "Would you like to see a film on Saturday?",
-      "Would you like to watch a film on Saturday?",
-      "Would you like to see a movie on Saturday?",
-      "Would you like to watch a movie on Saturday?",
-      "Would you like to go to the movies on Saturday?"
+      "Would you like to go swimming with me on Sunday morning?",
+      "Would you like to go swimming with me on Sunday?"
      ],
-     "show": "Would you like to go to the cinema on Saturday?",
+     "show": "Would you like to go swimming with me on Sunday morning?",
      "hint": "Would you like to …?"
     },
     {
      "id": "T2",
      "type": "translate",
      "points": 2,
-     "prompt": "Mình rất muốn, nhưng mình bận vào tối thứ Sáu.",
+     "prompt": "Mình rất muốn, nhưng tối nay mình phải học bài.",
      "answers": [
-      "I'd love to, but I'm busy on Friday evening.",
-      "I would love to, but I'm busy on Friday evening.",
-      "I'd love to, but I am busy on Friday evening."
+      "I'd love to, but I have to study tonight.",
+      "I'd love to, but I'm studying tonight.",
+      "I would love to, but I have to study tonight.",
+      "I'd love to, but I have to do my homework tonight.",
+      "I'd love to, but I'm doing my homework tonight."
      ],
-     "show": "I'd love to, but I'm busy on Friday evening.",
+     "show": "I'd love to, but I have to study tonight.",
      "hint": "I'd love to, but …"
     },
     {
      "id": "T3",
      "type": "translate",
      "points": 2,
-     "prompt": "Thay vào đó Chủ nhật thì sao?",
+     "prompt": "Thay vào đó đi ăn tối vào thứ Sáu thì sao?",
      "answers": [
-      "How about Sunday instead?",
-      "What about Sunday instead?"
+      "How about having dinner on Friday instead?",
+      "How about going out for dinner on Friday instead?",
+      "What about having dinner on Friday instead?",
+      "How about going for dinner on Friday instead?"
      ],
-     "show": "How about Sunday instead?",
+     "show": "How about having dinner on Friday instead?",
      "hint": "How about … instead?"
     },
     {

@@ -45,7 +45,7 @@ PHRASE = {
     'solution': svg(person(56, 58, Y, '#8B4513', .8, True, True) + person(144, 58, G, N, .8) + emo(100, 30, '💡', 30) + emo(100, 104, '🧩', 24), YS),
 }
 CRYSTAL_ART = svg(ball(100, 58) + emo(100, 58, '✨', 26), YS)
-HOST_ART = svg(person(56, 58, Y, '#8B4513', .85, True, True) + person(150, 58, B, N, .85) + emo(102, 108, '🍐', 24) + bubble(70, 6, 70, 30, G) + txt(105, 26, 'Tea?', 12, W), YS)
+HOST_ART = svg(person(56, 58, Y, '#8B4513', .85, True, True) + person(150, 58, B, N, .85) + emo(102, 108, '🏠', 24) + bubble(70, 6, 70, 30, G) + txt(105, 26, 'Hi!', 12, W), YS)
 
 if __name__ == '__main__':
     h = '<body style="margin:0;display:grid;grid-template-columns:repeat(4,300px);gap:10px;padding:10px">'

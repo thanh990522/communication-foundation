@@ -12,11 +12,11 @@
    "items": [
     {
      "type": "mcq",
-     "prompt": "“đặt một mục tiêu thực tế” — set a realistic ____",
+     "prompt": "Walking 30 minutes a day is easy to do. It is a realistic ____.",
      "options": [
       "goal",
-      "intention",
-      "course"
+      "course",
+      "intention"
      ],
      "answers": [
       "goal"
@@ -29,7 +29,8 @@
      "type": "gap",
      "prompt": "I want to ____ a course in photography this summer.",
      "answers": [
-      "take"
+      "take",
+      "do"
      ],
      "id": "V2",
      "points": 1,
@@ -37,11 +38,11 @@
     },
     {
      "type": "mcq",
-     "prompt": "He is saving ____ money for a new motorbike.",
+     "prompt": "Every month, Nam puts some money in a box. He is saving ____ for a trip to Japan.",
      "options": [
       "on",
       "up",
-      "for"
+      "off"
      ],
      "answers": [
       "up"
@@ -51,8 +52,13 @@
      "show": "up"
     },
     {
-     "type": "gap",
-     "prompt": "Reading every day is a good way to ____ a skill.",
+     "type": "mcq",
+     "prompt": "I listen to English songs in order to ____ my listening skills.",
+     "options": [
+      "apply",
+      "save",
+      "improve"
+     ],
      "answers": [
       "improve"
      ],
@@ -62,11 +68,11 @@
     },
     {
      "type": "mcq",
-     "prompt": "My cousin is going to ____ for a job in a bank.",
+     "prompt": "There is a job at the new hotel. I am going to ____ for it tomorrow.",
      "options": [
-      "move",
-      "save",
-      "apply"
+      "apply",
+      "improve",
+      "move"
      ],
      "answers": [
       "apply"
@@ -76,22 +82,27 @@
      "show": "apply"
     },
     {
-     "type": "gap",
-     "prompt": "They are going to move to a new ____ next year.",
+     "type": "mcq",
+     "prompt": "He found a job in Da Nang, so next month he is going to ____ to a new city.",
+     "options": [
+      "move",
+      "take",
+      "save"
+     ],
      "answers": [
-      "city"
+      "move"
      ],
      "id": "V6",
      "points": 1,
-     "show": "city"
+     "show": "move"
     },
     {
      "type": "mcq",
-     "prompt": "Students can do ____ work at the hospital on Sundays.",
+     "prompt": "Every summer, my brother does ____ work at an animal shelter. He doesn't get any money for it.",
      "options": [
-      "volunteer",
       "course",
-      "goal"
+      "goal",
+      "volunteer"
      ],
      "answers": [
       "volunteer"
@@ -102,11 +113,11 @@
     },
     {
      "type": "mcq",
-     "prompt": "She has a clear ____: she wants to study in Australia.",
+     "prompt": "Minh has a clear ____ to finish his degree this year, so he studies every night.",
      "options": [
-      "intention",
       "skill",
-      "step"
+      "intention",
+      "course"
      ],
      "answers": [
       "intention"
@@ -120,8 +131,8 @@
      "prompt": "I ____ going to buy a new laptop.",
      "options": [
       "will",
-      "do",
-      "'m"
+      "'m",
+      "do"
      ],
      "answers": [
       "'m"
@@ -132,7 +143,7 @@
     },
     {
      "type": "gap",
-     "prompt": "I go jogging every morning in order ____ get fit.",
+     "prompt": "We are going to leave home early in order ____ catch the first bus.",
      "answers": [
       "to"
      ],
@@ -234,7 +245,7 @@
     },
     {
      "type": "mcq",
-     "prompt": "Tuan has already decided where his shop will be.",
+     "prompt": "Tuan knows where his shop is going to be.",
      "options": [
       "True",
       "False"
@@ -287,9 +298,9 @@
      "type": "mcq",
      "prompt": "What is the first step of her plan?",
      "options": [
-      "buy a laptop",
+      "save up money",
       "improve her English",
-      "find a flat"
+      "learn about tourism"
      ],
      "answers": [
       "improve her English"
@@ -348,8 +359,8 @@
      "prompt": "Who might she live with?",
      "options": [
       "her aunt",
-      "Khoa",
-      "her parents"
+      "a friend",
+      "her sister"
      ],
      "answers": [
       "her aunt"
@@ -475,26 +486,27 @@
      "id": "T1",
      "type": "translate",
      "points": 2,
-     "prompt": "Tôi đang dự định học một khóa nấu ăn.",
+     "prompt": "Anh trai tôi đang dự định nộp đơn xin việc ở một khách sạn.",
      "answers": [
-      "I'm planning to take a cooking course.",
-      "I am planning to take a cooking course."
+      "My brother is planning to apply for a job in a hotel.",
+      "My brother is planning to apply for a job at a hotel.",
+      "My brother's planning to apply for a job in a hotel.",
+      "My brother's planning to apply for a job at a hotel."
      ],
-     "show": "I'm planning to take a cooking course.",
-     "hint": "I'm planning to …"
+     "show": "My brother is planning to apply for a job in a hotel.",
+     "hint": "… is planning to …"
     },
     {
      "id": "T2",
      "type": "translate",
      "points": 2,
-     "prompt": "Mục tiêu chính của tôi là cải thiện kỹ năng nói.",
+     "prompt": "Mục tiêu chính của chị ấy là tìm một công việc tốt hơn.",
      "answers": [
-      "My main goal is to improve my speaking.",
-      "My main goal is to improve my speaking skills.",
-      "My main goal is to improve my speaking skill."
+      "Her main goal is to find a better job.",
+      "Her main goal is to get a better job."
      ],
-     "show": "My main goal is to improve my speaking.",
-     "hint": "My main goal is to …"
+     "show": "Her main goal is to find a better job.",
+     "hint": "Her main goal is to …"
     },
     {
      "id": "T3",
@@ -512,25 +524,29 @@
      "id": "T4",
      "type": "translate",
      "points": 2,
-     "prompt": "Chúng tôi sẽ chuyển đến một thành phố mới vào năm sau.",
+     "prompt": "Chúng tôi định làm tình nguyện ở một trường học vào tháng sau.",
      "answers": [
-      "We're going to move to a new city next year.",
-      "We are going to move to a new city next year."
+      "We're going to do volunteer work at a school next month.",
+      "We are going to do volunteer work at a school next month.",
+      "We're going to do volunteer work in a school next month.",
+      "We are going to do volunteer work in a school next month."
      ],
-     "show": "We're going to move to a new city next year.",
+     "show": "We're going to do volunteer work at a school next month.",
      "hint": "be going to …"
     },
     {
      "id": "T5",
      "type": "translate",
      "points": 2,
-     "prompt": "Tôi chưa quyết định khi nào bắt đầu.",
+     "prompt": "Tôi chưa quyết định sẽ mua xe máy nào.",
      "answers": [
-      "I haven't decided when to start yet.",
-      "I haven't decided when to start.",
-      "I have not decided when to start yet."
+      "I haven't decided which motorbike to buy yet.",
+      "I haven't decided which motorbike yet.",
+      "I have not decided which motorbike to buy yet.",
+      "I have not decided which motorbike yet.",
+      "I haven't decided which motorbike to buy."
      ],
-     "show": "I haven't decided when to start yet.",
+     "show": "I haven't decided which motorbike to buy yet.",
      "hint": "I haven't decided … yet."
     }
    ]

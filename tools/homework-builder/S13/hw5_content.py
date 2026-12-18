@@ -3,17 +3,17 @@ from hw5 import mcq, gap, TF, SONIA, RYAN, LIBBY
 
 TITLE = 'Plans, Goals & Intentions'
 
-VOCAB = [
-    mcq('“đặt một mục tiêu thực tế” — set a realistic ____', ['goal', 'course', 'intention'], 'goal'),
-    gap('I want to ____ a course in photography this summer.', 'take'),
-    mcq('He is saving ____ money for a new motorbike.', ['up', 'on', 'for'], 'up'),
-    gap('Reading every day is a good way to ____ a skill.', 'improve'),
-    mcq('My cousin is going to ____ for a job in a bank.', ['apply', 'move', 'save'], 'apply'),
-    gap('They are going to move to a new ____ next year.', 'city'),
-    mcq('Students can do ____ work at the hospital on Sundays.', ['volunteer', 'course', 'goal'], 'volunteer'),
-    mcq('She has a clear ____: she wants to study in Australia.', ['intention', 'skill', 'step'], 'intention'),
+VOCAB = [  # new sentences: none copies a lesson example
+    mcq('Walking 30 minutes a day is easy to do. It is a realistic ____.', ['goal', 'course', 'intention'], 'goal'),
+    gap('I want to ____ a course in photography this summer.', 'take', 'do'),
+    mcq('Every month, Nam puts some money in a box. He is saving ____ for a trip to Japan.', ['up', 'on', 'off'], 'up'),
+    mcq('I listen to English songs in order to ____ my listening skills.', ['improve', 'apply', 'save'], 'improve'),
+    mcq('There is a job at the new hotel. I am going to ____ for it tomorrow.', ['apply', 'move', 'improve'], 'apply'),
+    mcq('He found a job in Da Nang, so next month he is going to ____ to a new city.', ['move', 'take', 'save'], 'move'),
+    mcq('Every summer, my brother does ____ work at an animal shelter. He doesn\'t get any money for it.', ['volunteer', 'course', 'goal'], 'volunteer'),
+    mcq('Minh has a clear ____ to finish his degree this year, so he studies every night.', ['intention', 'skill', 'course'], 'intention'),
     mcq("I ____ going to buy a new laptop.", ["'m", 'do', 'will'], "'m"),
-    gap('I go jogging every morning in order ____ get fit.', 'to'),
+    gap('We are going to leave home early in order ____ catch the first bus.', 'to'),
 ]
 
 READING = {
@@ -34,7 +34,7 @@ Finally, I'm going to find a small place for my shop. I haven't decided where ye
         mcq('Tuan is going to buy a new phone this year.', TF, 'False'),
         mcq('Why does he want to take a business course?', ['to learn about money and customers', 'to learn English', 'to meet new friends'], 'to learn about money and customers'),
         gap('He is going to do volunteer work at a coffee farm for one ____.', 'month'),
-        mcq('Tuan has already decided where his shop will be.', TF, 'False'),
+        mcq('Tuan knows where his shop is going to be.', TF, 'False'),
     ],
 }
 
@@ -57,11 +57,11 @@ LISTEN = [{
     'items': [  # script order · one point each · no giveaways
         mcq('Where is Linh planning to move?', ['to Ha Noi', 'to Da Nang', 'to Hue'], 'to Ha Noi'),
         mcq('What kind of company does she want to work for?', ['a travel company', 'a bank', 'a hotel'], 'a travel company'),
-        mcq('What is the first step of her plan?', ['improve her English', 'find a flat', 'buy a laptop'], 'improve her English'),
+        mcq('What is the first step of her plan?', ['improve her English', 'learn about tourism', 'save up money'], 'improve her English'),
         mcq('When is her online course?', ['in June', 'in September', 'in December'], 'in June'),
         mcq('When is she going to apply for jobs?', ['in September', 'in June', 'next week'], 'in September'),
         mcq('Where does she want to do volunteer work?', ['at a museum', 'at a hospital', 'at a school'], 'at a museum'),
-        mcq('Who might she live with?', ['her aunt', 'her parents', 'Khoa'], 'her aunt'),
+        mcq('Who might she live with?', ['her aunt', 'her sister', 'a friend'], 'her aunt'),
         mcq("What is Khoa going to do?", ['stay and help his parents', 'move to Ha Noi too', 'take an English course'], 'stay and help his parents'),
     ],
 }]
@@ -79,10 +79,13 @@ SHADOW = {
     ],
 }
 
-TRANS = [
-    ('Tôi đang dự định học một khóa nấu ăn.', ["I'm planning to take a cooking course.", 'I am planning to take a cooking course.'], "I'm planning to …"),
-    ('Mục tiêu chính của tôi là cải thiện kỹ năng nói.', ['My main goal is to improve my speaking.', 'My main goal is to improve my speaking skills.', 'My main goal is to improve my speaking skill.'], 'My main goal is to …'),
+TRANS = [  # new sentences: none copies a lesson slide
+    ('Anh trai tôi đang dự định nộp đơn xin việc ở một khách sạn.', ['My brother is planning to apply for a job in a hotel.', 'My brother is planning to apply for a job at a hotel.',
+                                                                    "My brother's planning to apply for a job in a hotel.", "My brother's planning to apply for a job at a hotel."], "… is planning to …"),
+    ('Mục tiêu chính của chị ấy là tìm một công việc tốt hơn.', ['Her main goal is to find a better job.', 'Her main goal is to get a better job.'], 'Her main goal is to …'),
     ('Bước đầu tiên là tiết kiệm tiền.', ['The first step is to save up money.', 'The first step is to save money.'], 'The first step is to …'),
-    ('Chúng tôi sẽ chuyển đến một thành phố mới vào năm sau.', ["We're going to move to a new city next year.", 'We are going to move to a new city next year.'], 'be going to …'),
-    ('Tôi chưa quyết định khi nào bắt đầu.', ["I haven't decided when to start yet.", "I haven't decided when to start.", 'I have not decided when to start yet.'], "I haven't decided … yet."),
+    ('Chúng tôi định làm tình nguyện ở một trường học vào tháng sau.', ["We're going to do volunteer work at a school next month.", 'We are going to do volunteer work at a school next month.',
+                                                                       "We're going to do volunteer work in a school next month.", 'We are going to do volunteer work in a school next month.'], 'be going to …'),
+    ('Tôi chưa quyết định sẽ mua xe máy nào.', ["I haven't decided which motorbike to buy yet.", "I haven't decided which motorbike yet.", 'I have not decided which motorbike to buy yet.',
+                                              "I have not decided which motorbike yet.", "I haven't decided which motorbike to buy."], "I haven't decided … yet."),
 ]

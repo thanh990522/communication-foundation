@@ -104,16 +104,16 @@ function findInit(){
 }
 /* ---------- plan builder */
 function planInit(){
-  const $=id=>document.getElementById(id); let st={goal:'',reason:'',time:'',step:[]};
+  const $=id=>document.getElementById(id), E={goal:'',reason:'',time:'',und:'',step:[]}; let st=JSON.parse(JSON.stringify(E));
   const draw=()=>{ document.querySelectorAll('.pbo').forEach(b=>{ const k=b.dataset.pb, v=b.dataset.v; const on=k==='step'?st.step.includes(v):st[k]===v; b.classList.toggle('sel',on); b.dataset.k=k==='step'&&on?st.step.indexOf(v)+1:''; });
-    if(!st.goal&&!st.reason&&!st.time&&!st.step.length){ $('pbTx').innerHTML='<span class="muted">Choose a goal, a reason, two steps and a time.</span>'; return; }
+    if(!st.goal&&!st.reason&&!st.time&&!st.und&&!st.step.length){ $('pbTx').innerHTML='<span class="muted">Choose a goal, a reason, two steps, a time and one thing you haven\'t decided.</span>'; return; }
     const g=v=>v?esc(v):'<span class="muted">…</span>';
     $('pbTx').innerHTML=[`<b>My main goal is to</b> ${g(st.goal)}, <b>because</b> ${g(st.reason)}.`,
       `<b>First, I'm going to</b> ${g(st.step[0])}. <b>After that, I'm planning to</b> ${g(st.step[1])}.`,
-      `<b>Finally, I hope to</b> ${g(st.goal)} ${g(st.time)}. <b>I haven't decided</b> where <b>yet.</b>`].map(l=>`<p>${l}</p>`).join(''); };
+      `<b>Finally, I hope to</b> ${g(st.goal)} ${g(st.time)}. <b>I haven't decided</b> ${g(st.und)} <b>yet.</b>`].map(l=>`<p>${l}</p>`).join(''); };
   document.querySelectorAll('.pbo').forEach(b=>b.onclick=()=>{ const k=b.dataset.pb, v=b.dataset.v;
     if(k==='step'){ const i=st.step.indexOf(v); if(i>=0) st.step.splice(i,1); else if(st.step.length<2) st.step.push(v); } else st[k]=st[k]===v?'':v; draw(); });
-  $('pbReset').onclick=()=>{ st={goal:'',reason:'',time:'',step:[]}; draw(); }; draw();
+  $('pbReset').onclick=()=>{ st=JSON.parse(JSON.stringify(E)); draw(); }; draw();
 }
 /* ---------- 90-second checklist */
 function checkInit(){

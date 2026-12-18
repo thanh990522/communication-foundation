@@ -87,9 +87,9 @@ LISTEN = {
         ('mc', 'What does speaking a language well depend on, she says?', ['how much you practise', 'your native language', 'your teacher'], 'how much you practise'),
         ('mc', 'Which language is the man studying now?', ['Italian', 'French', 'Spanish'], 'Italian'),
         ('mc', 'How does he feel about his progress?', ["He isn't getting anywhere.", "He's making good progress.", "He's nearly finished."], "He isn't getting anywhere."),
-        ('mc', 'He compares Italian with French. What does he say?', ['Italian is much more difficult.', 'French is much more difficult.', 'They are the same.'], 'Italian is much more difficult.'),
+        ('mc', 'What does the man say about the language he is studying?', ['It is much more difficult than French.', 'It is much easier than French.', 'It is like French.'], 'It is much more difficult than French.'),
         ('mc', 'What really helps you learn a language, she says?', ['hard work', 'being a natural', 'living abroad'], 'hard work'),
-        ('mc', 'What is the man going to do now?', ['do some homework', 'take a French course', 'go to Italy'], 'do some homework'),
+        ('mc', 'What is the man going to do now?', ['do some homework', 'watch a film', 'go to class'], 'do some homework'),
     ],
 }
 
@@ -103,10 +103,11 @@ DIALOGUE = [
     ('M', 'The first step is to improve my English. I\'m going to take a course at the language centre.'),
     ('N', 'Good idea. Are you going to study at the weekend?'),
     ('M', "No, on weekday evenings. I'm also going to save up money in order to buy some smart clothes for interviews."),
-    ('N', 'Are you going to move to Ho Chi Minh City?'),
-    ('M', "Maybe. I haven't decided yet. After that, I want to do volunteer work at a tourist centre."),
-    ('N', 'That sounds like a realistic goal.'),
-    ('M', "Thanks! Finally, I hope to have a clear plan by June."),
+    ('N', 'And what are you going to do after the course?'),
+    ('M', 'After that, I want to do volunteer work at the city museum in order to talk to tourists. Finally, I hope to start work at a hotel by December.'),
+    ('N', 'Are you going to move to Ho Chi Minh City for the job?'),
+    ('M', "Maybe. I haven't decided yet."),
+    ('N', 'Well, that sounds like a realistic goal. Good luck, Mai!'),
 ]
 DLG_NAMES = {'N': 'Nam', 'M': 'Mai'}
 DLG_Q = [
@@ -127,9 +128,10 @@ PLAN_GOALS = ['get a job in a hotel', 'move to a new city', 'pass an English exa
 PLAN_REASONS = ['I love meeting people', 'I want a better salary', 'I need English for my job', "it's good for my health", 'I want a new experience']
 PLAN_STEPS = ['take a course', 'save up money', 'improve my speaking', 'apply for jobs', 'do volunteer work', 'find a teacher']
 PLAN_TIMES = ['by June', 'in six months', 'by the end of the year', 'next summer']
+PLAN_UNDECIDED = ['where', 'which course', 'which job', 'when to start', 'which teacher']
 PLAN_FRAME = [('', 'My main goal is to {goal}, because {reason}.'),
               ('', "First, I'm going to {step 1}. After that, I'm planning to {step 2}."),
-              ('', "Finally, I hope to {goal} {time}. I haven't decided {where / when} yet.")]
+              ('', "Finally, I hope to {goal} {time}. I haven't decided {which course} yet.")]
 
 # ---------------------------------------------------------------- 90-second plan: checklist
 TALK_CHECK = [('🎯', 'goal', 'My main goal is to…'), ('💡', 'reason', 'because… / in order to…'),
@@ -149,8 +151,8 @@ FIXIT = [
 ]
 
 # ---------------------------------------------------------------- real-life task: goal card
-GOAL_CARD = [('🎯', 'My English goal:', 'speak for one minute'), ('1️⃣', 'My first action:', 'watch an English video'),
-             ('📅', 'Start date:', 'this Monday'), ('👥', 'I will tell:', 'my friend Lan')]
+GOAL_CARD = [('🎯', 'My English goal:', 'speak English for two minutes'), ('1️⃣', 'My first action:', 'watch an English video every day'),
+             ('📅', 'Start date:', 'this Monday'), ('👥', "Friend's name:", 'Lan')]
 
 # ---------------------------------------------------------------- main structures (step-by-step slides)
 STRUCTS = [
@@ -171,7 +173,7 @@ STRUCTS = [
                   ('My main goal is to get fit.', 'Mục tiêu chính của tôi là có sức khỏe tốt.')],
          tr=[('Mục tiêu chính của tôi là tìm một công việc mới.', 'My main goal is to find a new job.'),
              ('Mục tiêu chính của anh ấy là đậu kỳ thi.', 'His main goal is to pass the exam.'),
-             ('Đó là một mục tiêu thực tế.', "That's a realistic goal.")]),
+             ('Mục tiêu chính của chúng tôi là chuyển đến một thành phố mới.', 'Our main goal is to move to a new city.')]),
     dict(name='The first step is to…', q='The first step is to ___.', vi_q='Bước đầu tiên là ___.',
          a='Good idea! And after that?', vi_a='Ý hay đấy! Còn sau đó?',
          model='How are you going to do it?',
@@ -180,14 +182,14 @@ STRUCTS = [
                   ('The first step is to make a budget.', 'Bước đầu tiên là lập ngân sách.')],
          tr=[('Bước đầu tiên là đăng ký một khóa học.', 'The first step is to sign up for a course.'),
              ('Bước đầu tiên là nói chuyện với gia đình tôi.', 'The first step is to talk to my family.'),
-             ('Sau đó, tôi sẽ nộp đơn xin việc.', "After that, I'm going to apply for jobs.")]),
+             ('Bước đầu tiên là viết một kế hoạch đơn giản.', 'The first step is to write a simple plan.')]),
     dict(name="I haven't decided… yet.", q="I haven't decided ___ yet.", vi_q='Tôi vẫn chưa quyết định ___.',
          a="That's OK. You have time.", vi_a='Không sao. Bạn còn thời gian mà.',
          model='Where are you going to live?',
-         answers=[("I haven't decided where yet.", 'Tôi chưa quyết định ở đâu.'),
-                  ("I haven't decided which course yet.", 'Tôi chưa quyết định khóa học nào.'),
+         answers=[("I haven't decided where yet.", 'Tôi chưa quyết định sẽ sống ở đâu.'),
+                  ("I haven't decided which course yet.", 'Tôi chưa quyết định học khóa nào.'),
                   ("I haven't decided when to start yet.", 'Tôi chưa quyết định khi nào bắt đầu.')],
          tr=[('Tôi chưa quyết định sẽ học trường nào.', "I haven't decided which school yet."),
              ('Chúng tôi chưa quyết định khi nào chuyển nhà.', "We haven't decided when to move yet."),
-             ('Cô ấy chưa quyết định công việc nào.', "She hasn't decided which job yet.")]),
+             ('Cô ấy chưa quyết định chọn công việc nào.', "She hasn't decided which job yet.")]),
 ]

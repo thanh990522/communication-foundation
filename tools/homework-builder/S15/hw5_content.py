@@ -3,17 +3,17 @@ from hw5 import mcq, gap, TF, SONIA, RYAN, LIBBY
 
 TITLE = 'Predictions, Decisions & Offers'
 
-VOCAB = [
-    mcq('“đưa ra quyết định” — make a ____', ['decision', 'promise', 'solution'], 'decision'),
-    gap('Take an umbrella. It will ____ rain this afternoon.', 'probably'),
-    mcq("I can't come today. ____ next time!", ['Perhaps', 'Probably', 'Promise'], 'Perhaps'),
-    gap('He always keeps his ____. He never forgets.', 'promises', 'promise'),
-    mcq('The bus is cheap and fast. It\'s a good ____.', ['option', 'worry', 'decision'], 'option'),
-    mcq('We ____ a good result in the exam this year.', ['expect', 'worry', 'promise'], 'expect'),
-    gap("Don't ____ about the test. You'll be fine!", 'worry'),
-    mcq("Let's work together and find a ____.", ['solution', 'promise', 'option'], 'solution'),
-    mcq('Your bag looks heavy. ____ I carry it for you?', ['Shall', 'Will', 'Do'], 'Shall'),
-    mcq("I promise I ____ tell anyone.", ["won't", "don't", "am not"], "won't"),
+VOCAB = [  # new sentences: none copies a lesson example
+    mcq('You can buy the red phone or the black one. You need to make a ____ today.', ['decision', 'solution', 'option'], 'decision'),
+    mcq('Look at those dark clouds. It will ____ rain soon.', ['probably', 'expect', 'worry'], 'probably'),
+    mcq("Thanks for the invitation, but I'm working on Saturday. ____ next time!", ['Perhaps', 'Promise', 'Worry'], 'Perhaps'),
+    gap('My dad said, “I\'ll take you to the zoo on Sunday,” and he did. He kept his ____.', 'promise'),
+    mcq('You can take a taxi or the metro. The metro is a cheaper ____.', ['option', 'worry', 'promise'], 'option'),
+    mcq('The students studied very hard, so their teacher ____ a good result.', ['expects', 'worries', 'solves'], 'expects'),
+    mcq('My son is travelling alone for the first time, so I ____ about him a lot.', ['worry', 'expect', 'promise'], 'worry'),
+    mcq('The printer is broken again. We need to find a ____ before the meeting.', ['solution', 'promise', 'option'], 'solution'),
+    mcq("It's dark in here. ____ I turn on the light?", ['Shall', 'Will', 'Do'], 'Shall'),
+    mcq("I'm sorry. I promise I ____ make that mistake again.", ["won't", "don't", "am not"], "won't"),
 ]
 
 READING = {
@@ -57,7 +57,7 @@ LISTEN = [{
     ],
     'items': [  # script order · one point each · no giveaways
         mcq('What does Linh think about tomorrow?', ["It'll rain.", "It'll be sunny.", "It'll be very cold."], "It'll rain."),
-        mcq('Where are they having the picnic now?', ["at Linh's flat", 'in the park', "at Sam's house"], "at Linh's flat"),
+        mcq('Where do they decide to have the picnic?', ["at Linh's flat", 'in the park', "at Sam's house"], "at Linh's flat"),
         mcq('What is Sam going to bring to eat?', ['sandwiches', 'pizza', 'fruit'], 'sandwiches'),
         mcq('What will Linh make?', ['lemonade', 'a cake', 'coffee'], 'lemonade'),
         mcq('What will Sam bring for games?', ['his cards', 'a ball', 'his guitar'], 'his cards'),
@@ -80,10 +80,12 @@ SHADOW = {
     ],
 }
 
-TRANS = [
-    ('Tôi nghĩ ngày mai trời sẽ nắng.', ["I think it'll be sunny tomorrow.", 'I think it will be sunny tomorrow.'], "I think it'll …"),
-    ('Lạnh quá. Tôi sẽ đóng cửa sổ.', ["It's cold. I'll close the window.", "It's very cold. I'll close the window.", "It's so cold. I'll close the window.", 'It is cold. I will close the window.', "It's too cold. I'll close the window."], "I'll …"),
-    ('Để tôi giúp bạn nhé?', ['Shall I help you?'], 'Shall I …?'),
-    ('Đừng lo. Tôi sẽ gọi cho bạn tối nay.', ["Don't worry. I'll call you tonight.", 'Do not worry. I will call you tonight.', "Don't worry. I will call you tonight."], "Don't worry. I'll …"),
-    ('Tôi hứa tôi sẽ không đến muộn.', ["I promise I won't be late.", 'I promise I will not be late.', "I promise that I won't be late."], "I promise I won't …"),
+TRANS = [  # new sentences: none copies a lesson slide
+    ('Tôi nghĩ đội của chúng ta sẽ thắng.', ['I think our team will win.', "I think our team'll win."], "I think … will …"),
+    ('Tôi khát quá. Tôi sẽ mua một chai nước.', ["I'm so thirsty. I'll buy a bottle of water.", "I'm very thirsty. I'll buy a bottle of water.", "I'm thirsty. I'll buy a bottle of water.",
+                                              'I am so thirsty. I will buy a bottle of water.', "I'm really thirsty. I'll buy a bottle of water."], "I'll …"),
+    ('Để tôi chụp ảnh cho bạn nhé?', ['Shall I take a photo for you?', 'Shall I take a picture for you?', 'Shall I take a photo of you?', 'Shall I take a picture of you?'], 'Shall I …?'),
+    ('Đừng lo. Tôi sẽ cho bạn mượn tiền.', ["Don't worry. I'll lend you some money.", "Don't worry. I'll lend you money.", 'Do not worry. I will lend you some money.', "Don't worry. I will lend you some money."], "Don't worry. I'll …"),
+    ('Tôi hứa tôi sẽ không dùng điện thoại trong lớp.', ["I promise I won't use my phone in class.", 'I promise I will not use my phone in class.', "I promise that I won't use my phone in class.",
+                                                     "I promise I won't use my phone in the class."], "I promise I won't …"),
 ]

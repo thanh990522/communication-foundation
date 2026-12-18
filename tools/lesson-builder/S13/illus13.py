@@ -62,7 +62,7 @@ PHRASE = {
 PLAN_ART = svg(f'<rect x="20" y="20" width="160" height="96" rx="8" fill="{W}" stroke="{N}" stroke-width="3"/>' + ''.join(
     f'<circle cx="{40 + k * 40}" cy="70" r="9" fill="{[B, B, G, Y][k]}" stroke="{N}" stroke-width="2"/>' for k in range(4))
     + f'<path d="M40 70H160" stroke="{N}" stroke-width="2" stroke-dasharray="4 4"/>' + txt(100, 44, '12-month plan', 13, N) + emo(160, 100, '🏁', 22), YS)
-LANG_ART = svg(person(56, 56, B, N, .9) + person(146, 56, Y, '#8B4513', .9, True, True) + bubble(70, 10, 64, 30, G) + txt(102, 30, 'Ciao!', 12, W) + emo(100, 108, '📖', 26), YS)
+LANG_ART = svg(person(56, 56, B, N, .9) + person(146, 56, Y, '#8B4513', .9, True, True) + bubble(70, 10, 64, 30, G) + txt(102, 30, 'Hello!', 12, W) + emo(100, 108, '📖', 26), YS)
 
 ART = {'LISTEN': LISTEN_ART, 'TALK': TALK_ART}
 

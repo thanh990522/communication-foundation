@@ -96,7 +96,7 @@ function chatInit(){
 }
 /* ---------- diary clash */
 function diaryInit(){
-  const $=id=>document.getElementById(id), D=DATA.DAYS; let A=[],B=[],free=-1;
+  const $=id=>document.getElementById(id), D=DATA.DAYS, FULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']; let A=[],B=[],free=-1;
   const make=()=>{ free=Math.floor(Math.random()*7); const ev=shuffle([...DATA.DIARY_EVENTS]); let k=0; A=[];B=[];
     const pickFreeA=new Set(), pickFreeB=new Set();
     // one extra free day each, different, never shared
@@ -108,7 +108,7 @@ function diaryInit(){
     $('dyMsg').className='muted'; $('dyMsg').textContent='Talk first — then click the day.';
     document.querySelectorAll('.diary').forEach(x=>x.classList.remove('cov'));
     $('dyDays').querySelectorAll('.dyd').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.d===free; b.classList.add(ok?'ok':'no');
-      $('dyMsg').className=ok?'okt':'not'; $('dyMsg').textContent=ok?`✅ Yes! You are both free on ${D[free]}. That sounds like a plan!`:`❌ Someone is busy on ${D[+b.dataset.d]}. Try again!`; }); };
+      $('dyMsg').className=ok?'okt':'not'; $('dyMsg').textContent=ok?`✅ Yes! You are both free on ${FULL[free]}. That sounds like a plan!`:`❌ Someone is busy on ${FULL[+b.dataset.d]}. Try again!`; }); };
   document.querySelectorAll('[data-cover]').forEach(b=>b.onclick=()=>$(b.dataset.cover).classList.toggle('cov'));
   $('dyNew').onclick=make; make();
 }
@@ -119,7 +119,7 @@ function composeInit(){
   const draw=(reply)=>{ $('cmTo').textContent=name();
     document.querySelectorAll('.cmo').forEach(b=>b.classList.toggle('sel',st[b.dataset.cm]===b.dataset.v));
     if(!st.events||!st.days){ $('cmBox').innerHTML='<div class="muted" style="padding:10px">Choose what, when, where and a time.</div>'; return; }
-    let h=`<div class="msg them on"><div class="mtx"><i>Me</i>Hi ${esc(name())}! Would you like to ${esc(st.events)} ${esc(st.days)}?${st.places||st.times?` We're meeting ${esc(st.places)} ${esc(st.times)}.`:''} Let me know if you're available! 😊</div></div>`;
+    let h=`<div class="msg them on"><div class="mtx"><i>Me</i>Hi ${esc(name())}! Would you like to ${esc(st.events)} ${esc(st.days)}?${st.places||st.times?` We're meeting ${esc([st.places,st.times].filter(Boolean).join(' '))}.`:''} Let me know if you're available! 😊</div></div>`;
     if(reply==='yes') h+=`<div class="msg me on"><div class="mtx"><i>${esc(name())}</i>I'd love to! That sounds like a plan. See you then! 🎉</div></div>`;
     if(reply==='no'){ const alt=DATA.COMPOSE.days.find(d=>d!==st.days); h+=`<div class="msg me on"><div class="mtx"><i>${esc(name())}</i>I'd love to, but unfortunately I'm busy ${esc(st.days)}. How about ${esc(alt.replace(/^on /,''))} instead?</div></div>`; }
     $('cmBox').innerHTML=h; };

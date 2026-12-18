@@ -12,11 +12,11 @@
    "items": [
     {
      "type": "mcq",
-     "prompt": "“đưa ra quyết định” — make a ____",
+     "prompt": "You can buy the red phone or the black one. You need to make a ____ today.",
      "options": [
       "decision",
-      "solution",
-      "promise"
+      "option",
+      "solution"
      ],
      "answers": [
       "decision"
@@ -26,8 +26,13 @@
      "show": "decision"
     },
     {
-     "type": "gap",
-     "prompt": "Take an umbrella. It will ____ rain this afternoon.",
+     "type": "mcq",
+     "prompt": "Look at those dark clouds. It will ____ rain soon.",
+     "options": [
+      "expect",
+      "probably",
+      "worry"
+     ],
      "answers": [
       "probably"
      ],
@@ -37,11 +42,11 @@
     },
     {
      "type": "mcq",
-     "prompt": "I can't come today. ____ next time!",
+     "prompt": "Thanks for the invitation, but I'm working on Saturday. ____ next time!",
      "options": [
-      "Probably",
       "Perhaps",
-      "Promise"
+      "Promise",
+      "Worry"
      ],
      "answers": [
       "Perhaps"
@@ -52,22 +57,21 @@
     },
     {
      "type": "gap",
-     "prompt": "He always keeps his ____. He never forgets.",
+     "prompt": "My dad said, “I'll take you to the zoo on Sunday,” and he did. He kept his ____.",
      "answers": [
-      "promises",
       "promise"
      ],
      "id": "V4",
      "points": 1,
-     "show": "promises"
+     "show": "promise"
     },
     {
      "type": "mcq",
-     "prompt": "The bus is cheap and fast. It's a good ____.",
+     "prompt": "You can take a taxi or the metro. The metro is a cheaper ____.",
      "options": [
-      "option",
-      "decision",
-      "worry"
+      "promise",
+      "worry",
+      "option"
      ],
      "answers": [
       "option"
@@ -78,22 +82,27 @@
     },
     {
      "type": "mcq",
-     "prompt": "We ____ a good result in the exam this year.",
+     "prompt": "The students studied very hard, so their teacher ____ a good result.",
      "options": [
-      "worry",
-      "promise",
-      "expect"
+      "expects",
+      "worries",
+      "solves"
      ],
      "answers": [
-      "expect"
+      "expects"
      ],
      "id": "V6",
      "points": 1,
-     "show": "expect"
+     "show": "expects"
     },
     {
-     "type": "gap",
-     "prompt": "Don't ____ about the test. You'll be fine!",
+     "type": "mcq",
+     "prompt": "My son is travelling alone for the first time, so I ____ about him a lot.",
+     "options": [
+      "expect",
+      "worry",
+      "promise"
+     ],
      "answers": [
       "worry"
      ],
@@ -103,11 +112,11 @@
     },
     {
      "type": "mcq",
-     "prompt": "Let's work together and find a ____.",
+     "prompt": "The printer is broken again. We need to find a ____ before the meeting.",
      "options": [
+      "option",
       "solution",
-      "promise",
-      "option"
+      "promise"
      ],
      "answers": [
       "solution"
@@ -118,11 +127,11 @@
     },
     {
      "type": "mcq",
-     "prompt": "Your bag looks heavy. ____ I carry it for you?",
+     "prompt": "It's dark in here. ____ I turn on the light?",
      "options": [
+      "Will",
       "Do",
-      "Shall",
-      "Will"
+      "Shall"
      ],
      "answers": [
       "Shall"
@@ -133,7 +142,7 @@
     },
     {
      "type": "mcq",
-     "prompt": "I promise I ____ tell anyone.",
+     "prompt": "I'm sorry. I promise I ____ make that mistake again.",
      "options": [
       "don't",
       "won't",
@@ -277,7 +286,7 @@
     },
     {
      "type": "mcq",
-     "prompt": "Where are they having the picnic now?",
+     "prompt": "Where do they decide to have the picnic?",
      "options": [
       "at Linh's flat",
       "at Sam's house",
@@ -474,64 +483,69 @@
      "id": "T1",
      "type": "translate",
      "points": 2,
-     "prompt": "Tôi nghĩ ngày mai trời sẽ nắng.",
+     "prompt": "Tôi nghĩ đội của chúng ta sẽ thắng.",
      "answers": [
-      "I think it'll be sunny tomorrow.",
-      "I think it will be sunny tomorrow."
+      "I think our team will win.",
+      "I think our team'll win."
      ],
-     "show": "I think it'll be sunny tomorrow.",
-     "hint": "I think it'll …"
+     "show": "I think our team will win.",
+     "hint": "I think … will …"
     },
     {
      "id": "T2",
      "type": "translate",
      "points": 2,
-     "prompt": "Lạnh quá. Tôi sẽ đóng cửa sổ.",
+     "prompt": "Tôi khát quá. Tôi sẽ mua một chai nước.",
      "answers": [
-      "It's cold. I'll close the window.",
-      "It's very cold. I'll close the window.",
-      "It's so cold. I'll close the window.",
-      "It is cold. I will close the window.",
-      "It's too cold. I'll close the window."
+      "I'm so thirsty. I'll buy a bottle of water.",
+      "I'm very thirsty. I'll buy a bottle of water.",
+      "I'm thirsty. I'll buy a bottle of water.",
+      "I am so thirsty. I will buy a bottle of water.",
+      "I'm really thirsty. I'll buy a bottle of water."
      ],
-     "show": "It's cold. I'll close the window.",
+     "show": "I'm so thirsty. I'll buy a bottle of water.",
      "hint": "I'll …"
     },
     {
      "id": "T3",
      "type": "translate",
      "points": 2,
-     "prompt": "Để tôi giúp bạn nhé?",
+     "prompt": "Để tôi chụp ảnh cho bạn nhé?",
      "answers": [
-      "Shall I help you?"
+      "Shall I take a photo for you?",
+      "Shall I take a picture for you?",
+      "Shall I take a photo of you?",
+      "Shall I take a picture of you?"
      ],
-     "show": "Shall I help you?",
+     "show": "Shall I take a photo for you?",
      "hint": "Shall I …?"
     },
     {
      "id": "T4",
      "type": "translate",
      "points": 2,
-     "prompt": "Đừng lo. Tôi sẽ gọi cho bạn tối nay.",
+     "prompt": "Đừng lo. Tôi sẽ cho bạn mượn tiền.",
      "answers": [
-      "Don't worry. I'll call you tonight.",
-      "Do not worry. I will call you tonight.",
-      "Don't worry. I will call you tonight."
+      "Don't worry. I'll lend you some money.",
+      "Don't worry. I'll lend you money.",
+      "Do not worry. I will lend you some money.",
+      "Don't worry. I will lend you some money."
      ],
-     "show": "Don't worry. I'll call you tonight.",
+     "show": "Don't worry. I'll lend you some money.",
      "hint": "Don't worry. I'll …"
     },
     {
      "id": "T5",
      "type": "translate",
      "points": 2,
-     "prompt": "Tôi hứa tôi sẽ không đến muộn.",
+     "prompt": "Tôi hứa tôi sẽ không dùng điện thoại trong lớp.",
      "answers": [
-      "I promise I won't be late.",
-      "I promise I will not be late.",
-      "I promise that I won't be late."
+      "I promise I won't use my phone in class.",
+      "I promise I will not use my phone in class.",
+      "I promise that I won't use my phone in class.",
+      "I promise I won't use my phone in the class."
      ],
-     "show": "I promise I won't be late.",
+     "show": "I promise I won't use my phone in class.",
      "hint": "I promise I won't …"
     }
    ]

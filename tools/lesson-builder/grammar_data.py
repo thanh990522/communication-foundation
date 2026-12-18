@@ -376,7 +376,7 @@ G['S13'] = [dict(
         ('My friend wants ___ visit Japan.', ['to'], ''),
         ('We hope ___ finish the project by Friday.', ['to'], ''),
         ('He goes to the gym ___ order to get fit.', ['in'], ''),
-        ('It ___ going to be a busy week for us.', ['is'], ''),
+        ('My brother ___ going to learn to drive this summer.', ['is'], ''),
         ('Where ___ you going to stay in Hue?', ['are'], ''),
     ]))]
 
@@ -402,13 +402,13 @@ G['S14'] = [dict(
            '❌ I would like go ✅ I\'d like <b>to</b> go'],
     practice=dict(type='choose', title='Choose the correct form', items=[
         ('How about ___ a film tonight?', ['watching', 'watch'], 'watching'),
-        ("Let's ___ at the station at six.", ['meet', 'meeting'], 'meet'),
-        ("I'd like ___ that new Thai restaurant.", ['to try', 'trying'], 'to try'),
+        ("Let's ___ a taxi to the party.", ['take', 'taking'], 'take'),
+        ("I'd like ___ the new museum with you.", ['to visit', 'visiting'], 'to visit'),
         ('My sister likes ___ board games.', ['playing', 'to playing'], 'playing'),
-        ('What about ___ a picnic on Sunday?', ['having', 'have'], 'having'),
-        ('___ you doing anything this weekend?', ['Are', 'Do'], 'Are'),
-        ('We ___ lunch with our boss on Monday. It\'s arranged.', ["'re having", 'have'], "'re having"),
-        ("Let's not ___ by taxi. It's expensive.", ['go', 'going'], 'go'),
+        ('What about ___ for a walk after class?', ['going', 'go'], 'going'),
+        ('___ Nam coming to the party tonight?', ['Is', 'Does'], 'Is'),
+        ("We ___ the 7:30 train to Hue tomorrow. We have the tickets.", ["'re taking", 'take'], "'re taking"),
+        ("Let's not ___ late. The film starts at eight.", ['be', 'being'], 'be'),
     ]))]
 
 G['S15'] = [dict(
@@ -433,9 +433,9 @@ G['S15'] = [dict(
            "Kế hoạch đã có trước → <b>going to</b>; quyết định ngay lúc nói → <b>will</b>"],
     practice=dict(type='choose', title='Choose the correct form', items=[
         ("I'm thirsty. — I ___ get you some water.", ["'ll", "'m going to"], "'ll"),
-        ('It will probably ___ tomorrow.', ['rain', 'rains'], 'rain'),
+        ('My sister will probably ___ the job.', ['get', 'gets'], 'get'),
         ('___ I open the door for you?', ['Shall', 'Will'], 'Shall'),
-        ("Don't worry. I ___ tell anyone. I promise.", ["won't", "don't"], "won't"),
+        ("I ___ use your car again without asking. I promise!", ["won't", "don't"], "won't"),
         ('Perhaps they ___ late again.', ["'ll be", "'ll are"], "'ll be"),
         ('___ you help me with this box?', ['Will', 'Shall'], 'Will'),
         ("I've got a ticket. I ___ see a concert on Friday. (plan)", ["'m going to", "'ll"], "'m going to"),
