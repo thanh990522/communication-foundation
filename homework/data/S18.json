@@ -1,0 +1,584 @@
+{
+ "session": "S18",
+ "title": "At the Clinic & Pharmacy",
+ "kind": "5-part",
+ "pass": 80,
+ "autoMax": 45,
+ "sections": [
+  {
+   "id": "V",
+   "title": "Part 1 · Vocabulary test",
+   "sub": "Chọn hoặc điền từ / cụm từ đã học.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "Children need a smaller ____ than adults, so read the box carefully.",
+     "options": [
+      "side effect",
+      "dose",
+      "tablet"
+     ],
+     "answers": [
+      "dose"
+     ],
+     "id": "V1",
+     "points": 1,
+     "show": "dose"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Take one ____ with a glass of water before bed.",
+     "options": [
+      "dose",
+      "tablet",
+      "pharmacist"
+     ],
+     "answers": [
+      "tablet"
+     ],
+     "id": "V2",
+     "points": 1,
+     "show": "tablet"
+    },
+    {
+     "type": "gap",
+     "prompt": "Brush your teeth ____ a day: in the morning and before bed.",
+     "answers": [
+      "twice"
+     ],
+     "id": "V3",
+     "points": 1,
+     "show": "twice"
+    },
+    {
+     "type": "gap",
+     "prompt": "Some people feel sick after they take it. It is a possible ____ of this medicine.",
+     "answers": [
+      "side effect"
+     ],
+     "id": "V4",
+     "points": 1,
+     "show": "side effect"
+    },
+    {
+     "type": "mcq",
+     "prompt": "I took the paper from the doctor to the pharmacy to ____ my prescription.",
+     "options": [
+      "ask",
+      "make",
+      "fill"
+     ],
+     "answers": [
+      "fill"
+     ],
+     "id": "V5",
+     "points": 1,
+     "show": "fill"
+    },
+    {
+     "type": "mcq",
+     "prompt": "I wasn't sure how to use the cream, so I asked the ____.",
+     "options": [
+      "pharmacist",
+      "prescription",
+      "dose"
+     ],
+     "answers": [
+      "pharmacist"
+     ],
+     "id": "V6",
+     "points": 1,
+     "show": "pharmacist"
+    },
+    {
+     "type": "mcq",
+     "prompt": "I called the clinic to ____ an appointment for Thursday.",
+     "options": [
+      "fill",
+      "take",
+      "make"
+     ],
+     "answers": [
+      "make"
+     ],
+     "id": "V7",
+     "points": 1,
+     "show": "make"
+    },
+    {
+     "type": "mcq",
+     "prompt": "A man fell down in the street and isn't breathing. It's a medical ____!",
+     "options": [
+      "prescription",
+      "emergency",
+      "appointment"
+     ],
+     "answers": [
+      "emergency"
+     ],
+     "id": "V8",
+     "points": 1,
+     "show": "emergency"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How ____ should I take these tablets? — Three times a day.",
+     "options": [
+      "many",
+      "long",
+      "often"
+     ],
+     "answers": [
+      "often"
+     ],
+     "id": "V9",
+     "points": 1,
+     "show": "often"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How ____ should I use the drops? — For a week.",
+     "options": [
+      "long",
+      "often",
+      "much"
+     ],
+     "answers": [
+      "long"
+     ],
+     "id": "V10",
+     "points": 1,
+     "show": "long"
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "title": "Part 2 · Reading — A note from the pharmacist",
+   "sub": "Đọc đoạn văn rồi trả lời câu hỏi.",
+   "passage": "Last week, Lan's mother, Mrs Hoa, had a bad cough, so Lan made an appointment at the clinic near their house. The doctor said Mrs Hoa had a chest infection and gave her a prescription.\n\nAfter the appointment, they went to the pharmacy to fill the prescription. The pharmacist was very friendly. She explained everything, and Lan asked her to write it down. Here is the note:\n\n• Antibiotic: take one tablet twice a day, after breakfast and after dinner, for seven days. Finish all the tablets.\n• Cough syrup: take 10 ml before bed. It may make you sleepy.\n• Possible side effects: some people get a stomach ache. If you get a rash, stop and call the doctor.\n\nOn the fourth day, Mrs Hoa felt much better and wanted to stop the antibiotic. \"No, Mum,\" said Lan. \"Look at the note. You have to finish all the tablets.\" Mrs Hoa finished them, and her cough went away.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "Why did Lan make an appointment?",
+     "options": [
+      "She had a fever.",
+      "Her mother had a bad cough.",
+      "Her mother hurt her leg."
+     ],
+     "answers": [
+      "Her mother had a bad cough."
+     ],
+     "id": "R1",
+     "points": 1,
+     "show": "Her mother had a bad cough."
+    },
+    {
+     "type": "mcq",
+     "prompt": "Where did they fill the prescription?",
+     "options": [
+      "at the pharmacy",
+      "at the clinic",
+      "at the hospital"
+     ],
+     "answers": [
+      "at the pharmacy"
+     ],
+     "id": "R2",
+     "points": 1,
+     "show": "at the pharmacy"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What did Lan ask the pharmacist to do?",
+     "options": [
+      "speak more slowly",
+      "write the information down",
+      "call the doctor"
+     ],
+     "answers": [
+      "write the information down"
+     ],
+     "id": "R3",
+     "points": 1,
+     "show": "write the information down"
+    },
+    {
+     "type": "gap",
+     "prompt": "Mrs Hoa had to take the antibiotic for ____ days.",
+     "answers": [
+      "seven",
+      "7"
+     ],
+     "id": "R4",
+     "points": 1,
+     "show": "seven"
+    },
+    {
+     "type": "mcq",
+     "prompt": "When should she take the cough syrup?",
+     "options": [
+      "after breakfast",
+      "after dinner",
+      "before bed"
+     ],
+     "answers": [
+      "before bed"
+     ],
+     "id": "R5",
+     "points": 1,
+     "show": "before bed"
+    },
+    {
+     "type": "mcq",
+     "prompt": "A stomach ache is a possible side effect.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "True"
+     ],
+     "id": "R6",
+     "points": 1,
+     "show": "True"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Mrs Hoa stopped the antibiotic on the fourth day.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "False"
+     ],
+     "id": "R7",
+     "points": 1,
+     "show": "False"
+    }
+   ]
+  },
+  {
+   "id": "L1",
+   "title": "Part 3 · Listening — Calling the dentist",
+   "sub": "Nghe và trả lời. Script hiện ra sau khi nộp bài.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "Why is Khoa calling?",
+     "options": [
+      "to make an appointment",
+      "to ask for a prescription",
+      "to change an appointment"
+     ],
+     "answers": [
+      "to make an appointment"
+     ],
+     "id": "L11",
+     "points": 1,
+     "show": "to make an appointment"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How long has he had the toothache?",
+     "options": [
+      "four days",
+      "fourteen days",
+      "forty days"
+     ],
+     "answers": [
+      "four days"
+     ],
+     "id": "L12",
+     "points": 1,
+     "show": "four days"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What makes it worse?",
+     "options": [
+      "hot food",
+      "cold drinks",
+      "sweets"
+     ],
+     "answers": [
+      "cold drinks"
+     ],
+     "id": "L13",
+     "points": 1,
+     "show": "cold drinks"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What day is the appointment?",
+     "options": [
+      "Tuesday",
+      "Thursday",
+      "Saturday"
+     ],
+     "answers": [
+      "Thursday"
+     ],
+     "id": "L14",
+     "points": 1,
+     "show": "Thursday"
+    },
+    {
+     "type": "gap",
+     "prompt": "The appointment is at ____.",
+     "answers": [
+      "3:15",
+      "3.15",
+      "three fifteen",
+      "3:15 pm",
+      "3.15 pm",
+      "3:15pm",
+      "quarter past three",
+      "a quarter past three",
+      "15:15"
+     ],
+     "id": "L15",
+     "points": 1,
+     "show": "3:15"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How long will the appointment take?",
+     "options": [
+      "about twenty minutes",
+      "about an hour",
+      "about forty minutes"
+     ],
+     "answers": [
+      "about forty minutes"
+     ],
+     "id": "L16",
+     "points": 1,
+     "show": "about forty minutes"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What should he ask the pharmacist about?",
+     "options": [
+      "side effects",
+      "the correct dose",
+      "the price"
+     ],
+     "answers": [
+      "the correct dose"
+     ],
+     "id": "L17",
+     "points": 1,
+     "show": "the correct dose"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How will the clinic send him the time?",
+     "options": [
+      "by text message",
+      "by letter",
+      "by email"
+     ],
+     "answers": [
+      "by text message"
+     ],
+     "id": "L18",
+     "points": 1,
+     "show": "by text message"
+    }
+   ],
+   "audioLabel": "A receptionist and a patient",
+   "audioHint": "Nghe 2 lần rồi trả lời.",
+   "audio": "homework/audio/S18/S18_H5_listen1.mp3",
+   "script": [
+    [
+     "Receptionist",
+     "Good morning, Smile Dental Clinic. How can I help you?"
+    ],
+    [
+     "Khoa",
+     "Hello. I'd like to make an appointment, please. I've had a toothache for four days."
+    ],
+    [
+     "Receptionist",
+     "I'm sorry to hear that. Is it very painful?"
+    ],
+    [
+     "Khoa",
+     "Yes. It gets worse when I drink something cold."
+    ],
+    [
+     "Receptionist",
+     "OK. We have an appointment this Thursday at 3:15."
+    ],
+    [
+     "Khoa",
+     "Sorry, did you say 3:50?"
+    ],
+    [
+     "Receptionist",
+     "No, 3:15. Three fifteen."
+    ],
+    [
+     "Khoa",
+     "That's fine. How long will it take?"
+    ],
+    [
+     "Receptionist",
+     "About forty minutes. Please arrive ten minutes early."
+    ],
+    [
+     "Khoa",
+     "Should I take a painkiller before I come?"
+    ],
+    [
+     "Receptionist",
+     "You can, but ask the pharmacist about the correct dose."
+    ],
+    [
+     "Khoa",
+     "OK. Could you send me a text with the time?"
+    ],
+    [
+     "Receptionist",
+     "Of course. See you on Thursday, Mr Khoa."
+    ]
+   ]
+  },
+  {
+   "id": "S",
+   "title": "Part 4 · Speaking — Shadowing",
+   "sub": "Nghe mẫu → đọc theo → ghi âm. Máy chấm điểm trên thang 10 và tô màu từng từ.",
+   "items": [
+    {
+     "id": "S1",
+     "type": "shadow",
+     "points": 10,
+     "prompt": "At the clinic and the pharmacy",
+     "audio": "homework/audio/S18/S18_H5_shadow_full.mp3",
+     "sentences": [
+      {
+       "text": "I'd like to make an appointment for Friday morning.",
+       "audio": "homework/audio/S18/S18_H5_shadow_01.mp3"
+      },
+      {
+       "text": "How often should I take these tablets?",
+       "audio": "homework/audio/S18/S18_H5_shadow_02.mp3"
+      },
+      {
+       "text": "How long should I use the cream?",
+       "audio": "homework/audio/S18/S18_H5_shadow_03.mp3"
+      },
+      {
+       "text": "Are there any side effects with this syrup?",
+       "audio": "homework/audio/S18/S18_H5_shadow_04.mp3"
+      },
+      {
+       "text": "Sorry, twice a day? Could you write that down?",
+       "audio": "homework/audio/S18/S18_H5_shadow_05.mp3"
+      },
+      {
+       "text": "Use the drops twice a day for a week.",
+       "audio": "homework/audio/S18/S18_H5_shadow_06.mp3"
+      }
+     ],
+     "dur": 18.5,
+     "free": []
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "title": "Part 5 · Translation (Việt → Anh)",
+   "sub": "Viết lại câu bằng cấu trúc đã học. Đúng hoàn toàn: 2 điểm · sai 1 từ: 1 điểm.",
+   "items": [
+    {
+     "id": "T1",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Tôi nên dùng kem này bao lâu một lần?",
+     "answers": [
+      "How often should I use this cream?",
+      "How often should I put on this cream?",
+      "How often should I put this cream on?",
+      "How often should I apply this cream?"
+     ],
+     "show": "How often should I use this cream?",
+     "hint": "How often should I …?"
+    },
+    {
+     "id": "T2",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Tôi nên uống siro ho trong bao lâu?",
+     "answers": [
+      "How long should I take the cough syrup?",
+      "How long should I take the cough syrup for?",
+      "How long should I take this cough syrup?",
+      "How long should I take this cough syrup for?",
+      "How long should I take cough syrup?",
+      "How long should I take cough syrup for?",
+      "How long should I drink the cough syrup?",
+      "How long should I drink the cough syrup for?"
+     ],
+     "show": "How long should I take the cough syrup?",
+     "hint": "How long should I …?"
+    },
+    {
+     "id": "T3",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Những viên thuốc này có tác dụng phụ nào không?",
+     "answers": [
+      "Are there any side effects with these tablets?",
+      "Do these tablets have any side effects?",
+      "Are there any side effects of these tablets?",
+      "Have these tablets got any side effects?",
+      "Are there any side effects from these tablets?"
+     ],
+     "show": "Are there any side effects with these tablets?",
+     "hint": "Are there any side effects …?"
+    },
+    {
+     "id": "T4",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Bạn có thể viết địa chỉ phòng khám ra giúp tôi không?",
+     "answers": [
+      "Could you write down the address of the clinic?",
+      "Could you write down the clinic address?",
+      "Could you write down the clinic's address?",
+      "Could you write the address of the clinic down?",
+      "Could you write the clinic address down?",
+      "Could you write the clinic's address down?",
+      "Could you write down the address of the clinic for me?",
+      "Could you write down the clinic address for me?",
+      "Could you write down the clinic's address for me?",
+      "Could you write the clinic address down for me?",
+      "Could you write the clinic's address down for me?",
+      "Could you write the address of the clinic down for me?"
+     ],
+     "show": "Could you write down the address of the clinic?",
+     "hint": "Could you write … down?"
+    },
+    {
+     "id": "T5",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Tôi muốn đặt lịch hẹn vào sáng thứ Hai.",
+     "answers": [
+      "I'd like to make an appointment for Monday morning.",
+      "I would like to make an appointment for Monday morning.",
+      "I'd like to make an appointment on Monday morning.",
+      "I would like to make an appointment on Monday morning.",
+      "I want to make an appointment for Monday morning.",
+      "I want to make an appointment on Monday morning."
+     ],
+     "show": "I'd like to make an appointment for Monday morning.",
+     "hint": "I'd like to make an appointment …"
+    }
+   ]
+  }
+ ]
+}

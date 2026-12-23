@@ -1,0 +1,568 @@
+{
+ "session": "S16",
+ "title": "Symptoms & Describing Health Problems",
+ "kind": "5-part",
+ "pass": 80,
+ "autoMax": 45,
+ "sections": [
+  {
+   "id": "V",
+   "title": "Part 1 · Vocabulary test",
+   "sub": "Chọn hoặc điền từ / cụm từ đã học.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "I looked at my computer for ten hours, and now I have a terrible ____.",
+     "options": [
+      "cough",
+      "headache",
+      "sore throat"
+     ],
+     "answers": [
+      "headache"
+     ],
+     "id": "V1",
+     "points": 1,
+     "show": "headache"
+    },
+    {
+     "type": "mcq",
+     "prompt": "It hurts when I eat or drink, and I can't speak loudly. I think I have a ____.",
+     "options": [
+      "headache",
+      "fever",
+      "sore throat"
+     ],
+     "answers": [
+      "sore throat"
+     ],
+     "id": "V2",
+     "points": 1,
+     "show": "sore throat"
+    },
+    {
+     "type": "gap",
+     "prompt": "My temperature is 39°C. I have a ____.",
+     "answers": [
+      "fever",
+      "high fever"
+     ],
+     "id": "V3",
+     "points": 1,
+     "show": "fever"
+    },
+    {
+     "type": "mcq",
+     "prompt": "After a week in the cold rain, my grandfather ____ a bad cough.",
+     "options": [
+      "described",
+      "developed",
+      "felt"
+     ],
+     "answers": [
+      "developed"
+     ],
+     "id": "V4",
+     "points": 1,
+     "show": "developed"
+    },
+    {
+     "type": "mcq",
+     "prompt": "When I stand up quickly, the room moves around me. I feel ____.",
+     "options": [
+      "exhausted",
+      "painful",
+      "dizzy"
+     ],
+     "answers": [
+      "dizzy"
+     ],
+     "id": "V5",
+     "points": 1,
+     "show": "dizzy"
+    },
+    {
+     "type": "mcq",
+     "prompt": "I worked for twelve hours and then went to the gym. Now I feel ____.",
+     "options": [
+      "exhausted",
+      "painful",
+      "dizzy"
+     ],
+     "answers": [
+      "exhausted"
+     ],
+     "id": "V6",
+     "points": 1,
+     "show": "exhausted"
+    },
+    {
+     "type": "mcq",
+     "prompt": "She fell off her bike and has a ____ injury on her arm.",
+     "options": [
+      "exhausted",
+      "painful",
+      "dizzy"
+     ],
+     "answers": [
+      "painful"
+     ],
+     "id": "V7",
+     "points": 1,
+     "show": "painful"
+    },
+    {
+     "type": "gap",
+     "prompt": "The nurse asked, “Can you describe your ____? Where does it hurt?”",
+     "answers": [
+      "symptoms",
+      "symptom"
+     ],
+     "id": "V8",
+     "points": 1,
+     "show": "symptoms"
+    },
+    {
+     "type": "mcq",
+     "prompt": "I've had this cold ____ Monday.",
+     "options": [
+      "since",
+      "ago",
+      "for"
+     ],
+     "answers": [
+      "since"
+     ],
+     "id": "V9",
+     "points": 1,
+     "show": "since"
+    },
+    {
+     "type": "mcq",
+     "prompt": "The pain started two hours ____.",
+     "options": [
+      "since",
+      "for",
+      "ago"
+     ],
+     "answers": [
+      "ago"
+     ],
+     "id": "V10",
+     "points": 1,
+     "show": "ago"
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "title": "Part 2 · Reading — Minh's busy week",
+   "sub": "Đọc đoạn văn rồi trả lời câu hỏi.",
+   "passage": "Minh is a taxi driver in Da Nang. Last week, he worked every day from early morning until late at night. On Thursday, he felt exhausted, but he didn't stop.\n\nOn Friday morning, Minh woke up with a terrible headache. At first, he thought it was because he was tired. But by lunchtime, he had a sore throat too, and he felt very hot. His wife checked his temperature. It was 38.5°C. \"You've got a fever,\" she said. \"You can't drive today.\"\n\nMinh stayed at home on Saturday and Sunday. He drank lots of warm water and slept a lot. On Monday, the fever was gone, but he developed a cough. It got worse at night, especially when he lay down.\n\nOn Tuesday, he went to the clinic. The doctor asked him to describe his symptoms. \"I've had a cough since Monday,\" Minh said. \"And I've felt tired for about a week.\" The doctor listened to his chest and said it wasn't serious. \"But you work too much,\" she said. \"Your body needs a break.\"",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "What is Minh's job?",
+     "options": [
+      "a doctor",
+      "a taxi driver",
+      "a teacher"
+     ],
+     "answers": [
+      "a taxi driver"
+     ],
+     "id": "R1",
+     "points": 1,
+     "show": "a taxi driver"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How did Minh feel on Thursday?",
+     "options": [
+      "great",
+      "dizzy",
+      "exhausted"
+     ],
+     "answers": [
+      "exhausted"
+     ],
+     "id": "R2",
+     "points": 1,
+     "show": "exhausted"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What was his first symptom on Friday?",
+     "options": [
+      "a sore throat",
+      "a cough",
+      "a headache"
+     ],
+     "answers": [
+      "a headache"
+     ],
+     "id": "R3",
+     "points": 1,
+     "show": "a headache"
+    },
+    {
+     "type": "gap",
+     "prompt": "His temperature was ____ °C.",
+     "answers": [
+      "38.5",
+      "38,5"
+     ],
+     "id": "R4",
+     "points": 1,
+     "show": "38.5"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Minh went to work on Saturday.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "False"
+     ],
+     "id": "R5",
+     "points": 1,
+     "show": "False"
+    },
+    {
+     "type": "mcq",
+     "prompt": "When did his cough get worse?",
+     "options": [
+      "at night",
+      "in the morning",
+      "after meals"
+     ],
+     "answers": [
+      "at night"
+     ],
+     "id": "R6",
+     "points": 1,
+     "show": "at night"
+    },
+    {
+     "type": "mcq",
+     "prompt": "The doctor said his problem was serious.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "False"
+     ],
+     "id": "R7",
+     "points": 1,
+     "show": "False"
+    }
+   ]
+  },
+  {
+   "id": "L1",
+   "title": "Part 3 · Listening — Where were you today?",
+   "sub": "Nghe và trả lời. Script hiện ra sau khi nộp bài.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "Why wasn't Duc at work?",
+     "options": [
+      "He has a stomach ache.",
+      "He has a headache.",
+      "He has a sore throat."
+     ],
+     "answers": [
+      "He has a stomach ache."
+     ],
+     "id": "L11",
+     "points": 1,
+     "show": "He has a stomach ache."
+    },
+    {
+     "type": "mcq",
+     "prompt": "When did the problem start?",
+     "options": [
+      "this morning",
+      "last night",
+      "yesterday afternoon"
+     ],
+     "answers": [
+      "last night"
+     ],
+     "id": "L12",
+     "points": 1,
+     "show": "last night"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What did Duc eat?",
+     "options": [
+      "noodles",
+      "seafood",
+      "chicken"
+     ],
+     "answers": [
+      "seafood"
+     ],
+     "id": "L13",
+     "points": 1,
+     "show": "seafood"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What other symptom does he have?",
+     "options": [
+      "He feels dizzy.",
+      "He has a backache.",
+      "He has a cough."
+     ],
+     "answers": [
+      "He feels dizzy."
+     ],
+     "id": "L14",
+     "points": 1,
+     "show": "He feels dizzy."
+    },
+    {
+     "type": "mcq",
+     "prompt": "Has he got a fever?",
+     "options": [
+      "Yes, a high fever.",
+      "He doesn’t know.",
+      "No, he hasn’t."
+     ],
+     "answers": [
+      "No, he hasn’t."
+     ],
+     "id": "L15",
+     "points": 1,
+     "show": "No, he hasn’t."
+    },
+    {
+     "type": "mcq",
+     "prompt": "Why does he feel exhausted?",
+     "options": [
+      "He worked very late.",
+      "He didn't sleep at all.",
+      "He went to the gym."
+     ],
+     "answers": [
+      "He didn't sleep at all."
+     ],
+     "id": "L16",
+     "points": 1,
+     "show": "He didn't sleep at all."
+    },
+    {
+     "type": "mcq",
+     "prompt": "What makes the problem worse?",
+     "options": [
+      "eating",
+      "talking",
+      "walking"
+     ],
+     "answers": [
+      "eating"
+     ],
+     "id": "L17",
+     "points": 1,
+     "show": "eating"
+    },
+    {
+     "type": "gap",
+     "prompt": "He is going to the clinic at ____.",
+     "answers": [
+      "four",
+      "4",
+      "4pm",
+      "4 pm",
+      "four o'clock",
+      "4:00",
+      "4.00"
+     ],
+     "id": "L18",
+     "points": 1,
+     "show": "four"
+    }
+   ],
+   "audioLabel": "Two colleagues on the phone",
+   "audioHint": "Nghe 2 lần rồi trả lời.",
+   "audio": "homework/audio/S16/S16_H5_listen1.mp3",
+   "script": [
+    [
+     "Lan",
+     "Hi Duc. It's Lan. We missed you at work today. Are you OK?"
+    ],
+    [
+     "Duc",
+     "Not really. I've got a terrible stomach ache."
+    ],
+    [
+     "Lan",
+     "Oh no. When did it start?"
+    ],
+    [
+     "Duc",
+     "It started last night, about two hours after dinner."
+    ],
+    [
+     "Lan",
+     "What did you eat?"
+    ],
+    [
+     "Duc",
+     "Some seafood at a new restaurant. And now I feel dizzy too."
+    ],
+    [
+     "Lan",
+     "Have you got a fever?"
+    ],
+    [
+     "Duc",
+     "No, I haven't. But I feel exhausted. I didn't sleep at all."
+    ],
+    [
+     "Lan",
+     "Does anything make it worse?"
+    ],
+    [
+     "Duc",
+     "Yes. It gets worse when I eat, so I'm only drinking water. I'm going to the clinic at four."
+    ],
+    [
+     "Lan",
+     "Good idea. Get well soon!"
+    ]
+   ]
+  },
+  {
+   "id": "S",
+   "title": "Part 4 · Speaking — Shadowing",
+   "sub": "Nghe mẫu → đọc theo → ghi âm. Máy chấm điểm trên thang 10 và tô màu từng từ.",
+   "items": [
+    {
+     "id": "S1",
+     "type": "shadow",
+     "points": 10,
+     "prompt": "Describe a health problem",
+     "audio": "homework/audio/S16/S16_H5_shadow_full.mp3",
+     "sentences": [
+      {
+       "text": "I've got a headache and a sore throat.",
+       "audio": "homework/audio/S16/S16_H5_shadow_01.mp3"
+      },
+      {
+       "text": "I've been feeling exhausted since Friday.",
+       "audio": "homework/audio/S16/S16_H5_shadow_02.mp3"
+      },
+      {
+       "text": "The cough started four days ago.",
+       "audio": "homework/audio/S16/S16_H5_shadow_03.mp3"
+      },
+      {
+       "text": "It gets worse when I walk to work.",
+       "audio": "homework/audio/S16/S16_H5_shadow_04.mp3"
+      },
+      {
+       "text": "At first, it wasn't bad, but now it's terrible.",
+       "audio": "homework/audio/S16/S16_H5_shadow_05.mp3"
+      },
+      {
+       "text": "I've had a fever for two days.",
+       "audio": "homework/audio/S16/S16_H5_shadow_06.mp3"
+      }
+     ],
+     "dur": 17.4,
+     "free": []
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "title": "Part 5 · Translation (Việt → Anh)",
+   "sub": "Viết lại câu bằng cấu trúc đã học. Đúng hoàn toàn: 2 điểm · sai 1 từ: 1 điểm.",
+   "items": [
+    {
+     "id": "T1",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Con gái tôi bị đau họng.",
+     "answers": [
+      "My daughter has got a sore throat.",
+      "My daughter's got a sore throat.",
+      "My daughter has a sore throat."
+     ],
+     "show": "My daughter has got a sore throat.",
+     "hint": "… has got …"
+    },
+    {
+     "id": "T2",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Dạo này tôi thấy kiệt sức.",
+     "answers": [
+      "I've been feeling exhausted.",
+      "I have been feeling exhausted.",
+      "Recently, I've been feeling exhausted.",
+      "I've been feeling exhausted recently.",
+      "I've been feeling exhausted lately.",
+      "Lately, I've been feeling exhausted.",
+      "I have been feeling exhausted recently.",
+      "I have been feeling exhausted lately."
+     ],
+     "show": "I've been feeling exhausted.",
+     "hint": "I've been feeling …"
+    },
+    {
+     "id": "T3",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Cơn đau lưng bắt đầu cách đây một tuần.",
+     "answers": [
+      "The backache started a week ago.",
+      "My backache started a week ago.",
+      "The back pain started a week ago.",
+      "My back pain started a week ago.",
+      "The backache started one week ago.",
+      "My backache started one week ago.",
+      "The back pain started one week ago.",
+      "My back pain started one week ago."
+     ],
+     "show": "The backache started a week ago.",
+     "hint": "It started … ago."
+    },
+    {
+     "id": "T4",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Tôi bị sốt từ thứ Bảy.",
+     "answers": [
+      "I've had a fever since Saturday.",
+      "I have had a fever since Saturday."
+     ],
+     "show": "I've had a fever since Saturday.",
+     "hint": "I've had … since …"
+    },
+    {
+     "id": "T5",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Cơn đau đầu nặng hơn khi tôi đọc sách.",
+     "answers": [
+      "My headache gets worse when I read.",
+      "The headache gets worse when I read.",
+      "My headache gets worse when I read books.",
+      "The headache gets worse when I read books.",
+      "My headache gets worse when I read a book.",
+      "The headache gets worse when I read a book."
+     ],
+     "show": "My headache gets worse when I read.",
+     "hint": "It gets worse when …"
+    }
+   ]
+  }
+ ]
+}

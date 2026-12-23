@@ -83,7 +83,7 @@ def listen_slides(slide, head, L, art, sid):
         bub = ''.join(lines)
     gl = ''.join(f'<span><b>{e(a)}</b> {e(b)}</span>' for a, b in L.get('gloss', []))
 
-    return [slide(f'Listening: {L["slide"]}', head('Listening', 'c-listen', f'{e(L["slide"])} — <em>a real conversation</em>') + f'''  <div class="ls">
+    return [slide(f'Listening: {L["slide"]}', head('Listening', 'c-listen', f'{e(L["slide"])} — <em>{e(L.get("tag", "a real conversation"))}</em>') + f'''  <div class="ls">
     <aside class="ls-side">
       <div class="ls-art">{art}</div>
       <div class="card ls-player"><div class="ls-pt">🎧 {e(L['title'])}</div><div class="ls-pb">{_players(L)}</div>

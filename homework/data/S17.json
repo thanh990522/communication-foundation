@@ -1,0 +1,581 @@
+{
+ "session": "S17",
+ "title": "Advice, Rules & Obligation",
+ "kind": "5-part",
+ "pass": 80,
+ "autoMax": 45,
+ "sections": [
+  {
+   "id": "V",
+   "title": "Part 1 · Vocabulary test",
+   "sub": "Chọn hoặc điền từ / cụm từ đã học.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "You look very tired. You need to get enough ____ tonight.",
+     "options": [
+      "habit",
+      "treatment",
+      "rest"
+     ],
+     "answers": [
+      "rest"
+     ],
+     "id": "V1",
+     "points": 1,
+     "show": "rest"
+    },
+    {
+     "type": "mcq",
+     "prompt": "My knee hurts, so the doctor told me to ____ running for a month.",
+     "options": [
+      "receive",
+      "avoid",
+      "recover"
+     ],
+     "answers": [
+      "avoid"
+     ],
+     "id": "V2",
+     "points": 1,
+     "show": "avoid"
+    },
+    {
+     "type": "mcq",
+     "prompt": "After the accident, she received ____ at the city hospital for two weeks.",
+     "options": [
+      "appointment",
+      "prescription",
+      "treatment"
+     ],
+     "answers": [
+      "treatment"
+     ],
+     "id": "V3",
+     "points": 1,
+     "show": "treatment"
+    },
+    {
+     "type": "gap",
+     "prompt": "The doctor wrote a ____ for some medicine, and I took it to the pharmacy.",
+     "answers": [
+      "prescription"
+     ],
+     "id": "V4",
+     "points": 1,
+     "show": "prescription"
+    },
+    {
+     "type": "mcq",
+     "prompt": "An operation isn't medically ____. You just need some rest.",
+     "options": [
+      "necessary",
+      "tired",
+      "healthy"
+     ],
+     "answers": [
+      "necessary"
+     ],
+     "id": "V5",
+     "points": 1,
+     "show": "necessary"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Drinking a glass of water every morning is a good ____.",
+     "options": [
+      "habit",
+      "rest",
+      "treatment"
+     ],
+     "answers": [
+      "habit"
+     ],
+     "id": "V6",
+     "points": 1,
+     "show": "habit"
+    },
+    {
+     "type": "gap",
+     "prompt": "I called the dentist to make an ____ for next Monday.",
+     "answers": [
+      "appointment"
+     ],
+     "id": "V7",
+     "points": 1,
+     "show": "appointment"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Don't worry. You are young and strong, so you will ____ quickly.",
+     "options": [
+      "avoid",
+      "receive",
+      "recover"
+     ],
+     "answers": [
+      "recover"
+     ],
+     "id": "V8",
+     "points": 1,
+     "show": "recover"
+    },
+    {
+     "type": "mcq",
+     "prompt": "The concert is free, so you ____ pay.",
+     "options": [
+      "mustn't",
+      "don't have to",
+      "should"
+     ],
+     "answers": [
+      "don't have to"
+     ],
+     "id": "V9",
+     "points": 1,
+     "show": "don't have to"
+    },
+    {
+     "type": "mcq",
+     "prompt": "You ____ use your phone while you are driving. It's dangerous.",
+     "options": [
+      "mustn't",
+      "don't have to",
+      "should"
+     ],
+     "answers": [
+      "mustn't"
+     ],
+     "id": "V10",
+     "points": 1,
+     "show": "mustn't"
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "title": "Part 2 · Reading — Ask Dr Hoa",
+   "sub": "Đọc đoạn văn rồi trả lời câu hỏi.",
+   "passage": "Dear Dr Hoa,\nI'm 35, and I work in an office. I sit at my computer for ten hours a day, and I often eat lunch at my desk. Recently, my back has hurt a lot, and I feel exhausted every evening. I don't have time for the gym. What should I do? — Tuan\n\nDear Tuan,\nThank you for your letter. First, you should probably make an appointment with your doctor, because back pain can have many causes.\n\nHowever, I think your job is the main problem. You mustn't sit for ten hours without a break. Stand up and walk around every hour. In addition, you shouldn't eat lunch at your desk. Go outside — a short walk after lunch is a healthy habit.\n\nYou don't have to go to the gym. If I were you, I'd walk or cycle to work two or three times a week. And get enough rest: go to bed before 11 p.m.\n\nUnless your back gets better in two weeks, you should see a specialist. I hope you recover quickly!\nDr Hoa",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "How long does Tuan sit at his computer every day?",
+     "options": [
+      "ten hours",
+      "twelve hours",
+      "eight hours"
+     ],
+     "answers": [
+      "ten hours"
+     ],
+     "id": "R1",
+     "points": 1,
+     "show": "ten hours"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Where does Tuan often eat lunch?",
+     "options": [
+      "at his desk",
+      "in a restaurant",
+      "at home"
+     ],
+     "answers": [
+      "at his desk"
+     ],
+     "id": "R2",
+     "points": 1,
+     "show": "at his desk"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What is Dr Hoa's first piece of advice?",
+     "options": [
+      "to go to the gym",
+      "to make an appointment with his doctor",
+      "to change his job"
+     ],
+     "answers": [
+      "to make an appointment with his doctor"
+     ],
+     "id": "R3",
+     "points": 1,
+     "show": "to make an appointment with his doctor"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Dr Hoa says Tuan has to go to the gym.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "False"
+     ],
+     "id": "R4",
+     "points": 1,
+     "show": "False"
+    },
+    {
+     "type": "gap",
+     "prompt": "Tuan should stand up and walk around every ____.",
+     "answers": [
+      "hour"
+     ],
+     "id": "R5",
+     "points": 1,
+     "show": "hour"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How does Dr Hoa suggest Tuan gets to work?",
+     "options": [
+      "by taxi",
+      "by walking or cycling",
+      "by car"
+     ],
+     "answers": [
+      "by walking or cycling"
+     ],
+     "id": "R6",
+     "points": 1,
+     "show": "by walking or cycling"
+    },
+    {
+     "type": "mcq",
+     "prompt": "When should Tuan see a specialist?",
+     "options": [
+      "after his next gym class",
+      "tomorrow morning",
+      "if his back isn't better in two weeks"
+     ],
+     "answers": [
+      "if his back isn't better in two weeks"
+     ],
+     "id": "R7",
+     "points": 1,
+     "show": "if his back isn't better in two weeks"
+    }
+   ]
+  },
+  {
+   "id": "L1",
+   "title": "Part 3 · Listening — After the operation",
+   "sub": "Nghe và trả lời. Script hiện ra sau khi nộp bài.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "How long are the rules for?",
+     "options": [
+      "two weeks",
+      "one month",
+      "one week"
+     ],
+     "answers": [
+      "two weeks"
+     ],
+     "id": "L11",
+     "points": 1,
+     "show": "two weeks"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Why mustn't Phong swim?",
+     "options": [
+      "He is too tired.",
+      "The water is too cold.",
+      "He has to keep the dressing dry."
+     ],
+     "answers": [
+      "He has to keep the dressing dry."
+     ],
+     "id": "L12",
+     "points": 1,
+     "show": "He has to keep the dressing dry."
+    },
+    {
+     "type": "mcq",
+     "prompt": "What should he use in the shower?",
+     "options": [
+      "a towel",
+      "gloves",
+      "a plastic bag"
+     ],
+     "answers": [
+      "a plastic bag"
+     ],
+     "id": "L13",
+     "points": 1,
+     "show": "a plastic bag"
+    },
+    {
+     "type": "mcq",
+     "prompt": "When does he have to come back?",
+     "options": [
+      "next Friday",
+      "next Monday",
+      "tomorrow"
+     ],
+     "answers": [
+      "next Friday"
+     ],
+     "id": "L14",
+     "points": 1,
+     "show": "next Friday"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Where does Phong work?",
+     "options": [
+      "in an office",
+      "in a café",
+      "in a hospital"
+     ],
+     "answers": [
+      "in a café"
+     ],
+     "id": "L15",
+     "points": 1,
+     "show": "in a café"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What shouldn't he do at work?",
+     "options": [
+      "talk to customers",
+      "work late",
+      "carry heavy things"
+     ],
+     "answers": [
+      "carry heavy things"
+     ],
+     "id": "L16",
+     "points": 1,
+     "show": "carry heavy things"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What does the nurse suggest instead of driving?",
+     "options": [
+      "taking the bus",
+      "cycling",
+      "walking"
+     ],
+     "answers": [
+      "taking the bus"
+     ],
+     "id": "L17",
+     "points": 1,
+     "show": "taking the bus"
+    },
+    {
+     "type": "mcq",
+     "prompt": "When doesn't he have to take the tablets?",
+     "options": [
+      "after dinner",
+      "when there's no pain",
+      "before work"
+     ],
+     "answers": [
+      "when there's no pain"
+     ],
+     "id": "L18",
+     "points": 1,
+     "show": "when there's no pain"
+    }
+   ],
+   "audioLabel": "A nurse and a patient",
+   "audioHint": "Nghe 2 lần rồi trả lời.",
+   "audio": "homework/audio/S17/S17_H5_listen1.mp3",
+   "script": [
+    [
+     "Nurse",
+     "OK, Phong. The operation on your hand went well. Now, there are some rules for the next two weeks."
+    ],
+    [
+     "Phong",
+     "OK. What do I have to do?"
+    ],
+    [
+     "Nurse",
+     "You have to keep the dressing dry, so you mustn't swim."
+    ],
+    [
+     "Phong",
+     "Can I have a shower?"
+    ],
+    [
+     "Nurse",
+     "Yes, but cover your hand with a plastic bag."
+    ],
+    [
+     "Phong",
+     "Do I have to come back to the hospital?"
+    ],
+    [
+     "Nurse",
+     "Yes, you have to come back next Friday. We need to check it."
+    ],
+    [
+     "Phong",
+     "Next Friday. OK. What about work? I work in a café."
+    ],
+    [
+     "Nurse",
+     "You don't have to stay at home, but you shouldn't carry heavy things."
+    ],
+    [
+     "Phong",
+     "Can I drive?"
+    ],
+    [
+     "Nurse",
+     "Not this week. If I were you, I'd take the bus."
+    ],
+    [
+     "Phong",
+     "And these tablets?"
+    ],
+    [
+     "Nurse",
+     "They're painkillers. You don't have to take them if there's no pain."
+    ],
+    [
+     "Phong",
+     "Great. Thanks for your help."
+    ]
+   ]
+  },
+  {
+   "id": "S",
+   "title": "Part 4 · Speaking — Shadowing",
+   "sub": "Nghe mẫu → đọc theo → ghi âm. Máy chấm điểm trên thang 10 và tô màu từng từ.",
+   "items": [
+    {
+     "id": "S1",
+     "type": "shadow",
+     "points": 10,
+     "prompt": "Give advice and rules",
+     "audio": "homework/audio/S17/S17_H5_shadow_full.mp3",
+     "sentences": [
+      {
+       "text": "You should probably get some rest.",
+       "audio": "homework/audio/S17/S17_H5_shadow_01.mp3"
+      },
+      {
+       "text": "You mustn't play football this week.",
+       "audio": "homework/audio/S17/S17_H5_shadow_02.mp3"
+      },
+      {
+       "text": "You don't have to come back next week.",
+       "audio": "homework/audio/S17/S17_H5_shadow_03.mp3"
+      },
+      {
+       "text": "If I were you, I'd see a doctor.",
+       "audio": "homework/audio/S17/S17_H5_shadow_04.mp3"
+      },
+      {
+       "text": "I have to take my medicine after lunch.",
+       "audio": "homework/audio/S17/S17_H5_shadow_05.mp3"
+      },
+      {
+       "text": "However, you don't have to stay in bed.",
+       "audio": "homework/audio/S17/S17_H5_shadow_06.mp3"
+      }
+     ],
+     "dur": 16.1,
+     "free": []
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "title": "Part 5 · Translation (Việt → Anh)",
+   "sub": "Viết lại câu bằng cấu trúc đã học. Đúng hoàn toàn: 2 điểm · sai 1 từ: 1 điểm.",
+   "items": [
+    {
+     "id": "T1",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Có lẽ bạn nên đi ngủ sớm hơn.",
+     "answers": [
+      "You should probably go to bed earlier.",
+      "You should probably sleep earlier.",
+      "Maybe you should go to bed earlier.",
+      "Perhaps you should go to bed earlier.",
+      "You should probably go to sleep earlier."
+     ],
+     "show": "You should probably go to bed earlier.",
+     "hint": "You should probably …"
+    },
+    {
+     "id": "T2",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Bạn không được hút thuốc ở đây.",
+     "answers": [
+      "You mustn't smoke here.",
+      "You must not smoke here.",
+      "You can't smoke here.",
+      "You cannot smoke here."
+     ],
+     "show": "You mustn't smoke here.",
+     "hint": "You mustn't …"
+    },
+    {
+     "id": "T3",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Bạn không cần phải mang theo đồ ăn.",
+     "answers": [
+      "You don't have to bring food.",
+      "You don't have to bring any food.",
+      "You do not have to bring food.",
+      "You do not have to bring any food.",
+      "You don't need to bring food.",
+      "You don't need to bring any food."
+     ],
+     "show": "You don't have to bring food.",
+     "hint": "You don't have to …"
+    },
+    {
+     "id": "T4",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Nếu tôi là bạn, tôi sẽ gọi cho bác sĩ.",
+     "answers": [
+      "If I were you, I'd call the doctor.",
+      "If I were you, I would call the doctor.",
+      "If I were you, I'd call a doctor.",
+      "If I were you, I would call a doctor.",
+      "If I were you, I'd phone the doctor.",
+      "If I were you, I would phone the doctor.",
+      "If I were you, I'd call your doctor.",
+      "If I were you, I would call your doctor."
+     ],
+     "show": "If I were you, I'd call the doctor.",
+     "hint": "If I were you, I'd …"
+    },
+    {
+     "id": "T5",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Anh ấy phải uống thuốc hai lần một ngày.",
+     "answers": [
+      "He has to take his medicine twice a day.",
+      "He has to take medicine twice a day.",
+      "He has to take the medicine twice a day.",
+      "He must take his medicine twice a day.",
+      "He must take medicine twice a day.",
+      "He must take the medicine twice a day.",
+      "He has to take his medicine two times a day.",
+      "He has to take medicine two times a day."
+     ],
+     "show": "He has to take his medicine twice a day.",
+     "hint": "He has to …"
+    }
+   ]
+  }
+ ]
+}

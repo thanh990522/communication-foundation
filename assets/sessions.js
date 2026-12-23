@@ -182,21 +182,33 @@ window.SESSIONS = [
   "week": 6,
   "title": "Symptoms & Describing Health Problems",
   "goal": "Mô tả triệu chứng, mức độ, thời gian và ảnh hưởng đến sinh hoạt.",
-  "status": "soon"
+  "status": "closed",
+  "url": "lessons/S16/",
+  "zip": "lessons/S16/S16_Audio_MP3.zip",
+  "offline": "lessons/S16/S16_offline.html",
+  "hw": "homework/?s=S16"
  },
  {
   "id": "S17",
   "week": 6,
   "title": "Advice, Rules & Obligation",
   "goal": "Đưa lời khuyên và phân biệt điều bắt buộc, bị cấm hoặc không cần thiết.",
-  "status": "soon"
+  "status": "closed",
+  "url": "lessons/S17/",
+  "zip": "lessons/S17/S17_Audio_MP3.zip",
+  "offline": "lessons/S17/S17_offline.html",
+  "hw": "homework/?s=S17"
  },
  {
   "id": "S18",
   "week": 6,
   "title": "At the Clinic & Pharmacy",
   "goal": "Đặt lịch, hiểu hướng dẫn dùng thuốc và hỏi lại thông tin quan trọng.",
-  "status": "soon"
+  "status": "closed",
+  "url": "lessons/S18/",
+  "zip": "lessons/S18/S18_Audio_MP3.zip",
+  "offline": "lessons/S18/S18_offline.html",
+  "hw": "homework/?s=S18"
  },
  {
   "id": "S19",
