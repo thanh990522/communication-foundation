@@ -536,3 +536,63 @@ G['S18'] = [dict(
         ("___ drive after you take this medicine.", ["Don't", 'Not'], "Don't"),
         ('Take it ___ five days, then stop.', ['for', 'since'], 'for'),
     ]))]
+
+G['S34'] = [dict(
+    before="Structure 1: I'd like to tell you about…",
+    title='Telling a story · <em>past simple &amp; past continuous</em> · <em>signposts</em>', short='narrative tenses · signposting',
+    vi='Ôn thì kể chuyện: quá khứ đơn (sự kiện chính) · quá khứ tiếp diễn (bối cảnh) · từ dẫn dắt giúp người nghe theo kịp',
+    boxes=[
+        dict(tag='📖 Past simple — the main events', vi='Các sự kiện chính, xảy ra nối tiếp nhau và đã kết thúc',
+             f=[[('I / She / We', 's'), ('moved / found', 'v'), ('…', 'p')], [('I', 's'), ("didn't", 'a'), ('know', 'v'), ('…', 'n')]],
+             ex=['I *moved* to Da Nang in 2019.', "We *didn't know* anyone there."]),
+        dict(tag='⏳ Past continuous — the background', vi='Bối cảnh: việc đang diễn ra thì một sự kiện khác xảy ra (when / while)',
+             f=[[('I', 's'), ('was', 'a'), ('waiting', 'v'), ('for the bus', 'n')], [('when', 'k'), ('my phone', 's'), ('rang', 'v')]],
+             ex=['It *was raining* when we left the hotel.', '*While* I *was cooking*, the lights went out.']),
+        dict(tag='🧭 Signposts — guide your audience', vi='Từ dẫn dắt: mở đầu → trình tự → bước ngoặt → kết quả → kết luận',
+             f=[[('At first', 'k'), (',', 'p'), ('Then', 'k'), ('…', 'p')], [('The turning point came when', 'k'), ('…', 'n')],
+                [('As a result', 'k'), (',', 'p'), ('To sum up', 'k'), (',', 'p')]],
+             ex=['*At first,* I hated it.', '*As a result,* I changed my job.']),
+    ],
+    notes=['❌ The turning point was came when…  ✅ The turning point <b>came</b> when… · ❌ I was move  ✅ I <b>moved</b> / I <b>was moving</b>',
+           '💡 Main event → past simple (<b>rang</b>) · background → past continuous (<b>was cooking</b>) · I was cooking <b>when</b> the phone rang.'],
+    practice=dict(type='choose', title='Choose the correct form or signpost', items=[
+        ('I ___ to Hanoi in 2020, and I still live there.', ['moved', 'was moving'], 'moved'),
+        ('We were walking home when it ___ to rain.', ['started', 'was starting'], 'started'),
+        ('While she ___ dinner, the lights went out.', ['was cooking', 'cooked'], 'was cooking'),
+        ("I ___ anyone at the party, so I felt shy.", ["didn't know", "wasn't know"], "didn't know"),
+        ("___, I didn't like my new school. But then everything changed.", ['At first', 'To sum up'], 'At first'),
+        ('I practised every day. ___, I won the competition.', ['As a result', 'At first'], 'As a result'),
+        ('The turning point ___ when I met my teacher.', ['came', 'was came'], 'came'),
+        ('___, it was the best year of my life. Thank you for listening.', ['To sum up', 'Then'], 'To sum up'),
+    ]))]
+
+G['S35'] = [dict(
+    before='Structure 1: Let me make sure I understand.',
+    title='Keeping it going · <em>checking questions</em> · <em>suggestions</em> · <em>if</em>', short='checking · suggesting · if · linkers',
+    vi='Ngữ pháp A2 tổng hợp cho giao tiếp: hỏi lại để kiểm tra · gợi ý phương án khác · if + hiện tại → will / can để đưa ra giải pháp · từ nối',
+    boxes=[
+        dict(tag='❓ Checking questions', vi='Hỏi lại cho chắc: did you say…? · do you mean…? · so…?',
+             f=[[('Sorry,', 'k'), ('did', 'a'), ('you', 's'), ('say', 'v'), ('fifteen', 'n'), ('?', 'p')], [('Do', 'a'), ('you', 's'), ('mean', 'v'), ('the red one', 'n'), ('?', 'p')],
+                [('So', 'k'), ('you', 's'), ('want', 'v'), ('a refund', 'n'), ('?', 'p')]],
+             ex=['Sorry, *did* you *say* Tuesday or Thursday?', '*Do* you *mean* the train or the bus?']),
+        dict(tag='💡 Suggesting an alternative', vi='Gợi ý phương án khác: How about + V-ing? · Why don’t we + V? · We could + V',
+             f=[[('How about', 'k'), ('changing', 'v'), ('the date', 'n'), ('?', 'p')], [('Why don’t we', 'k'), ('meet', 'v'), ('at six', 'n'), ('?', 'p')],
+                [('We', 's'), ('could', 'a'), ('try', 'v'), ('another shop', 'n')]],
+             ex=['*How about taking* a taxi?', '*Why don’t we meet* on Friday instead?']),
+        dict(tag='🔀 If … · linkers', vi='Đưa ra giải pháp: if + hiện tại → will / can · từ nối: first → in other words → however → finally',
+             f=[[('If', 'k'), ('you', 's'), ('send', 'v'), ('a photo', 'n'), (',', 'p'), ('I', 's'), ('’ll', 'a'), ('check', 'v'), ('it', 'n')],
+                [('First', 'k'), (',', 'p'), ('In other words', 'k'), (',', 'p'), ('However', 'k'), (',', 'p'), ('Finally', 'k'), (',', 'p')]],
+             ex=['*If* the room *is* still noisy, we *can move* you.', 'The bus is full. *In other words,* we have to wait.']),
+    ],
+    notes=['❌ How about change the date?  ✅ How about <b>changing</b> the date? · ❌ If you will call me…  ✅ If you <b>call</b> me, I’ll answer.',
+           '💡 <b>However</b> = but (new sentence) · <b>In other words</b> = say it again in a simpler way · <b>First … Finally</b> = put your steps in order'],
+    practice=dict(type='choose', title='Choose the correct form or linker', items=[
+        ('Sorry, ___ you just say fifteen or fifty?', ['did', 'do'], 'did'),
+        ('___ you mean the black bag or the blue one?', ['Do', 'Are'], 'Do'),
+        ('How about ___ a different colour?', ['trying', 'try'], 'trying'),
+        ('Why don’t we ___ the meeting to Friday?', ['move', 'moving'], 'move'),
+        ('If you ___ me your email, I’ll send you the details.', ['give', 'will give'], 'give'),
+        ('If they don’t have your size, they ___ order it for you.', ['can', 'are'], 'can'),
+        ('The phone is new. ___, it doesn’t charge.', ['However', 'In other words'], 'However'),
+        ('The flight is full. ___, there are no seats left.', ['In other words', 'However'], 'In other words'),
+    ]))]

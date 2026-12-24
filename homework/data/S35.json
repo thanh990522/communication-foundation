@@ -1,0 +1,581 @@
+{
+ "session": "S35",
+ "title": "Integrated Real-life Rotation",
+ "kind": "5-part",
+ "pass": 80,
+ "autoMax": 45,
+ "sections": [
+  {
+   "id": "V",
+   "title": "Part 1 · Vocabulary test",
+   "sub": "Chọn hoặc điền từ / cụm từ đã học.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "Our teacher gave us a new ____ to act out: a customer returns a broken laptop.",
+     "options": [
+      "receipt",
+      "scenario",
+      "solution"
+     ],
+     "answers": [
+      "scenario"
+     ],
+     "id": "V1",
+     "points": 1,
+     "show": "scenario"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Lan wanted a lower price, so she ____ with the seller for ten minutes.",
+     "options": [
+      "negotiated",
+      "apologised",
+      "confirmed"
+     ],
+     "answers": [
+      "negotiated"
+     ],
+     "id": "V2",
+     "points": 1,
+     "show": "negotiated"
+    },
+    {
+     "type": "mcq",
+     "prompt": "The word “deposit” was new to me, so I asked the landlord to ____ it.",
+     "options": [
+      "clarify",
+      "confirm",
+      "resolve"
+     ],
+     "answers": [
+      "clarify"
+     ],
+     "id": "V3",
+     "points": 1,
+     "show": "clarify"
+    },
+    {
+     "type": "gap",
+     "prompt": "Please ____ your booking: just reply YES to this message.",
+     "answers": [
+      "confirm"
+     ],
+     "id": "V4",
+     "points": 1,
+     "show": "confirm"
+    },
+    {
+     "type": "gap",
+     "prompt": "Minh was late for the meeting, so he ____ to everyone: “I’m so sorry.”",
+     "answers": [
+      "apologised",
+      "apologized"
+     ],
+     "id": "V5",
+     "points": 1,
+     "show": "apologised"
+    },
+    {
+     "type": "mcq",
+     "prompt": "The restaurant was full, so the waiter ____ a café next door.",
+     "options": [
+      "apologised",
+      "responded",
+      "suggested"
+     ],
+     "answers": [
+      "suggested"
+     ],
+     "id": "V6",
+     "points": 1,
+     "show": "suggested"
+    },
+    {
+     "type": "mcq",
+     "prompt": "I sent the hotel three emails, but nobody ____.",
+     "options": [
+      "responded",
+      "clarified",
+      "negotiated"
+     ],
+     "answers": [
+      "responded"
+     ],
+     "id": "V7",
+     "points": 1,
+     "show": "responded"
+    },
+    {
+     "type": "mcq",
+     "prompt": "The technician came to our office and ____ the problem with the printer in ten minutes.",
+     "options": [
+      "suggested",
+      "apologised",
+      "resolved"
+     ],
+     "answers": [
+      "resolved"
+     ],
+     "id": "V8",
+     "points": 1,
+     "show": "resolved"
+    },
+    {
+     "type": "mcq",
+     "prompt": "The jacket is lovely. ____, it’s too expensive for me.",
+     "options": [
+      "First",
+      "In other words",
+      "However"
+     ],
+     "answers": [
+      "However"
+     ],
+     "id": "V9",
+     "points": 1,
+     "show": "However"
+    },
+    {
+     "type": "mcq",
+     "prompt": "The shop is open seven days a week. ____, you can go there any day.",
+     "options": [
+      "However",
+      "In other words",
+      "Finally"
+     ],
+     "answers": [
+      "In other words"
+     ],
+     "id": "V10",
+     "points": 1,
+     "show": "In other words"
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "title": "Part 2 · Reading — A problem at the hotel",
+   "sub": "Đọc đoạn văn rồi trả lời câu hỏi.",
+   "passage": "Last summer, Mai booked a hotel room in Nha Trang for a family holiday — three nights for her, her husband and their two children. When they arrived, the receptionist looked at her computer and said, “I’m sorry, but I can’t find your booking.”\n\nMai was tired after the long journey, but she stayed calm. “Let me make sure I understand,” she said. “So you don’t have a room for us tonight?” Then she showed the receptionist the email from the booking website.\n\nThe receptionist read it carefully. “Ah, I see the problem. The website booked your room for August, not July. I’m really sorry. It wasn’t your mistake.”\n\nThe hotel was almost full, so the receptionist suggested an alternative. “Tonight, we only have a small room with one big bed. For the next two nights, we can give you a family room with a sea view — for the same price. We can also give you free breakfast every morning. Would this solution work for you?”\n\nMai talked to her husband. Then she asked for one more thing: “Could we check out at two o’clock on the last day? Our bus leaves at four.” The receptionist said yes.\n\nAfter the holiday, Mai wrote a review: “There was a problem with our booking, but the staff resolved it quickly and politely. We will come back next year!”",
+   "items": [
+    {
+     "type": "gap",
+     "prompt": "Mai booked the room for ____ nights.",
+     "answers": [
+      "three",
+      "3"
+     ],
+     "id": "R1",
+     "points": 1,
+     "show": "three"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What did Mai show the receptionist?",
+     "options": [
+      "her passport",
+      "an email from the booking website",
+      "a letter from the hotel"
+     ],
+     "answers": [
+      "an email from the booking website"
+     ],
+     "id": "R2",
+     "points": 1,
+     "show": "an email from the booking website"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What was the problem with the booking?",
+     "options": [
+      "It was for only one person.",
+      "It was for the wrong hotel.",
+      "It was for the wrong month."
+     ],
+     "answers": [
+      "It was for the wrong month."
+     ],
+     "id": "R3",
+     "points": 1,
+     "show": "It was for the wrong month."
+    },
+    {
+     "type": "mcq",
+     "prompt": "The problem was Mai’s mistake.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "False"
+     ],
+     "id": "R4",
+     "points": 1,
+     "show": "False"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What did the family get for the next two nights?",
+     "options": [
+      "a family room with a sea view",
+      "a room in another hotel",
+      "a small room with one big bed"
+     ],
+     "answers": [
+      "a family room with a sea view"
+     ],
+     "id": "R5",
+     "points": 1,
+     "show": "a family room with a sea view"
+    },
+    {
+     "type": "mcq",
+     "prompt": "The family got free breakfast.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "True"
+     ],
+     "id": "R6",
+     "points": 1,
+     "show": "True"
+    },
+    {
+     "type": "gap",
+     "prompt": "Mai asked to check out at ____ o’clock on the last day.",
+     "answers": [
+      "two",
+      "2"
+     ],
+     "id": "R7",
+     "points": 1,
+     "show": "two"
+    }
+   ]
+  },
+  {
+   "id": "L1",
+   "title": "Part 3 · Listening — Ordering a cake",
+   "sub": "Nghe và trả lời. Script hiện ra sau khi nộp bài.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "Who is the cake for?",
+     "options": [
+      "her son",
+      "her grandson",
+      "her nephew"
+     ],
+     "answers": [
+      "her son"
+     ],
+     "id": "L11",
+     "points": 1,
+     "show": "her son"
+    },
+    {
+     "type": "gap",
+     "prompt": "The boy is turning ____ on Saturday.",
+     "answers": [
+      "seven",
+      "7"
+     ],
+     "id": "L12",
+     "points": 1,
+     "show": "seven"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Why can’t Hoa get a chocolate cake?",
+     "options": [
+      "It is too expensive.",
+      "The bakery has no chocolate this week.",
+      "It is too small for twenty children."
+     ],
+     "answers": [
+      "The bakery has no chocolate this week."
+     ],
+     "id": "L13",
+     "points": 1,
+     "show": "The bakery has no chocolate this week."
+    },
+    {
+     "type": "gap",
+     "prompt": "Write the name on the cake: ____",
+     "answers": [
+      "Bin",
+      "B-I-N",
+      "BIN"
+     ],
+     "id": "L14",
+     "points": 1,
+     "show": "Bin"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How much is the cake?",
+     "options": [
+      "450,000 dong",
+      "40,000 dong",
+      "400,000 dong"
+     ],
+     "answers": [
+      "400,000 dong"
+     ],
+     "id": "L15",
+     "points": 1,
+     "show": "400,000 dong"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What does “deposit” mean here?",
+     "options": [
+      "You pay half now and half later.",
+      "You pay for the delivery.",
+      "You pay everything on Saturday."
+     ],
+     "answers": [
+      "You pay half now and half later."
+     ],
+     "id": "L16",
+     "points": 1,
+     "show": "You pay half now and half later."
+    },
+    {
+     "type": "mcq",
+     "prompt": "At first, what does the baker think Hoa wants?",
+     "options": [
+      "to cancel the order",
+      "to change the cake",
+      "to change the day"
+     ],
+     "answers": [
+      "to change the day"
+     ],
+     "id": "L17",
+     "points": 1,
+     "show": "to change the day"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How can Hoa get free delivery?",
+     "options": [
+      "She pays in cash.",
+      "She orders two cakes.",
+      "She pays the deposit today."
+     ],
+     "answers": [
+      "She pays the deposit today."
+     ],
+     "id": "L18",
+     "points": 1,
+     "show": "She pays the deposit today."
+    }
+   ],
+   "audioLabel": "A baker and a customer on the phone",
+   "audioHint": "Nghe 2 lần rồi trả lời.",
+   "audio": "homework/audio/S35/S35_H5_listen1.mp3",
+   "script": [
+    [
+     "Baker",
+     "Good afternoon, Sweet Corner Bakery. How can I help you?"
+    ],
+    [
+     "Hoa",
+     "Hi. I'd like to order a birthday cake for my son. He's turning seven on Saturday."
+    ],
+    [
+     "Baker",
+     "Lovely! What kind of cake would you like?"
+    ],
+    [
+     "Hoa",
+     "A chocolate cake, please. Big enough for twenty children."
+    ],
+    [
+     "Baker",
+     "I'm really sorry, but we don't have any chocolate this week. How about a strawberry cake instead?"
+    ],
+    [
+     "Hoa",
+     "Hmm… OK, strawberry is fine. Could you write his name on it? It's Bin. B, I, N."
+    ],
+    [
+     "Baker",
+     "Let me make sure I understand. So that's a strawberry cake for twenty children, with “Happy birthday, Bin” on top?"
+    ],
+    [
+     "Hoa",
+     "Yes, exactly. How much is it?"
+    ],
+    [
+     "Baker",
+     "It's four hundred thousand dong. You need to pay a deposit today."
+    ],
+    [
+     "Hoa",
+     "Sorry, what does “deposit” mean?"
+    ],
+    [
+     "Baker",
+     "It's part of the money. In other words, you pay half now and half on Saturday."
+    ],
+    [
+     "Hoa",
+     "I see. And can you bring it to us?"
+    ],
+    [
+     "Baker",
+     "Sorry, do you want to change the day?"
+    ],
+    [
+     "Hoa",
+     "No. What I'm trying to say is, could you bring the cake to our house? I can't come to the shop on Saturday morning."
+    ],
+    [
+     "Baker",
+     "Ah, I see. Delivery is usually fifty thousand. However, if you pay the deposit today, delivery is free. Would this solution work for you?"
+    ],
+    [
+     "Hoa",
+     "Yes, that works for me. I'll come and pay this afternoon."
+    ]
+   ]
+  },
+  {
+   "id": "S",
+   "title": "Part 4 · Speaking — Shadowing",
+   "sub": "Nghe mẫu → đọc theo → ghi âm. Máy chấm điểm trên thang 10 và tô màu từng từ.",
+   "items": [
+    {
+     "id": "S1",
+     "type": "shadow",
+     "points": 10,
+     "prompt": "Repair and resolve",
+     "audio": "homework/audio/S35/S35_H5_shadow_full.mp3",
+     "sentences": [
+      {
+       "text": "Let me make sure I understand. So the train is cancelled?",
+       "audio": "homework/audio/S35/S35_H5_shadow_01.mp3"
+      },
+      {
+       "text": "Sorry, could you say that again, please?",
+       "audio": "homework/audio/S35/S35_H5_shadow_02.mp3"
+      },
+      {
+       "text": "What I'm trying to say is I need a quieter room.",
+       "audio": "homework/audio/S35/S35_H5_shadow_03.mp3"
+      },
+      {
+       "text": "I'm really sorry about the mistake.",
+       "audio": "homework/audio/S35/S35_H5_shadow_04.mp3"
+      },
+      {
+       "text": "We can move you to another table. Would this solution work for you?",
+       "audio": "homework/audio/S35/S35_H5_shadow_05.mp3"
+      },
+      {
+       "text": "Thanks for your patience. Here's your new key card.",
+       "audio": "homework/audio/S35/S35_H5_shadow_06.mp3"
+      }
+     ],
+     "dur": 24.4,
+     "free": []
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "title": "Part 5 · Translation (Việt → Anh)",
+   "sub": "Viết lại câu bằng cấu trúc đã học. Đúng hoàn toàn: 2 điểm · sai 1 từ: 1 điểm.",
+   "items": [
+    {
+     "id": "T1",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Để tôi chắc là mình hiểu đúng. Vậy là chuyến bay bị hoãn?",
+     "answers": [
+      "Let me make sure I understand. So the flight is delayed?",
+      "Let me make sure I understand. So the flight has been delayed?",
+      "Let me make sure I understand. So the flight is postponed?",
+      "Let me make sure I understand. So the flight has been postponed?",
+      "Let me make sure I understand. So my flight is delayed?",
+      "Let me make sure I understand. So my flight has been delayed?",
+      "Let me make sure I understand. So my flight is postponed?",
+      "Let me make sure I understand. So my flight has been postponed?"
+     ],
+     "show": "Let me make sure I understand. So the flight is delayed?",
+     "hint": "Let me make sure I understand. So …?"
+    },
+    {
+     "id": "T2",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Ý tôi muốn nói là cái máy giặt không hoạt động.",
+     "answers": [
+      "What I'm trying to say is the washing machine doesn't work.",
+      "What I'm trying to say is the washing machine isn't working.",
+      "What I'm trying to say is that the washing machine doesn't work.",
+      "What I'm trying to say is that the washing machine isn't working."
+     ],
+     "show": "What I'm trying to say is the washing machine doesn't work.",
+     "hint": "What I'm trying to say is …"
+    },
+    {
+     "id": "T3",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Chúng tôi có thể giao hàng vào thứ Hai. Giải pháp này có ổn với bạn không?",
+     "answers": [
+      "We can deliver on Monday. Would this solution work for you?",
+      "We can deliver it on Monday. Would this solution work for you?",
+      "We can deliver your order on Monday. Would this solution work for you?",
+      "We can deliver the order on Monday. Would this solution work for you?",
+      "We can deliver the goods on Monday. Would this solution work for you?"
+     ],
+     "show": "We can deliver on Monday. Would this solution work for you?",
+     "hint": "Would this solution work for you?"
+    },
+    {
+     "id": "T4",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Cảm ơn bạn đã kiên nhẫn chờ. Bàn của bạn đã sẵn sàng.",
+     "answers": [
+      "Thanks for your patience. Your table is ready.",
+      "Thanks for your patience. Your table is ready now.",
+      "Thank you for your patience. Your table is ready.",
+      "Thank you for your patience. Your table is ready now."
+     ],
+     "show": "Thanks for your patience. Your table is ready.",
+     "hint": "Thanks for your patience. …"
+    },
+    {
+     "id": "T5",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Nếu xe buýt đến muộn, chúng ta có thể đi taxi.",
+     "answers": [
+      "If the bus is late, we can take a taxi.",
+      "If the bus is late, we can get a taxi.",
+      "If the bus is late, we can catch a taxi.",
+      "If the bus is late, we can go by taxi.",
+      "If the bus comes late, we can take a taxi.",
+      "If the bus comes late, we can get a taxi.",
+      "If the bus comes late, we can catch a taxi.",
+      "If the bus comes late, we can go by taxi.",
+      "If the bus arrives late, we can take a taxi.",
+      "If the bus arrives late, we can get a taxi.",
+      "If the bus arrives late, we can catch a taxi.",
+      "If the bus arrives late, we can go by taxi."
+     ],
+     "show": "If the bus is late, we can take a taxi.",
+     "hint": "If + present → can"
+    }
+   ]
+  }
+ ]
+}

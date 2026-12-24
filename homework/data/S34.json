@@ -1,0 +1,582 @@
+{
+ "session": "S34",
+ "title": "Personal Story & Short Presentation",
+ "kind": "5-part",
+ "pass": 80,
+ "autoMax": 45,
+ "sections": [
+  {
+   "id": "V",
+   "title": "Part 1 · Vocabulary test",
+   "sub": "Chọn hoặc điền từ / cụm từ đã học.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "Our teacher always starts with a short ____: “Today, I’d like to tell you about…”",
+     "options": [
+      "introduction",
+      "conclusion",
+      "achievement"
+     ],
+     "answers": [
+      "introduction"
+     ],
+     "id": "V1",
+     "points": 1,
+     "show": "introduction"
+    },
+    {
+     "type": "mcq",
+     "prompt": "In my talk, I want to ____ one special day: the day I met my wife.",
+     "options": [
+      "highlight",
+      "conclude",
+      "engage"
+     ],
+     "answers": [
+      "highlight"
+     ],
+     "id": "V2",
+     "points": 1,
+     "show": "highlight"
+    },
+    {
+     "type": "mcq",
+     "prompt": "When my son was born, everything changed. It was a real ____ for me.",
+     "options": [
+      "audience",
+      "conclusion",
+      "turning point"
+     ],
+     "answers": [
+      "turning point"
+     ],
+     "id": "V3",
+     "points": 1,
+     "show": "turning point"
+    },
+    {
+     "type": "gap",
+     "prompt": "I forgot my passport and missed my flight. I learned a ____: always check your bag the night before.",
+     "answers": [
+      "lesson"
+     ],
+     "id": "V4",
+     "points": 1,
+     "show": "lesson"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Winning the school prize was a proud ____ for my whole family.",
+     "options": [
+      "audience",
+      "introduction",
+      "achievement"
+     ],
+     "answers": [
+      "achievement"
+     ],
+     "id": "V5",
+     "points": 1,
+     "show": "achievement"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Her talk stopped suddenly with no ____. Next time, she should finish with “To sum up, …”.",
+     "options": [
+      "turning point",
+      "conclusion",
+      "introduction"
+     ],
+     "answers": [
+      "conclusion"
+     ],
+     "id": "V6",
+     "points": 1,
+     "show": "conclusion"
+    },
+    {
+     "type": "mcq",
+     "prompt": "The speaker told a funny story at the start to engage the ____.",
+     "options": [
+      "lesson",
+      "message",
+      "audience"
+     ],
+     "answers": [
+      "audience"
+     ],
+     "id": "V7",
+     "points": 1,
+     "show": "audience"
+    },
+    {
+     "type": "gap",
+     "prompt": "The film has a simple ____: always be kind to strangers.",
+     "answers": [
+      "message"
+     ],
+     "id": "V8",
+     "points": 1,
+     "show": "message"
+    },
+    {
+     "type": "mcq",
+     "prompt": "____, I didn’t like my new city, but now I love it.",
+     "options": [
+      "To sum up",
+      "At first",
+      "As a result"
+     ],
+     "answers": [
+      "At first"
+     ],
+     "id": "V9",
+     "points": 1,
+     "show": "At first"
+    },
+    {
+     "type": "mcq",
+     "prompt": "I missed the last bus. ____, I had to walk home.",
+     "options": [
+      "To sum up",
+      "At first",
+      "As a result"
+     ],
+     "answers": [
+      "As a result"
+     ],
+     "id": "V10",
+     "points": 1,
+     "show": "As a result"
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "title": "Part 2 · Reading — A talk at the English club",
+   "sub": "Đọc đoạn văn rồi trả lời câu hỏi.",
+   "passage": "Every month, the English club in our town has a talk night. Last Friday, it was Nam’s turn. Nam is a 45-year-old engineer, and he gave a talk called “The day I lost my voice”.\n\n“I’d like to tell you about a difficult year,” he began. “At first, everything was fine. I was working for a big company, and I often gave presentations to customers.\n\nThen one morning, I woke up and I couldn’t speak. The doctor said I had to rest my voice for two months. I couldn’t talk on the phone or present at work. I felt useless.\n\nThe turning point came when my daughter gave me a small notebook. ‘Write to us, Dad,’ she said. So I did. I wrote notes to my family every day, and I started to listen more carefully to other people.\n\nAs a result, when my voice came back, I was a better speaker — and a much better listener. What I learned was that listening is half of communication. To sum up, it was a hard year, but it changed me.”\n\nThe audience clapped for a long time. After the talk, three people asked Nam to give the same talk at their companies.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "What does Nam do?",
+     "options": [
+      "He is an engineer.",
+      "He is a doctor.",
+      "He is an English teacher."
+     ],
+     "answers": [
+      "He is an engineer."
+     ],
+     "id": "R1",
+     "points": 1,
+     "show": "He is an engineer."
+    },
+    {
+     "type": "gap",
+     "prompt": "The doctor said Nam had to rest his voice for ____ months.",
+     "answers": [
+      "two",
+      "2"
+     ],
+     "id": "R2",
+     "points": 1,
+     "show": "two"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Who gave Nam a notebook?",
+     "options": [
+      "his wife",
+      "his doctor",
+      "his daughter"
+     ],
+     "answers": [
+      "his daughter"
+     ],
+     "id": "R3",
+     "points": 1,
+     "show": "his daughter"
+    },
+    {
+     "type": "mcq",
+     "prompt": "Nam wrote notes to his family every day.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "True"
+     ],
+     "id": "R4",
+     "points": 1,
+     "show": "True"
+    },
+    {
+     "type": "mcq",
+     "prompt": "After the hard year, Nam was a worse speaker.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answers": [
+      "False"
+     ],
+     "id": "R5",
+     "points": 1,
+     "show": "False"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What did Nam learn?",
+     "options": [
+      "Listening is half of communication.",
+      "You should always see a doctor.",
+      "Notes are better than talks."
+     ],
+     "answers": [
+      "Listening is half of communication."
+     ],
+     "id": "R6",
+     "points": 1,
+     "show": "Listening is half of communication."
+    },
+    {
+     "type": "gap",
+     "prompt": "After the talk, ____ people asked Nam to speak at their companies.",
+     "answers": [
+      "three",
+      "3"
+     ],
+     "id": "R7",
+     "points": 1,
+     "show": "three"
+    }
+   ]
+  },
+  {
+   "id": "L1",
+   "title": "Part 3 · Listening — A trip that went wrong",
+   "sub": "Nghe và trả lời. Script hiện ra sau khi nộp bài.",
+   "items": [
+    {
+     "type": "mcq",
+     "prompt": "Where did Thu go on her trip?",
+     "options": [
+      "Da Nang",
+      "Hanoi",
+      "Hue"
+     ],
+     "answers": [
+      "Hanoi"
+     ],
+     "id": "L11",
+     "points": 1,
+     "show": "Hanoi"
+    },
+    {
+     "type": "mcq",
+     "prompt": "How did Thu and her sister travel there?",
+     "options": [
+      "by train",
+      "by bus",
+      "by plane"
+     ],
+     "answers": [
+      "by train"
+     ],
+     "id": "L12",
+     "points": 1,
+     "show": "by train"
+    },
+    {
+     "type": "gap",
+     "prompt": "The journey took about ____ hours.",
+     "answers": [
+      "thirteen",
+      "13"
+     ],
+     "id": "L13",
+     "points": 1,
+     "show": "thirteen"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What did Thu notice in the Old Quarter?",
+     "options": [
+      "Her phone was broken.",
+      "Her sister was lost.",
+      "Her bag was open."
+     ],
+     "answers": [
+      "Her bag was open."
+     ],
+     "id": "L14",
+     "points": 1,
+     "show": "Her bag was open."
+    },
+    {
+     "type": "mcq",
+     "prompt": "What did the woman from the noodle shop do?",
+     "options": [
+      "She gave them food and tea.",
+      "She gave them some money.",
+      "She took them to a hotel."
+     ],
+     "answers": [
+      "She gave them food and tea."
+     ],
+     "id": "L15",
+     "points": 1,
+     "show": "She gave them food and tea."
+    },
+    {
+     "type": "mcq",
+     "prompt": "What was the turning point?",
+     "options": [
+      "Thu found her wallet in the shop.",
+      "Thu’s sister called the bank.",
+      "The woman told them to go to the police station."
+     ],
+     "answers": [
+      "The woman told them to go to the police station."
+     ],
+     "id": "L16",
+     "points": 1,
+     "show": "The woman told them to go to the police station."
+    },
+    {
+     "type": "mcq",
+     "prompt": "When did Thu get a new bank card?",
+     "options": [
+      "the same day",
+      "a week later",
+      "the next day"
+     ],
+     "answers": [
+      "the next day"
+     ],
+     "id": "L17",
+     "points": 1,
+     "show": "the next day"
+    },
+    {
+     "type": "mcq",
+     "prompt": "What did Thu learn?",
+     "options": [
+      "One kind person can change a whole day.",
+      "Never travel without a bank card.",
+      "Always keep your bag closed."
+     ],
+     "answers": [
+      "One kind person can change a whole day."
+     ],
+     "id": "L18",
+     "points": 1,
+     "show": "One kind person can change a whole day."
+    }
+   ],
+   "audioLabel": "A short talk by Thu",
+   "audioHint": "Nghe 2 lần rồi trả lời.",
+   "audio": "homework/audio/S34/S34_H5_listen1.mp3",
+   "script": [
+    [
+     "Thu",
+     "Hello, everyone. Today, I’d like to tell you about a trip that went wrong — my first trip to Hanoi."
+    ],
+    [
+     "Thu",
+     "At first, everything was perfect. My sister and I took the train from Hue, and the journey took about thirteen hours."
+    ],
+    [
+     "Thu",
+     "On our second day, we were walking around the Old Quarter when I noticed that my bag was open. My wallet was gone!"
+    ],
+    [
+     "Thu",
+     "I had no money and no bank card. I sat down in the street and started to cry."
+    ],
+    [
+     "Thu",
+     "Then a woman from a small noodle shop came out. She gave us two bowls of noodles and a cup of tea, and she didn’t want any money."
+    ],
+    [
+     "Thu",
+     "The turning point came when she said, “Go to the police station. It’s just around the corner.”"
+    ],
+    [
+     "Thu",
+     "We went there, and as a result, we got a paper for the bank. The next day, I got a new card."
+    ],
+    [
+     "Thu",
+     "On our last day, we went back to the noodle shop with a big box of cakes to say thank you."
+    ],
+    [
+     "Thu",
+     "What I learned was that one kind person can change a whole day."
+    ],
+    [
+     "Thu",
+     "To sum up, I lost my wallet in Hanoi, but I found a friend. Thank you for listening!"
+    ]
+   ]
+  },
+  {
+   "id": "S",
+   "title": "Part 4 · Speaking — Shadowing",
+   "sub": "Nghe mẫu → đọc theo → ghi âm. Máy chấm điểm trên thang 10 và tô màu từng từ.",
+   "items": [
+    {
+     "id": "S1",
+     "type": "shadow",
+     "points": 10,
+     "prompt": "Telling a story",
+     "audio": "homework/audio/S34/S34_H5_shadow_full.mp3",
+     "sentences": [
+      {
+       "text": "I'd like to tell you about my first trip abroad.",
+       "audio": "homework/audio/S34/S34_H5_shadow_01.mp3"
+      },
+      {
+       "text": "At first, I was really nervous.",
+       "audio": "homework/audio/S34/S34_H5_shadow_02.mp3"
+      },
+      {
+       "text": "The turning point came when I met my new teacher.",
+       "audio": "homework/audio/S34/S34_H5_shadow_03.mp3"
+      },
+      {
+       "text": "As a result, I made a lot of new friends.",
+       "audio": "homework/audio/S34/S34_H5_shadow_04.mp3"
+      },
+      {
+       "text": "What I learned was that mistakes are part of learning.",
+       "audio": "homework/audio/S34/S34_H5_shadow_05.mp3"
+      },
+      {
+       "text": "To sum up, it was a difficult year, but I'm proud of it.",
+       "audio": "homework/audio/S34/S34_H5_shadow_06.mp3"
+      }
+     ],
+     "dur": 20.5,
+     "free": []
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "title": "Part 5 · Translation (Việt → Anh)",
+   "sub": "Viết lại câu bằng cấu trúc đã học. Đúng hoàn toàn: 2 điểm · sai 1 từ: 1 điểm.",
+   "items": [
+    {
+     "id": "T1",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Hôm nay tôi muốn kể cho các bạn nghe về chuyến đi đầu tiên của tôi đến Đà Lạt.",
+     "answers": [
+      "I'd like to tell you about my first trip to Da Lat.",
+      "Today i'd like to tell you about my first trip to Da Lat.",
+      "Today, i'd like to tell you about my first trip to Da Lat.",
+      "I'd like to tell you about my first trip to Da Lat today.",
+      "I'd like to tell you about my first trip to Dalat.",
+      "Today i'd like to tell you about my first trip to Dalat.",
+      "Today, i'd like to tell you about my first trip to Dalat.",
+      "I'd like to tell you about my first trip to Dalat today.",
+      "I would like to tell you about my first trip to Da Lat.",
+      "Today i would like to tell you about my first trip to Da Lat.",
+      "Today, i would like to tell you about my first trip to Da Lat.",
+      "I would like to tell you about my first trip to Da Lat today.",
+      "I would like to tell you about my first trip to Dalat.",
+      "Today i would like to tell you about my first trip to Dalat.",
+      "Today, i would like to tell you about my first trip to Dalat.",
+      "I would like to tell you about my first trip to Dalat today.",
+      "I want to tell you about my first trip to Da Lat.",
+      "Today i want to tell you about my first trip to Da Lat.",
+      "Today, i want to tell you about my first trip to Da Lat.",
+      "I want to tell you about my first trip to Da Lat today.",
+      "I want to tell you about my first trip to Dalat.",
+      "Today i want to tell you about my first trip to Dalat.",
+      "Today, i want to tell you about my first trip to Dalat.",
+      "I want to tell you about my first trip to Dalat today."
+     ],
+     "show": "I'd like to tell you about my first trip to Da Lat.",
+     "hint": "I'd like to tell you about …"
+    },
+    {
+     "id": "T2",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Lúc đầu, tôi không biết ai ở công ty mới.",
+     "answers": [
+      "At first, I didn't know anyone at the new company.",
+      "At first, I didn't know anyone at my new company.",
+      "At first, I didn't know anyone in the new company.",
+      "At first, I didn't know anyone in my new company.",
+      "At first, I didn't know anybody at the new company.",
+      "At first, I didn't know anybody at my new company.",
+      "At first, I didn't know anybody in the new company.",
+      "At first, I didn't know anybody in my new company.",
+      "At first, I did not know anyone at the new company.",
+      "At first, I did not know anyone at my new company.",
+      "At first, I did not know anyone in the new company.",
+      "At first, I did not know anyone in my new company.",
+      "At first, I did not know anybody at the new company.",
+      "At first, I did not know anybody at my new company.",
+      "At first, I did not know anybody in the new company.",
+      "At first, I did not know anybody in my new company."
+     ],
+     "show": "At first, I didn't know anyone at the new company.",
+     "hint": "At first, …"
+    },
+    {
+     "id": "T3",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Bước ngoặt đến khi tôi nhận được một lá thư từ bà tôi.",
+     "answers": [
+      "The turning point came when I got a letter from my grandmother.",
+      "The turning point came when I got a letter from my grandma.",
+      "The turning point came when I received a letter from my grandmother.",
+      "The turning point came when I received a letter from my grandma."
+     ],
+     "show": "The turning point came when I got a letter from my grandmother.",
+     "hint": "The turning point came when …"
+    },
+    {
+     "id": "T4",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Điều tôi học được là sự kiên nhẫn rất quan trọng.",
+     "answers": [
+      "What I learned was that patience is very important.",
+      "What I learned was that patience is really important.",
+      "What I learned was patience is very important.",
+      "What I learned was patience is really important.",
+      "What I learnt was that patience is very important.",
+      "What I learnt was that patience is really important.",
+      "What I learnt was patience is very important.",
+      "What I learnt was patience is really important."
+     ],
+     "show": "What I learned was that patience is very important.",
+     "hint": "What I learned was …"
+    },
+    {
+     "id": "T5",
+     "type": "translate",
+     "points": 2,
+     "prompt": "Tóm lại, đó là ngày hạnh phúc nhất trong đời tôi.",
+     "answers": [
+      "To sum up, it was the happiest day of my life.",
+      "To sum up, it was the happiest day in my life.",
+      "To sum up, that was the happiest day of my life.",
+      "To sum up, that was the happiest day in my life."
+     ],
+     "show": "To sum up, it was the happiest day of my life.",
+     "hint": "To sum up, …"
+    }
+   ]
+  }
+ ]
+}

@@ -320,14 +320,22 @@ window.SESSIONS = [
   "week": 12,
   "title": "Personal Story & Short Presentation",
   "goal": "Thực hiện bài nói 2–3 phút có mở bài, trình tự rõ, điểm nhấn và kết luận.",
-  "status": "soon"
+  "status": "closed",
+  "url": "lessons/S34/",
+  "zip": "lessons/S34/S34_Audio_MP3.zip",
+  "offline": "lessons/S34/S34_offline.html",
+  "hw": "homework/?s=S34"
  },
  {
   "id": "S35",
   "week": 12,
   "title": "Integrated Real-life Rotation",
   "goal": "Chuyển linh hoạt giữa sáu tình huống đời thực và duy trì giao tiếp khi thiếu từ.",
-  "status": "soon"
+  "status": "closed",
+  "url": "lessons/S35/",
+  "zip": "lessons/S35/S35_Audio_MP3.zip",
+  "offline": "lessons/S35/S35_offline.html",
+  "hw": "homework/?s=S35"
  },
  {
   "id": "S36",
